@@ -1,0 +1,656 @@
+/* ============================================================
+   Estilos compartidos para Brochures Imprimibles (Hoja Carta)
+   Suite Digital SST · Carlos Ríos — Editorial Corporativo
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+
+:root {
+  --navy-deep: #0b1526;
+  --navy: #0f1b2d;
+  --navy-light: #1a2d4a;
+  --gold: #d99b26;
+  --gold-bright: #f6c967;
+  --gold-soft: #fdf5e6;
+  --emerald: #0d7a5f;
+  --emerald-soft: #e8f6f2;
+  --cream: #faf8f4;
+  --white: #ffffff;
+  --border: #e4dfd5;
+  --border-strong: #d3ccbe;
+  --text: #1e293b;
+  --muted: #556275;
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: linear-gradient(180deg, #cfd6e1 0%, #dde2ea 100%);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  padding: 24px 16px 60px;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+}
+
+/* Barra superior solo en pantalla (no se imprime) */
+.print-toolbar {
+  max-width: 850px;
+  margin: 0 auto 20px;
+  background: linear-gradient(135deg, var(--navy-deep) 0%, #152847 100%);
+  color: var(--white);
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  box-shadow: 0 10px 28px rgba(11, 21, 38, 0.22);
+}
+
+.print-toolbar a,
+.print-toolbar button {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.print-toolbar a:hover,
+.print-toolbar button:hover {
+  transform: translateY(-1px);
+}
+
+.tb-back {
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.tb-demo {
+  background: rgba(13, 122, 95, 0.28);
+  color: #9bf2da;
+  border-color: rgba(155, 242, 218, 0.35);
+}
+
+.tb-print {
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+  color: var(--navy-deep);
+  box-shadow: 0 3px 10px rgba(217, 155, 38, 0.35);
+}
+
+/* Hoja tamaño carta */
+.page {
+  width: 100%;
+  max-width: 850px;
+  min-height: 1100px;
+  margin: 0 auto 28px;
+  background: var(--cream);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 16px 42px rgba(11, 21, 38, 0.18), 0 2px 8px rgba(11, 21, 38, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Hero Editorial */
+.page-hero {
+  position: relative;
+  background:
+    radial-gradient(ellipse 65% 85% at 92% 10%, rgba(217, 155, 38, 0.18) 0%, transparent 65%),
+    linear-gradient(135deg, var(--navy-deep) 0%, #132542 58%, #19345c 100%);
+  color: var(--white);
+  padding: 36px 40px 30px;
+  border-bottom: 3px solid var(--gold);
+}
+
+.page-hero.emerald {
+  background:
+    radial-gradient(ellipse 65% 85% at 92% 10%, rgba(246, 201, 103, 0.16) 0%, transparent 65%),
+    linear-gradient(135deg, #091d30 0%, #0b3c3c 58%, #0d5a4b 100%);
+  border-bottom: 3px solid var(--gold);
+}
+
+.hero-kicker {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  margin-bottom: 11px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.suite-stamp {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #e2e8f0;
+  padding: 4px 11px;
+  border-radius: 999px;
+  letter-spacing: 0.05em;
+}
+
+.page-hero h1 {
+  font-size: 2.18rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  margin-bottom: 12px;
+  color: #ffffff;
+}
+
+.page-hero p {
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: #cbd5e1;
+  max-width: 670px;
+}
+
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.h-badge {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--white);
+}
+
+.h-badge.gold {
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+  color: var(--navy-deep);
+  border-color: var(--gold-bright);
+  font-weight: 700;
+}
+
+/* Imagen panorámica debajo del hero */
+.hero-banner-img {
+  width: 100%;
+  height: 155px;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  border-bottom: 3px solid var(--gold);
+}
+
+/* Miniatura panorámica para tarjetas del Brochure Maestro */
+.module-thumb {
+  width: 100%;
+  height: 86px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.page-hero.compact {
+  padding: 24px 40px 20px;
+}
+
+.page-hero.compact h1 {
+  font-size: 1.95rem;
+  margin-bottom: 8px;
+}
+
+.page-hero.compact .hero-badges {
+  margin-top: 12px;
+}
+
+.page-body {
+  padding: 28px 40px;
+  flex: 1;
+}
+
+.page-body.compact {
+  padding: 18px 40px;
+}
+
+.page-top-bar {
+  background: linear-gradient(90deg, var(--navy-deep) 0%, #162c4d 100%);
+  color: var(--white);
+  padding: 13px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.79rem;
+  border-bottom: 2px solid var(--gold);
+}
+
+.page-top-bar strong {
+  font-family: var(--font-display);
+  color: var(--gold-bright);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.sec-title {
+  font-size: 1.26rem;
+  font-weight: 800;
+  color: var(--navy-deep);
+  margin-bottom: 5px;
+  letter-spacing: -0.018em;
+}
+
+.sec-sub {
+  font-size: 0.87rem;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+/* Grids */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+/* Cards */
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 3px 10px rgba(11, 21, 38, 0.045), 0 1px 2px rgba(11, 21, 38, 0.03);
+}
+
+.card h3 {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--navy-deep);
+  margin-bottom: 5px;
+  letter-spacing: -0.01em;
+}
+
+.card p {
+  font-size: 0.81rem;
+  color: var(--muted);
+  line-height: 1.46;
+}
+
+/* KPI Strip */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  background: var(--emerald-soft);
+  border: 1px solid #bce4d6;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(13, 122, 95, 0.06);
+}
+
+.kpi-strip.gold-bg {
+  background: var(--gold-soft);
+  border-color: #ecd095;
+  box-shadow: 0 2px 8px rgba(217, 155, 38, 0.08);
+}
+
+.kpi-strip strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.42rem;
+  font-weight: 800;
+  color: var(--navy-deep);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.kpi-strip span {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+/* ROI Banner (Bloque destacado de retorno de inversión) */
+.roi-banner {
+  background:
+    radial-gradient(ellipse 55% 90% at 95% 20%, rgba(217, 155, 38, 0.22) 0%, transparent 65%),
+    linear-gradient(135deg, var(--navy-deep) 0%, #152b4c 65%, #0f3a3a 100%);
+  color: var(--white);
+  border: 1.5px solid rgba(217, 155, 38, 0.55);
+  border-left: 5px solid var(--gold);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin: 18px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  box-shadow: 0 8px 22px rgba(11, 21, 38, 0.14);
+}
+
+.roi-banner h3,
+.roi-banner strong {
+  font-family: var(--font-display);
+  color: var(--gold-bright);
+  font-size: 0.98rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.roi-banner p {
+  font-size: 0.8rem;
+  color: #dbe4f0;
+  line-height: 1.45;
+  margin-top: 3px;
+}
+
+.roi-banner .roi-metric {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--gold-bright);
+  line-height: 1.05;
+  white-space: nowrap;
+  padding-right: 16px;
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+/* Pricing cards */
+.plan-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 3px 10px rgba(11, 21, 38, 0.045);
+}
+
+.plan-card.featured {
+  background:
+    radial-gradient(circle at top right, rgba(217, 155, 38, 0.18) 0%, transparent 58%),
+    linear-gradient(160deg, var(--navy-deep) 0%, #172e52 100%);
+  color: var(--white);
+  border: 2px solid var(--gold);
+  box-shadow: 0 12px 28px rgba(11, 21, 38, 0.2), 0 0 0 1px rgba(246, 201, 103, 0.25);
+}
+
+.plan-card.featured h3 {
+  color: var(--white);
+}
+
+.plan-card.featured .plan-price {
+  color: var(--gold-bright);
+}
+
+.plan-card.featured p,
+.plan-card.featured li {
+  color: #cbd5e1;
+}
+
+.plan-pill {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.67rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fce09b 0%, var(--gold-bright) 48%, var(--gold) 100%);
+  color: var(--navy-deep);
+  margin-bottom: 9px;
+  box-shadow: 0 2px 8px rgba(217, 155, 38, 0.38);
+}
+
+.plan-card h3 {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--navy-deep);
+  margin-bottom: 4px;
+}
+
+.plan-price {
+  font-family: var(--font-display);
+  font-size: 1.48rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--navy-deep);
+  margin: 8px 0 4px;
+}
+
+.plan-meta {
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.plan-card.featured .plan-meta {
+  color: #a9b8ce;
+}
+
+.plan-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.78rem;
+}
+
+.plan-list li {
+  padding-left: 16px;
+  position: relative;
+}
+
+.plan-list li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--emerald);
+  font-weight: 800;
+}
+
+.plan-card.featured .plan-list li::before {
+  color: var(--gold-bright);
+}
+
+/* Tables */
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  box-shadow: 0 2px 8px rgba(11, 21, 38, 0.04);
+}
+
+table.data-table th {
+  background: var(--navy-deep);
+  color: var(--white);
+  text-align: left;
+  padding: 8px 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.76rem;
+  letter-spacing: 0.02em;
+}
+
+table.data-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+table.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+table.data-table tr:nth-child(even) td {
+  background: #fbfaf7;
+}
+
+/* Callout / Note */
+.callout {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: 0.8rem;
+  color: var(--text);
+  margin-top: 16px;
+  box-shadow: 0 2px 8px rgba(11, 21, 38, 0.04);
+}
+
+.callout.dark {
+  background: linear-gradient(135deg, var(--navy-deep) 0%, #152949 100%);
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 4px solid var(--gold);
+}
+
+.callout.dark a {
+  color: var(--gold-bright);
+  font-weight: 700;
+}
+
+/* Footer de cada hoja */
+.page-footer {
+  background: var(--navy-deep);
+  color: #cbd5e1;
+  padding: 14px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.74rem;
+  gap: 12px;
+  border-top: 2px solid rgba(217, 155, 38, 0.45);
+}
+
+.page-footer strong {
+  color: var(--white);
+}
+
+.page-footer a {
+  color: var(--gold-bright);
+  text-decoration: none;
+}
+
+/* Print Rules — Hoja Carta exacta */
+@media print {
+  @page {
+    size: letter;
+    margin: 0;
+  }
+
+  body {
+    background: var(--white);
+    padding: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .print-toolbar {
+    display: none !important;
+  }
+
+  .page {
+    max-width: none;
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .card,
+  .plan-card,
+  .callout,
+  .kpi-strip,
+  .roi-banner,
+  .hero-banner-img,
+  .module-thumb,
+  table.data-table {
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .card,
+  .plan-card:not(.featured) {
+    border-color: var(--border-strong);
+  }
+}
+
+@media (max-width: 720px) {
+  .grid-3, .grid-2, .grid-4, .kpi-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .roi-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .roi-banner .roi-metric {
+    border-right: none;
+    padding-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    padding-bottom: 10px;
+    width: 100%;
+  }
+
+  .page-hero, .page-body, .page-footer, .page-top-bar {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}

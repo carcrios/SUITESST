@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presentación Ejecutiva — Suite Digital SST · Carlos Ríos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0c1729;
+      --navy-2: #152642;
+      --gold: #d99b26;
+      --gold-lt: #f7cd6b;
+      --emerald: #0d7a5f;
+      --emerald-lt: #16a37f;
+      --danger: #b91c1c;
+      --cream: #faf8f4;
+      --white: #ffffff;
+      --text: #1e293b;
+      --muted: #5a6a80;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #070e18;
+      color: var(--white);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top bar */
+    .deck-bar {
+      height: 56px;
+      padding: 0 24px;
+      background: rgba(12, 23, 41, 0.96);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+      z-index: 10;
+    }
+
+    .deck-brand {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .deck-brand span {
+      background: linear-gradient(135deg, var(--gold-lt), var(--gold));
+      color: var(--navy);
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-weight: 800;
+      font-size: 0.8rem;
+      box-shadow: 0 2px 10px rgba(217, 155, 38, 0.35);
+    }
+
+    .deck-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      background: rgba(255,255,255,0.07);
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.16);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: inherit;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(255,255,255,0.15);
+      border-color: rgba(255,255,255,0.28);
+    }
+
+    .ctrl-btn.gold {
+      background: linear-gradient(135deg, var(--gold-lt), var(--gold));
+      color: var(--navy);
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+
+    .ctrl-btn.gold:hover {
+      filter: brightness(1.06);
+    }
+
+    /* Stage */
+    .stage {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 20px 24px;
+      position: relative;
+      background: radial-gradient(circle at 50% 0%, rgba(21, 38, 66, 0.55) 0%, #070e18 70%);
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1140px;
+      min-height: 610px;
+      background: var(--cream);
+      color: var(--text);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255,255,255,0.08);
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      animation: fadeIn 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .slide.active { display: flex; }
+
+    /* Light slide subtle top accent */
+    .slide:not(.dark)::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--emerald) 55%, var(--gold) 100%);
+      z-index: 2;
+    }
+
+    /* Dark slide with ambient halos */
+    .slide.dark {
+      background: linear-gradient(145deg, #12243f 0%, var(--navy) 58%, #081120 100%);
+      color: var(--white);
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(247, 205, 107, 0.14);
+    }
+
+    .slide.dark::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      right: -100px;
+      width: 460px;
+      height: 460px;
+      background: radial-gradient(circle, rgba(217, 155, 38, 0.2) 0%, rgba(217, 155, 38, 0.05) 42%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .slide.dark::after {
+      content: '';
+      position: absolute;
+      bottom: -140px;
+      left: -100px;
+      width: 440px;
+      height: 440px;
+      background: radial-gradient(circle, rgba(13, 122, 95, 0.22) 0%, rgba(13, 122, 95, 0.05) 45%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.995); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .slide-inner {
+      padding: 44px 56px 36px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: var(--emerald);
+      background: rgba(13, 122, 95, 0.09);
+      border: 1px solid rgba(13, 122, 95, 0.2);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .slide.dark .kicker {
+      color: var(--gold-lt);
+      background: rgba(247, 205, 107, 0.1);
+      border-color: rgba(247, 205, 107, 0.28);
+    }
+
+    h1, h2, h3 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.1vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.09;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      font-size: clamp(1.6rem, 2.9vw, 2.32rem);
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .slide.dark h2 { color: var(--white); }
+
+    .accent-gold { color: var(--gold-lt); }
+    .accent-emerald { color: var(--emerald); }
+
+    .lead {
+      font-size: 1.04rem;
+      color: var(--muted);
+      max-width: 790px;
+      margin-bottom: 24px;
+      line-height: 1.58;
+    }
+
+    .slide.dark .lead { color: #cbd5e1; }
+
+    /* Pills & Metrics */
+    .pill-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: #e2e8f0;
+    }
+
+    .pill-badge::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold-lt);
+      box-shadow: 0 0 8px var(--gold-lt);
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 26px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .kpi-item strong {
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--gold-lt);
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-item span {
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+    .box {
+      background: var(--white);
+      border: 1px solid #e5dfd3;
+      border-radius: 15px;
+      padding: 20px 22px;
+      box-shadow: 0 6px 20px rgba(12, 23, 41, 0.04);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slide.dark .box {
+      background: rgba(255,255,255,0.055);
+      border-color: rgba(255,255,255,0.13);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+    }
+
+    .box.featured {
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(180deg, rgba(217, 155, 38, 0.16) 0%, rgba(217, 155, 38, 0.06) 100%);
+      box-shadow: 0 16px 36px rgba(217, 155, 38, 0.16);
+    }
+
+    .tag-top {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 9px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .tag-risk {
+      background: rgba(185, 28, 28, 0.1);
+      color: var(--danger);
+    }
+
+    .tag-step {
+      background: rgba(247, 205, 107, 0.16);
+      color: var(--gold-lt);
+      border: 1px solid rgba(247, 205, 107, 0.28);
+    }
+
+    .tag-rec {
+      background: linear-gradient(135deg, var(--gold-lt), var(--gold));
+      color: var(--navy);
+    }
+
+    .tag-emerald {
+      background: rgba(13, 122, 95, 0.11);
+      color: var(--emerald);
+    }
+
+    .box h3 {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 7px;
+      letter-spacing: -0.01em;
+    }
+
+    .slide.dark .box h3 { color: var(--white); }
+    .slide.dark .box.featured h3 { color: var(--gold-lt); }
+
+    .box p, .box li {
+      font-size: 0.89rem;
+      color: var(--muted);
+      line-height: 1.52;
+    }
+
+    .slide.dark .box p, .slide.dark .box li { color: #cbd5e1; }
+
+    .box ul { list-style: none; display: flex; flex-direction: column; gap: 7px; margin-top: 6px; }
+    .box li { padding-left: 18px; position: relative; }
+    .box li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--emerald);
+      font-weight: 800;
+    }
+    .slide.dark .box li::before { color: var(--gold-lt); }
+
+    .price-big {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.72rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 6px 0 4px;
+      letter-spacing: -0.025em;
+    }
+
+    .slide.dark .price-big { color: var(--gold-lt); }
+
+    /* High-visibility Demo CTA bar */
+    .cta-row {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(12, 23, 41, 0.14);
+    }
+
+    .cta-note {
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .cta-note strong { color: var(--navy); }
+
+    .demo-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--emerald) 0%, #095c47 100%);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      box-shadow: 0 10px 24px rgba(13, 122, 95, 0.28);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .demo-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(13, 122, 95, 0.36);
+      filter: brightness(1.05);
+    }
+
+    .demo-cta .dot-live {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #6ee7b7;
+      box-shadow: 0 0 0 3px rgba(110, 231, 183, 0.28);
+    }
+
+    .slide.dark .demo-cta {
+      background: linear-gradient(135deg, var(--gold-lt) 0%, var(--gold) 100%);
+      color: var(--navy);
+      box-shadow: 0 12px 28px rgba(217, 155, 38, 0.34);
+    }
+
+    .slide.dark .demo-cta:hover {
+      box-shadow: 0 16px 34px rgba(217, 155, 38, 0.45);
+    }
+
+    .slide.dark .demo-cta .dot-live {
+      background: var(--navy);
+      box-shadow: 0 0 0 3px rgba(12, 23, 41, 0.2);
+    }
+
+    /* Executive Visual Split Layouts */
+    .slide-split {
+      display: grid;
+      grid-template-columns: 0.94fr 1.06fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .slide-split.hero-split {
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 38px;
+    }
+
+    .media-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .media-frame {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--navy-2);
+      box-shadow: 0 22px 46px rgba(12, 23, 41, 0.22), 0 0 0 1px rgba(12, 23, 41, 0.08);
+      aspect-ratio: 16 / 10;
+    }
+
+    .slide.dark .media-frame {
+      aspect-ratio: 4 / 4.25;
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(247, 205, 107, 0.22);
+    }
+
+    .media-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 26px 16px 12px;
+      background: linear-gradient(180deg, rgba(8, 17, 32, 0) 0%, rgba(8, 17, 32, 0.88) 100%);
+      color: #f8fafc;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .price-strip {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: var(--white);
+      border-radius: 14px;
+      padding: 15px 18px;
+      box-shadow: 0 12px 26px rgba(12, 23, 41, 0.14);
+      border: 1px solid rgba(217, 155, 38, 0.28);
+    }
+
+    .price-strip .price-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--gold-lt);
+      margin-bottom: 3px;
+    }
+
+    .price-strip .price-value {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 1.48rem;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--white);
+    }
+
+    .price-strip .price-sub {
+      font-size: 0.79rem;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
+
+    .content-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .content-col h2 {
+      font-size: clamp(1.48rem, 2.5vw, 2.02rem);
+      margin-bottom: 18px;
+    }
+
+    .clean-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .clean-bullets li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.35;
+      background: var(--white);
+      border: 1px solid #e7e1d5;
+      border-radius: 11px;
+      padding: 10px 14px;
+      box-shadow: 0 4px 12px rgba(12, 23, 41, 0.035);
+    }
+
+    .clean-bullets li::before {
+      content: '✓';
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(13, 122, 95, 0.12);
+      color: var(--emerald);
+      display: grid;
+      place-items: center;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .demo-cta.large {
+      width: fit-content;
+      padding: 15px 28px;
+      font-size: 0.98rem;
+      border-radius: 12px;
+    }
+
+    .slide-foot {
+      padding: 13px 56px;
+      border-top: 1px solid rgba(12, 23, 41, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      position: relative;
+      z-index: 1;
+    }
+
+    .slide.dark .slide-foot {
+      border-top-color: rgba(255,255,255,0.1);
+      color: #94a3b8;
+    }
+
+    /* Progress bar */
+    .progress {
+      height: 4px;
+      background: rgba(255,255,255,0.1);
+      flex-shrink: 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--emerald-lt), var(--gold-lt));
+      width: 11%;
+      transition: width 0.25s ease;
+    }
+
+    @media (max-width: 900px) {
+      body { overflow: auto; height: auto; }
+      .slide-inner { padding: 28px 22px; }
+      .grid-2, .grid-3, .grid-4, .kpi-strip, .slide-split, .slide-split.hero-split { grid-template-columns: 1fr; gap: 22px; }
+      .slide.dark .media-frame { aspect-ratio: 16 / 10; }
+      .slide-foot { padding: 14px 22px; flex-direction: column; gap: 4px; text-align: center; }
+    }
+
+    @media print {
+      body { background: #fff; height: auto; overflow: visible; }
+      .deck-bar, .progress { display: none !important; }
+      .stage { display: block; padding: 0; background: none; }
+      .slide {
+        display: flex !important;
+        max-width: none;
+        min-height: 100vh;
+        border-radius: 0;
+        box-shadow: none;
+        page-break-after: always;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="deck-bar">
+    <div class="deck-brand">
+      <span>CR</span>
+      Presentación Ejecutiva · Suite Digital SST
+    </div>
+    <div class="deck-controls">
+      <a href="index.html" class="ctrl-btn">← Hub Central</a>
+      <button class="ctrl-btn" id="prevBtn">← Anterior</button>
+      <span id="counter" style="font-size:0.84rem;color:#cbd5e1;min-width:54px;text-align:center;font-weight:600;">1 / 9</span>
+      <button class="ctrl-btn" id="nextBtn">Siguiente →</button>
+      <button class="ctrl-btn" onclick="toggleFull()">Pantalla completa</button>
+      <button class="ctrl-btn gold" onclick="window.print()">Exportar PDF</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <!-- SLIDE 1: PORTADA -->
+    <section class="slide dark active">
+      <div class="slide-inner">
+        <div class="slide-split hero-split">
+          <div class="content-col">
+            <div class="kicker">Suite Digital SST · Cumplimiento y Nómina en Colombia</div>
+            <h1 style="font-size:clamp(1.95rem, 3.3vw, 2.75rem);margin-bottom:14px;">Blinde su SG-SST y <span class="accent-gold">liquide nómina sin errores</span></h1>
+            <p class="lead" style="margin-bottom:18px;font-size:0.98rem;">4 apps diseñadas por un Especialista en SST para constructoras, contratistas y plantas. Evidencia auditable ante MinTrabajo y ARL directo desde el celular.</p>
+            <div class="pill-row">
+              <span class="pill-badge">Opera sin señal</span>
+              <span class="pill-badge">Firma y QR verificable</span>
+              <span class="pill-badge">$0 por usuario</span>
+            </div>
+            <div class="kpi-strip" style="margin-top:22px;padding-top:18px;">
+              <div class="kpi-item">
+                <strong>500 SMMLV</strong>
+                <span>Riesgo de multa evitado</span>
+              </div>
+              <div class="kpi-item">
+                <strong>0 reprocesos</strong>
+                <span>Del campo a nómina</span>
+              </div>
+              <div class="kpi-item">
+                <strong>&lt; 1 semana</strong>
+                <span>Arranque en operación</span>
+              </div>
+            </div>
+          </div>
+          <div class="media-col">
+            <div class="media-frame">
+              <img src="assets/hero-sst.jpg" alt="Supervisor SST en operación industrial y obra con herramienta digital" />
+              <div class="media-caption">Control real en obra y planta · Evidencia lista para auditoría Res. 0312</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Carlos Andrés Ríos Castillo · Especialista en SST · NIT 1018455016-7</span>
+        <span>WhatsApp +57 323 715 7915 · carcrios@gmail.com</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: EL PROBLEMA -->
+    <section class="slide">
+      <div class="slide-inner">
+        <div class="kicker">Diagnóstico de fugas operativas</div>
+        <h2>Cada mes con planillas en papel y Excel le cuesta plata, horas y riesgo legal</h2>
+        <p class="lead">Cuando su operación depende de carpetas físicas, fotos perdidas en WhatsApp y liquidaciones manuales, la empresa absorbe cuatro costos silenciosos:</p>
+        <div class="grid-4">
+          <div class="box">
+            <span class="tag-top tag-risk">Hasta 500 SMMLV</span>
+            <h3>Exposición a multas</h3>
+            <p>Una auditoría del Ministerio del Trabajo o ARL con soportes incompletos puede frenar contratos o generar sanciones millonarias.</p>
+          </div>
+          <div class="box">
+            <span class="tag-top tag-risk">Fuga en nómina</span>
+            <h3>Recargos mal liquidados</h3>
+            <p>Horas extra, nocturnos y dominicales digitados a mano producen sobrecostos, reclamos laborales y reprocesos cada quincena.</p>
+          </div>
+          <div class="box">
+            <span class="tag-top tag-risk">Evidencia débil</span>
+            <h3>Permisos sin trazabilidad</h3>
+            <p>Alturas, caliente o pausas activas sin firma real, hora exacta ni respaldo digital no defienden a la empresa ante un accidente.</p>
+          </div>
+          <div class="box">
+            <span class="tag-top tag-risk">Turnos frenados</span>
+            <h3>Paradas improductivas</h3>
+            <p>Sacar cuadrillas de planta u obra para charlas presenciales o digitar formatos consume horas productivas todas las semanas.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Suite Digital SST · Costo de no digitalizar</span>
+        <span>Slide 2 / 9</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: LA SUITE INTEGRADA -->
+    <section class="slide dark">
+      <div class="slide-inner">
+        <div class="kicker">Arquitectura modular · Sin amarres</div>
+        <h2>Un solo ecosistema que cubre el turno completo de cada trabajador</h2>
+        <p class="lead">Active hoy el módulo que más le duele y escale cuando quiera. Cada herramienta funciona independiente o conectada bajo el mismo estándar legal.</p>
+        <div class="grid-4">
+          <div class="box">
+            <span class="tag-top tag-step">Paso 1 · Ingreso</span>
+            <h3>Control de Jornada</h3>
+            <p>El trabajador marca entrada con foto y GPS. El sistema liquida recargos, horas extra y nómina colombiana sin errores.</p>
+          </div>
+          <div class="box">
+            <span class="tag-top tag-step">Paso 2 · Habilitación</span>
+            <h3>Formación SST</h3>
+            <p>19 cursos prácticos con simuladores táctiles y constancia PDF verificable por QR, sin sacar al personal de turno.</p>
+          </div>
+          <div class="box">
+            <span class="tag-top tag-step">Paso 3 · Operación</span>
+            <h3>Portal SSTA</h3>
+            <p>Permisos de alto riesgo, ATS GTC 45, preoperacionales QR, contratistas y auditoría Res. 0312 desde el celular.</p>
+          </div>
+          <div class="box">
+            <span class="tag-top tag-step">Paso 4 · Prevención</span>
+            <h3>Pausas Activas</h3>
+            <p>Rutinas guiadas de 5 min con firma en pantalla, actas automáticas y alertas tempranas para su SVE DME.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Suite Digital SST · 4 módulos, 1 solo proveedor especializado en SST</span>
+        <span>Slide 3 / 9</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: PORTAL SSTA -->
+    <section class="slide">
+      <div class="slide-inner">
+        <div class="slide-split">
+          <div class="media-col">
+            <div class="media-frame">
+              <img src="assets/mod-ssta.jpg" alt="Portal SSTA en obra: permisos de alto riesgo y auditoría Res. 0312" />
+              <div class="media-caption">Permisos de alto riesgo, ATS y Res. 0312 sin papel</div>
+            </div>
+            <div class="price-strip">
+              <div class="price-label">Inversión mensual · $0 por usuario adicional</div>
+              <div class="price-value">Desde $220.000/mes</div>
+              <div class="price-sub">Micro 7 ($220.000) · hasta SG-SST + Obra ($520.000/mes)</div>
+            </div>
+          </div>
+          <div class="content-col">
+            <div class="kicker">Módulo 1 · SG-SST · HSEQ · Alto Riesgo</div>
+            <h2>Portal SSTA: auditoría Res. 0312 y permisos listos en el celular</h2>
+            <ul class="clean-bullets">
+              <li>5 permisos de alto riesgo con firma digital sin señal.</li>
+              <li>ATS GTC 45 y preoperacionales QR en maquinaria.</li>
+              <li>60+ módulos Res. 0312, Dec. 1072, PESV e ISO 9001.</li>
+              <li>Paquete .zip de contratistas y alertas de vencimientos.</li>
+            </ul>
+            <a href="https://carcrios.github.io/DEMOSSTA/" target="_blank" rel="noopener" class="demo-cta large"><span class="dot-live"></span> Abrir Demo en vivo ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>carcrios.github.io/DEMOSSTA/ · Res. 0312 y Dec. 1072</span>
+        <span>Slide 4 / 9</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: CONTROL DE JORNADA -->
+    <section class="slide">
+      <div class="slide-inner">
+        <div class="slide-split">
+          <div class="media-col">
+            <div class="media-frame">
+              <img src="assets/mod-jornada.jpg" alt="Control de Jornada laboral con foto, GPS y nómina colombiana" />
+              <div class="media-caption">Marcación con foto y GPS en cada frente sin biométricos</div>
+            </div>
+            <div class="price-strip">
+              <div class="price-label">Incluye prueba gratis de 15 días en campo</div>
+              <div class="price-value">Desde $190.000/mes</div>
+              <div class="price-sub">25 trab. $190.000 · 60 trab. $420.000 · 150 trab. $850.000/mes</div>
+            </div>
+          </div>
+          <div class="content-col">
+            <div class="kicker">Módulo 2 · Asistencia GPS y Nómina</div>
+            <h2>Control de Jornada: cero errores en nómina y recargos</h2>
+            <ul class="clean-bullets">
+              <li>Marcación con foto, GPS y hora real (opera offline).</li>
+              <li>Recargos nocturnos, dominicales y extras automáticos.</li>
+              <li>Nómina, prima y desprendible al celular del trabajador.</li>
+              <li>Datos en el Google de su empresa (100% suyos · Ley 1581).</li>
+            </ul>
+            <a href="https://carcrios.github.io/DEMOJORNADA/" target="_blank" rel="noopener" class="demo-cta large"><span class="dot-live"></span> Abrir Demo en vivo ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>carcrios.github.io/DEMOJORNADA/ · Prueba gratis 15 días</span>
+        <span>Slide 5 / 9</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: FORMACIÓN SST -->
+    <section class="slide">
+      <div class="slide-inner">
+        <div class="slide-split">
+          <div class="media-col">
+            <div class="media-frame">
+              <img src="assets/mod-formacion.jpg" alt="Plataforma de Formación SST con simuladores táctiles y QR" />
+              <div class="media-caption">19 cursos interactivos con simuladores y constancia QR</div>
+            </div>
+            <div class="price-strip">
+              <div class="price-label">Acceso 12 meses · Descuentos por volumen</div>
+              <div class="price-value">Desde $49.000/persona</div>
+              <div class="price-sub">10% dto. desde 10 cupos · 20% dto. desde 30 cupos</div>
+            </div>
+          </div>
+          <div class="content-col">
+            <div class="kicker">Módulo 3 · Capacitación Virtual Interactiva</div>
+            <h2>Formación SST: capacite sin frenar turnos ni producción</h2>
+            <ul class="clean-bullets">
+              <li>19 cursos clave: LOTO, Caliente, Izaje, SGA y COPASST.</li>
+              <li>Simuladores táctiles con audio guiado en el celular.</li>
+              <li>Constancia PDF con firma de Especialista SST y QR.</li>
+              <li>Carga masiva Excel y reportes listos para auditoría.</li>
+            </ul>
+            <a href="https://carcrios.github.io/Plataformasst/" target="_blank" rel="noopener" class="demo-cta large"><span class="dot-live"></span> Abrir Demo en vivo ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>carcrios.github.io/Plataformasst/ · 19 cursos interactivos</span>
+        <span>Slide 6 / 9</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: PAUSAS ACTIVAS -->
+    <section class="slide">
+      <div class="slide-inner">
+        <div class="slide-split">
+          <div class="media-col">
+            <div class="media-frame">
+              <img src="assets/mod-pausas.jpg" alt="Pausas Activas SST guiadas de 5 minutos con acta firmada" />
+              <div class="media-caption">Rutinas guiadas de 5 min con acta firmada al instante</div>
+            </div>
+            <div class="price-strip">
+              <div class="price-label">Pago único · Cero mensualidades · Montaje en 1 día</div>
+              <div class="price-value">$190.000 Básico · $390.000 Planta</div>
+              <div class="price-sub">Básico 30 pers. · Planta 150 pers. · Multisede desde $790.000</div>
+            </div>
+          </div>
+          <div class="content-col">
+            <div class="kicker">Módulo 4 · SVE Desórdenes Músculo-Esqueléticos</div>
+            <h2>Pausas Activas: evidencia firmada con pago único</h2>
+            <ul class="clean-bullets">
+              <li>24 ejercicios con foto, voz en español y timer de 5 min.</li>
+              <li>Firma en pantalla con acta y planilla mensual automática.</li>
+              <li>Alertas DME al 3er reporte y control de restricciones.</li>
+              <li>Paga una vez: corre en Google Sheets sin mensualidad.</li>
+            </ul>
+            <a href="https://carcrios.github.io/DEMO-PAUSAS-ACTIVAS/" target="_blank" rel="noopener" class="demo-cta large"><span class="dot-live"></span> Abrir Demo en vivo ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>carcrios.github.io/DEMO-PAUSAS-ACTIVAS/ · Pago único, sin mensualidad</span>
+        <span>Slide 7 / 9</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: COMBOS -->
+    <section class="slide dark">
+      <div class="slide-inner">
+        <div class="kicker">Paquetes integrados con ahorro inmediato</div>
+        <h2>Elija el combo que mejor calza con su operación</h2>
+        <p class="lead" style="margin-bottom:18px;">Diseñados para aprobar rápido en gerencia y empezar a ver retorno desde la primera quincena.</p>
+        <div class="grid-3">
+          <div class="box">
+            <span class="tag-top tag-step">Puerta de entrada · Sin mensualidad</span>
+            <h3>Arranque Rápido</h3>
+            <div class="price-big">$690.000</div>
+            <p style="margin-bottom:10px;color:#94a3b8;">Pago único · Listo en 1 semana</p>
+            <ul>
+              <li>Pausas Activas Plan Básico ($190.000)</li>
+              <li>10 cupos Formación SST (cursos 2h)</li>
+              <li>Cero mensualidades ni cláusulas</li>
+            </ul>
+          </div>
+          <div class="box featured">
+            <span class="tag-top tag-rec">Más elegido · Ahorro $100.000/mes</span>
+            <h3>Obra Segura</h3>
+            <div class="price-big">$840.000/mes</div>
+            <p style="margin-bottom:10px;color:#fde68a;">+ Instalación de Control de Jornada GRATIS</p>
+            <ul>
+              <li>Portal SSTA (SG-SST + Obra)</li>
+              <li>Control de Jornada Profesional (60 trab.)</li>
+              <li>15% dto. adicional en Formación SST</li>
+            </ul>
+          </div>
+          <div class="box">
+            <span class="tag-top tag-step">Ideal manufactura y logística</span>
+            <h3>Planta Cumplida</h3>
+            <div class="price-big">$480.000/mes</div>
+            <p style="margin-bottom:10px;color:#94a3b8;">+ Pausas Planta $312.000 único (20% dto.)</p>
+            <ul>
+              <li>Portal SSTA Esencial (11–50 trab.)</li>
+              <li>Pausas Activas Planta con 20% dto.</li>
+              <li>20% dto. en paquetes de cursos SST</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Beneficio pago anual en planes mensuales: paga 10 meses y usa 12 (2 meses gratis)</span>
+        <span>Slide 8 / 9</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: CIERRE -->
+    <section class="slide dark">
+      <div class="slide-inner" style="text-align:center;align-items:center;">
+        <div class="kicker">Siguiente paso sin fricción</div>
+        <h1>Valídelo en campo esta semana, <span class="accent-gold">sin riesgo</span></h1>
+        <p class="lead" style="text-align:center;max-width:720px;">No compre a ciegas. Elija cómo quiere probar la Suite con su equipo hoy mismo y reciba su cotización formal en menos de 2 horas:</p>
+        <div class="grid-3" style="width:100%;max-width:880px;text-align:left;margin-bottom:24px;">
+          <div class="box" style="padding:16px 18px;">
+            <h3>1. Prueba 15 días gratis</h3>
+            <p>Activamos Control de Jornada con su cuadrilla real para validar GPS y recargos.</p>
+          </div>
+          <div class="box" style="padding:16px 18px;">
+            <h3>2. Piloto rápido</h3>
+            <p>Pruebe 1 módulo de Formación SST o monte Pausas Activas en 24 horas.</p>
+          </div>
+          <div class="box" style="padding:16px 18px;">
+            <h3>3. Cotización formal hoy</h3>
+            <p>Ajustada al número exacto de trabajadores y frentes de su empresa.</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;">
+          <a href="https://wa.me/573237157915?text=Hola%20Carlos%2C%20acabo%20de%20ver%20la%20presentaci%C3%B3n%20de%20la%20Suite%20Digital%20SST%20y%20quiero%20activar%20una%20prueba%20o%20recibir%20cotizaci%C3%B3n." target="_blank" rel="noopener" class="demo-cta"><span class="dot-live"></span> Activar prueba o cotizar por WhatsApp (+57 323 715 7915)</a>
+          <a href="brochures/brochure-suite-maestro.html" class="ctrl-btn" style="padding:13px 20px;display:inline-flex;align-items:center;">Abrir Brochure Maestro (PDF)</a>
+        </div>
+        <div style="margin-top:24px;color:#cbd5e1;font-size:0.9rem;line-height:1.55;">
+          <strong>Carlos Andrés Ríos Castillo · Especialista en SST</strong><br/>
+          NIT 1018455016-7 · Licencia SST vigente · Bogotá D.C., Colombia · carcrios@gmail.com · carcrios.github.io
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Suite Digital SST · Carlos Ríos</span>
+        <span>Slide 9 / 9</span>
+      </div>
+    </section>
+  </main>
+
+  <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const counter = document.getElementById('counter');
+    const fill = document.getElementById('progressFill');
+    let idx = 0;
+
+    function show(n) {
+      idx = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      counter.textContent = `${idx + 1} / ${slides.length}`;
+      fill.style.width = `${((idx + 1) / slides.length) * 100}%`;
+    }
+
+    document.getElementById('prevBtn').onclick = () => show(idx - 1);
+    document.getElementById('nextBtn').onclick = () => show(idx + 1);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        if (e.key === ' ') e.preventDefault();
+        show(idx + 1);
+      }
+      if (e.key === 'ArrowLeft') show(idx - 1);
+    });
+
+    function toggleFull() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.();
+      } else {
+        document.exitFullscreen?.();
+      }
+    }
+  </script>
+</body>
+</html>
