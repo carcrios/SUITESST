@@ -1450,6 +1450,16 @@ footer {
   }
 }
 
+@media (max-width: 980px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-media {
+    min-height: 300px;
+  }
+}
+
 @media (max-width: 640px) {
   section {
     padding: 56px 0;
@@ -1522,6 +1532,11 @@ footer {
    ============================================================ */
 
 /* Hero visual frame */
+.hero-grid {
+  grid-template-columns: 1fr 1.12fr;
+  gap: 44px;
+}
+
 .hero-media {
   position: relative;
   border-radius: 22px;
@@ -1531,13 +1546,15 @@ footer {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.2),
     0 24px 60px rgba(3, 8, 18, 0.5);
-  aspect-ratio: 4 / 3;
+  min-height: 440px;
+  aspect-ratio: 16 / 11;
 }
 
 .hero-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 20%;
   display: block;
   transition: transform 0.65s var(--ease);
 }
@@ -1690,6 +1707,16 @@ footer {
   margin-bottom: 20px;
 }
 
+@media (max-width: 980px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-media {
+    min-height: 300px;
+  }
+}
+
 @media (max-width: 640px) {
   .solution-card {
     padding: 0;
@@ -1714,5 +1741,788 @@ footer {
   .hero-step {
     font-size: 0.72rem;
     padding: 4px 8px;
+  }
+}
+
+
+/* ============================================================
+   Rediseño Enfocado en Producto Real (Capturas + Jerarquía)
+   ============================================================ */
+
+.hero-clean {
+  padding: 58px 0 64px;
+}
+
+.hero-grid-app {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.hero-clean h1 {
+  font-size: clamp(2rem, 3.8vw, 3.1rem);
+  line-height: 1.08;
+  margin-bottom: 16px;
+}
+
+.phone-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.phone-mockup {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  background: #0b1220;
+  border-radius: 34px;
+  padding: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 28px 65px rgba(2, 6, 16, 0.55),
+    0 0 0 1px rgba(246, 201, 103, 0.18);
+}
+
+.phone-notch {
+  width: 96px;
+  height: 14px;
+  background: #0b1220;
+  border-radius: 0 0 12px 12px;
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+}
+
+.phone-mockup img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.phone-caption {
+  font-size: 0.78rem;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+/* Cómo funciona (3 pasos con capturas reales) */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.step-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.step-screen {
+  background: #edf1f7;
+  height: 230px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+
+.step-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.step-body {
+  padding: 20px 22px 24px;
+}
+
+.step-num {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--emerald);
+  background: var(--emerald-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.step-body h3 {
+  font-size: 1.08rem;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.step-body p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+/* Producto Principal (Portal SSTA destacado) */
+.featured-product {
+  background: var(--white);
+  border: 2px solid rgba(217, 155, 38, 0.45);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  align-items: stretch;
+  margin-bottom: 44px;
+}
+
+.featured-screen {
+  background: #f1f5f9;
+  padding: 20px;
+  display: grid;
+  place-items: center;
+  border-right: 1px solid var(--border);
+}
+
+.featured-screen img {
+  width: 100%;
+  max-width: 390px;
+  height: auto;
+  border-radius: 16px;
+  box-shadow: 0 14px 36px rgba(15, 27, 45, 0.16);
+  border: 1px solid var(--border);
+  display: block;
+}
+
+.featured-content {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.featured-content h3 {
+  font-size: 1.7rem;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.soft-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0 18px;
+}
+
+.soft-pills span {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--navy);
+  background: var(--cream);
+  border: 1px solid var(--border);
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+
+/* Complementos (3 tarjetas más pequeñas) */
+.complements-header {
+  margin-bottom: 18px;
+}
+
+.complements-header h3 {
+  font-size: 1.3rem;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+.complements-header p {
+  font-size: 0.94rem;
+  color: var(--text-muted);
+}
+
+.complements-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.complement-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.complement-screen {
+  height: 195px;
+  background: #edf1f7;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+
+.complement-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.complement-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+}
+
+.complement-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  font-size: 0.8rem;
+  color: var(--navy);
+}
+
+.complement-body h4 {
+  font-size: 1.12rem;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.complement-body p {
+  font-size: 0.87rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.complement-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Botón y drawer del cotizador */
+.custom-calc-trigger {
+  margin-top: 28px;
+  text-align: center;
+  background: var(--white);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.custom-calc-trigger p {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.calc-drawer {
+  margin-top: 26px;
+}
+
+.calc-drawer[hidden] {
+  display: none !important;
+}
+
+/* Enlaces discretos a Brochures en el pie de página */
+.footer-brochures {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.84rem;
+}
+
+.footer-brochures span {
+  color: #cbd5e1;
+  font-weight: 700;
+}
+
+.footer-brochures a {
+  color: #f6c967;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-brochures a:hover {
+  color: var(--white);
+}
+
+/* Ocultar botón flotante de WhatsApp en celular para que nunca tape texto */
+@media (max-width: 768px) {
+  .wa-desktop-only {
+    display: none !important;
+  }
+}
+
+@media (max-width: 980px) {
+  .hero-grid-app,
+  .steps-grid,
+  .featured-product,
+  .complements-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-screen {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .phone-mockup {
+    max-width: 300px;
+  }
+}
+
+
+/* ============================================================
+   Bloques B2B: Video, Contratistas, Tabla, Garantía, Autor,
+   Diagnóstico y Lightbox de Capturas
+   ============================================================ */
+
+.zoomable {
+  cursor: zoom-in;
+}
+
+/* Video Callout */
+.video-callout {
+  margin-top: 28px;
+  background: var(--navy);
+  color: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: center;
+  box-shadow: var(--shadow-md);
+}
+
+.video-callout h3 {
+  font-size: 1.3rem;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+
+.video-callout p {
+  font-size: 0.92rem;
+  color: #cbd5e1;
+}
+
+.video-callout .btn-outline {
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.video-slot {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #0b1220;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.video-placeholder {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.video-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  opacity: 0.45;
+  display: block;
+}
+
+.video-play-pill {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 800;
+  font-size: 0.88rem;
+  padding: 12px 20px;
+  border-radius: 999px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+  white-space: nowrap;
+}
+
+/* Para el contratista que le trabaja a empresas grandes */
+.pain-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.pain-card {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--gold);
+  border-radius: var(--radius-md);
+  padding: 24px;
+}
+
+.pain-quote {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #9c6a0c;
+  margin-bottom: 8px;
+}
+
+.pain-card h3 {
+  font-size: 1.12rem;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.pain-card p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+/* Tabla comparativa honesta */
+.compare-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+  font-size: 0.9rem;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 14px 18px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.compare-table thead th {
+  background: var(--navy);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 0.86rem;
+}
+
+.compare-table th.col-us {
+  background: #163052;
+  color: #f6c967;
+}
+
+.compare-table td.col-us {
+  background: #fdfaf2;
+  color: var(--navy);
+}
+
+.compare-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Garantía 30 días */
+.guarantee-box {
+  margin-top: 26px;
+  background: var(--emerald-soft);
+  border: 1px solid #b6e3d5;
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.guarantee-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--emerald);
+  color: var(--white);
+  display: grid;
+  place-items: center;
+  font-size: 1.3rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.guarantee-box h3 {
+  font-size: 1.05rem;
+  color: var(--navy);
+  margin-bottom: 3px;
+}
+
+.guarantee-box p {
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Quién está detrás + testimonios */
+.author-card {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  display: grid;
+  grid-template-columns: 128px 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.author-avatar {
+  width: 128px;
+  height: 128px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 3px solid var(--gold);
+  background: var(--navy);
+  box-shadow: var(--shadow-sm);
+}
+
+.author-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.author-initials {
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 2.3rem;
+  font-weight: 800;
+  color: #f6c967;
+  background: var(--navy);
+}
+
+.author-info h2 {
+  font-size: 1.55rem;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+.author-creds {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--emerald);
+  margin-bottom: 10px;
+}
+
+.author-bio {
+  font-size: 0.94rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.testimonial-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--emerald);
+  border-radius: var(--radius-md);
+  padding: 20px;
+}
+
+.testimonial-card p {
+  font-size: 0.92rem;
+  color: var(--text);
+  margin-bottom: 10px;
+  font-style: italic;
+}
+
+.testimonial-card footer {
+  background: none;
+  color: var(--text-muted);
+  padding: 0;
+  margin: 0;
+  font-size: 0.82rem;
+}
+
+/* Formulario corto de diagnóstico */
+.diag-card {
+  background: var(--navy);
+  color: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 32px;
+  align-items: center;
+  box-shadow: var(--shadow-lg);
+}
+
+.diag-intro .section-tag {
+  color: #f6c967;
+}
+
+.diag-intro h2 {
+  font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+  color: var(--white);
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+
+.diag-intro p {
+  color: #cbd5e1;
+  font-size: 0.95rem;
+}
+
+.diag-form {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.diag-field > label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #f1f5f9;
+  margin-bottom: 6px;
+}
+
+.diag-field select,
+.diag-field input[type="text"] {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(11, 21, 38, 0.85);
+  color: var(--white);
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.diag-checks {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.diag-checks label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.84rem;
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 7px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(8, 14, 26, 0.92);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  gap: 12px;
+}
+
+.lightbox[hidden] {
+  display: none !important;
+}
+
+.lightbox img {
+  max-width: min(92vw, 960px);
+  max-height: 82vh;
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  background: var(--white);
+}
+
+.lightbox-cap {
+  color: #e2e8f0;
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 18px;
+  right: 22px;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(15, 27, 45, 0.9);
+  color: var(--white);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .video-callout,
+  .pain-grid,
+  .author-card,
+  .testimonials-grid,
+  .diag-card {
+    grid-template-columns: 1fr;
+  }
+
+  .author-avatar {
+    width: 96px;
+    height: 96px;
+  }
+
+  .diag-card {
+    padding: 24px 18px;
   }
 }

@@ -9,7 +9,7 @@ Esta guía acompaña el **Hub Central** (`index.html`), la **Presentación Ejecu
 | Combo | Qué incluye | Precio sugerido | Por qué vende bien |
 | :--- | :--- | :--- | :--- |
 | **Arranque Rápido** | Pausas Activas Básico (\$190.000) + 10 cupos Formación SST 2h | **\$690.000 pago único** | Cero mensualidad. Muy fácil de aprobar por un coordinador SST o gerente; sirve como puerta de entrada para luego vender Portal SSTA. |
-| **Obra Segura** | Portal SSTA (*SG-SST + Obra*, 11–50 trab. \$680k) + Control de Jornada (*Profesional* \$420k) | **\$840.000/mes** *(ahorro de \$100k/mes + instalación de Jornada gratis)* | Resuelve los dos dolores más costosos de constructoras y contratistas: permisos de alto riesgo y liquidación de recargos/nómina. |
+| **Obra Segura** | Portal SSTA (*SG-SST + Obra*, 11–50 trab. \$680k) + Control de Jornada (*Profesional* \$420k) | **\$1.000.000/mes** *(ahorro de \$100k/mes + instalación de Jornada incluida)* | Resuelve los dos dolores más costosos de constructoras y contratistas: permisos de alto riesgo y liquidación de recargos/nómina. |
 | **Planta Cumplida** | Portal SSTA (*Esencial*, 11–50 trab. \$480k/mes) + Pausas Activas Planta (20% dto.: \$312k único) + 20% dto. en paquetes de cursos | **\$480.000/mes + complementos con 20% dto.** | Cubre auditoría Res. 0312, SVE de desórdenes músculo-esqueléticos y capacitación sin parar turnos. |
 
 > **Nota importante sobre el IVA:** Revisa tu régimen tributario actual. En los brochures nuevos dejé *"Precios en pesos colombianos (COP). Cotización formal según régimen tributario vigente"* (y en Formación SST dejé *"sin IVA adicional (no responsable de IVA)"*). Si facturas todo como persona natural no responsable de IVA, unifica todos los brochures diciendo *"Precios finales sin IVA adicional"*.
@@ -40,7 +40,7 @@ Esta guía acompaña el **Hub Central** (`index.html`), la **Presentación Ejecu
 
 ### C. Seguimiento suave (3 días después si no respondieron)
 > Hola [Nombre], ¿pudiste darle una mirada al demo?
-> Si prefieres validarlo en campo antes de decidir, podemos activar una **prueba gratis de 15 días** en Control de Jornada o montar un piloto rápido de Pausas Activas / 1 módulo gratis de Formación SST para que tu equipo lo pruebe en el celular. Me cuentas y lo coordinamos.
+> Si prefieres validarlo en vivo antes de decidir, agendamos una **demostración de 15 minutos** aplicada a tu operación o empezamos con un módulo puntual como Pausas Activas (\$190.000 pago único) para que tu equipo lo pruebe en el celular. Me cuentas y lo coordinamos.
 
 ---
 
@@ -91,7 +91,7 @@ Usa estas respuestas exactas palabra por palabra en llamada, reunión o WhatsApp
 | :--- | :--- | :--- |
 | **1. "Ya lo llevamos en Excel"** | *"Cambiar nos va a dar pereza y Excel es gratis."* | *"Totalmente válido, casi todos nuestros clientes empiezan en Excel. El tema no es Excel, sino las horas que alguien pierde digitando planillas, los errores en recargos/horas extra y que un Excel no tiene firma verificable en pantalla ni GPS ante una auditoría del Ministerio o un reclamo laboral. Lo bueno es que nuestra Suite no te quita tu Excel: te entrega los reportes listos y exportables en un clic, ahorrándote horas cada semana. ¿Cuánto tiempo se gastan hoy consolidando planillas y permisos?"* |
 | **2. "En obra no hay señal"** | *"Esto no va a servir en nuestros frentes rurales o sótanos."* | *"Justamente por eso lo construí así: trabajo en campo y sé que en obra, sótanos y carreteras no hay datos. Tanto Portal SSTA como Control de Jornada operan sin señal: el trabajador diligencia el permiso, la firma o la marcación con foto y GPS en el celular, queda guardado localmente y apenas el equipo toca señal sincroniza todo solo. Si quieres, en la prueba lo ensayamos en modo avión."* |
-| **3. "Ahorita no hay presupuesto"** | *"No quiero comprometer una mensualidad alta este mes."* | *"Lo entiendo perfecto, hoy toda empresa cuida el flujo de caja. Por eso tenemos dos salidas sin amarrarte a una mensualidad pesada: puedes empezar con **Pausas Activas desde $190.000 pago único** (sin mensualidad) o el **Combo Arranque Rápido en $690.000 único**, o activar **Control de Jornada con 15 días gratis** para que veas cuánto ahorras evitando errores de recargos y horas extra. Con un solo error de nómina que evites al mes o una sola multa de hasta 500 SMMLV que blindes, la herramienta se paga sola varias veces."* |
+| **3. "Ahorita no hay presupuesto"** | *"No quiero comprometer una mensualidad alta este mes."* | *"Lo entiendo perfecto, hoy toda empresa cuida el flujo de caja. Por eso tenemos salidas sin amarrarte a una mensualidad pesada: puedes empezar con **Pausas Activas desde $190.000 pago único** (sin mensualidad) o el **Combo Arranque Rápido en $690.000 único**, y dejar el portal completo para cuando arranque el próximo proyecto. Con un solo reproceso de nómina o una incidencia que ayudes a prevenir, la herramienta se paga sola varias veces."* |
 | **4. "Tengo que consultarlo con gerencia"** | *"Me gustó, pero yo no firmo el cheque."* | *"Excelente, hagámoslo fácil para que gerencia te diga que sí rápido. No les mandes un texto largo: te preparo hoy mismo un resumen ejecutivo de 1 página con la cotización exacta para sus [X] trabajadores, el ahorro estimado y el enlace de los demos. Incluso, si te ayuda, me conecto 10 minutos con gerencia esta semana solo para mostrarles números y cumplimiento Res. 0312. ¿Qué es lo que más le preocupa a tu gerente hoy: costos de nómina, auditoría o contratistas?"* |
 | **5. "¿Qué pasa con mis datos si cancelo?"** | *"Me da miedo quedar secuestrado por un proveedor de software."* | *"Cero secuestro de información. Tus datos son 100% de tu empresa bajo Ley 1581: en Control de Jornada y Pausas Activas todo se guarda directamente en la cuenta de Google de tu propia empresa, y en Portal SSTA puedes descargar tus actas, permisos y paquetes .zip cuando quieras. Si algún día decides no seguir, te quedas con todo tu histórico intacto. Aquí te quedas porque te ahorra tiempo, no por un contrato amarrado."* |
 | **6. "Los trabajadores no saben usar apps"** | *"Los operarios van a rechazarlo o lo van a llenar mal."* | *"Si saben mandar una nota de voz o una foto por WhatsApp, ya saben usar esto. No tienen que descargar nada de Play Store ni crear contraseñas complicadas: abren un enlace en el celular, tocan botones grandes en español, toman foto o firman con el dedo en pantalla. En 5 minutos de inducción quedan operando. Hagamos la prueba esta semana con 5 operarios de los tuyos y tú mismo ves qué tan rápido lo cogen."* |
@@ -109,7 +109,7 @@ Si enviaste cotización o hiciste demo y el prospecto se enfrió, aplica esta se
 ### Toque 2 — Día 4 (Aporte de valor + prueba sin fricción)
 > Hola [Nombre], ¿cómo va la semana en [Nombre Empresa]?
 > Te cuento que esta semana implementamos [Control de Jornada / Portal SSTA / Pausas Activas] en una operación parecida y en menos de 48 horas ya tenían las primeras actas firmadas sin usar papel.
-> Si quieres, para que no tengas que decidir sobre el papel, te activo esta semana una **prueba gratis con 5 trabajadores** (o 1 módulo de Formación SST) y lo validan en campo sin compromiso. ¿Te sirve que lo dejemos listo mañana?
+> Si quieres, para que no tengas que decidir sobre el papel, revisamos juntos el demo en **15 minutos por videollamada** aplicado al caso de tu obra o planta. ¿Te sirve mañana a las 10:00 a.m. o a las 3:00 p.m.?
 
 ### Toque 3 — Día 9 (Cierre suave / ruptura elegante que reactiva respuestas)
 > Hola [Nombre], sé que en obra/planta el día a día no da respiro, así que no quiero llenarte el WhatsApp.
@@ -121,15 +121,15 @@ Si enviaste cotización o hiciste demo y el prospecto se enfrió, aplica esta se
 
 Úsalas en los últimos 3 minutos de la demo o cuando el cliente diga *"se ve muy bueno"*. **Después de lanzar la pregunta de cierre, guarda silencio y deja que el cliente responda.**
 
-### A. Para pasar de la demo a la prueba gratis o piloto (cero fricción)
-1. *"No me creas a mí, créele a tu cuadrilla: ¿con cuál frente o con qué 5 trabajadores activamos la prueba gratis de 15 días mañana mismo?"*
+### A. Para pasar de la demo al arranque (sin fricción)
+1. *"Para arrancar ordenados sin frenar la obra: ¿con qué frente o sede te queda mejor hacer la carga inicial esta semana?"*
 2. *"Para que gerencia no decida a ciegas, montemos el piloto esta semana. Si en 15 días no ves menos reprocesos y mejores soportes, no pagas un peso. ¿Lo arrancamos el lunes o el miércoles?"*
 3. *"Podemos empezar por lo más rápido de aprobar: Pausas Activas en $190.000 pago único (se monta en 1 día) y así tu equipo coge confianza con la herramienta antes de pasar al Portal SSTA. ¿Te envío los datos para arrancarlo hoy?"*
 
 ### B. Para pasar de la demo o piloto al pago inmediato (cierre directo)
-4. *"Entre el plan **Obra Segura ($840.000/mes)** que te ahorra $100.000 mensuales más la instalación gratis, y el plan **Planta Cumplida ($480.000/mes)**, ¿cuál calza mejor con lo que necesitan resolver este mes?"*
+4. *"Entre el plan **Obra Segura ($1.000.000/mes)** que te ahorra $100.000 mensuales con la instalación de Jornada incluida, y el plan **Planta Cumplida ($480.000/mes)**, ¿cuál calza mejor con lo que necesitan resolver este mes?"*
 5. *"Si lo dejamos activo antes del viernes, la próxima quincena ya sale liquidada sin reprocesos y con evidencia firmada desde el celular. ¿Emitimos la cuenta de cobro / cotización formal a nombre de la empresa o de qué NIT?"*
-6. *"Si prefieren optimizar presupuesto anual, pagando 10 meses les entregamos 12 completos (2 meses gratis). ¿Te queda mejor arrancar mensual o aprovechamos el anual de una vez?"*
+6. *"Si prefieren optimizar presupuesto anual, pagando 10 meses les entregamos 12 completos. ¿Te queda mejor arrancar mensual o aprovechamos el plan anual de una vez?"*
 
 ---
 
@@ -157,3 +157,22 @@ Pega este pequeño fragmento justo antes de `</body>` en el `index.html` de `DEM
   ← Ver toda la Suite SST
 </a>
 ```
+
+
+---
+
+## 8. Checklist técnico para activar en 10 minutos
+
+1. **Video de 45–60 segundos (modo avión):**
+   - Graba la pantalla de tu celular en modo avión llenando un permiso de alturas, firmando en pantalla y desactivando el modo avión para mostrar la sincronización.
+   - Guarda el archivo como `assets/demo-modo-avion.mp4`. La página detecta el archivo automáticamente y muestra el reproductor.
+2. **Tu foto real en "Quién está detrás":**
+   - Guarda una foto tuya profesional (cuadrada o retrato) como `assets/carlos-foto.jpg`. Mientras no esté, la web muestra tus iniciales `CR` limpiamente.
+3. **Testimonios de tus 2 clientes activos:**
+   - Cuando tengas su autorización por escrito, abre `index.html`, busca el bloque comentado `TESTIMONIOS DE TUS 2 CLIENTES`, quita `<!--` y `-->` y reemplaza las frases, nombres y empresas.
+4. **Analítica sin cookies (GoatCounter):**
+   - Crea una cuenta gratuita en `https://www.goatcounter.com`, copia tu código y descomenta la línea `data-goatcounter` en el `<head>` de `index.html`. Medirá visitas y cada clic en los botones de WhatsApp (`click-wa-*`).
+5. **Dominio propio (~$50.000/año en lugar de `github.io`):**
+   - Compra un dominio como `portalssta.co` o `carlosriossst.com` (en Cloudflare Registrar, Namecheap o Porkbun).
+   - En tu repositorio `carcrios.github.io`, ve a **Settings → Pages → Custom domain**, escribe tu dominio y apunta los 4 registros `A` de GitHub Pages en tu DNS (`185.199.108.153`, `.109.153`, `.110.153`, `.111.153`). Activa **Enforce HTTPS**.
+   - Luego actualiza las etiquetas `og:url` y `og:image` en `index.html` con tu nuevo dominio para que al compartirlo por WhatsApp muestre la tarjeta con tu dominio propio.
