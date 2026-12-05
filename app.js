@@ -322,3 +322,90 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 });
+
+
+/* ============================================================
+   Recorrido animado paso a paso (fallback interactivo del video)
+   ============================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+  const simImg = document.getElementById('simImg');
+  const simBadge = document.getElementById('simBadge');
+  const simStepCount = document.getElementById('simStepCount');
+  const simCaption = document.getElementById('simCaption');
+  const simPlayBtn = document.getElementById('simPlayBtn');
+  const simProgressFill = document.getElementById('simProgressFill');
+
+  if (!simImg || !simPlayBtn) return;
+
+  const frames = [
+    {
+      src: 'assets/screens/ssta-permiso.png',
+      badge: '✈ Modo avión · Sin señal',
+      online: false,
+      caption: '1. Abre el Permiso de Alturas con QR sin internet'
+    },
+    {
+      src: 'assets/screens/ssta-preop.png',
+      badge: '✈ Modo avión · Guardado local',
+      online: false,
+      caption: '2. Diligencia lista de chequeo y preoperacional en campo'
+    },
+    {
+      src: 'assets/screens/ssta-firma.png',
+      badge: '✈ Modo avión · Firma en pantalla',
+      online: false,
+      caption: '3. Inspector y ejecutantes firman con el dedo en el celular'
+    },
+    {
+      src: 'assets/screens/ssta-tablero.png',
+      badge: '✓ Señal recuperada · Sincronizado',
+      online: true,
+      caption: '4. Al volver internet, la evidencia llega sola al tablero'
+    }
+  ];
+
+  let currentFrame = 0;
+  let timer = null;
+
+  function renderFrame(index) {
+    const f = frames[index];
+    simImg.style.opacity = '0.35';
+    setTimeout(() => {
+      simImg.src = f.src;
+      simImg.alt = f.caption;
+      simImg.style.opacity = '1';
+    }, 120);
+    simBadge.textContent = f.badge;
+    simBadge.className = `sim-badge ${f.online ? 'online' : 'offline'}`;
+    simStepCount.textContent = `${index + 1} / ${frames.length}`;
+    simCaption.textContent = f.caption;
+    simProgressFill.style.width = `${((index + 1) / frames.length) * 100}%`;
+  }
+
+  function stopSim() {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+    simPlayBtn.textContent = '▶ Reproducir recorrido';
+  }
+
+  function startSim() {
+    stopSim();
+    simPlayBtn.textContent = '❚❚ Pausar';
+    currentFrame = (currentFrame + 1) % frames.length;
+    renderFrame(currentFrame);
+    timer = setInterval(() => {
+      currentFrame = (currentFrame + 1) % frames.length;
+      renderFrame(currentFrame);
+    }, 2600);
+  }
+
+  simPlayBtn.addEventListener('click', () => {
+    if (timer) {
+      stopSim();
+    } else {
+      startSim();
+    }
+  });
+});

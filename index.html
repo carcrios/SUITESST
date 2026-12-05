@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portal SSTA · Permisos, ATS y Preoperacionales sin señal | Carlos Ríos SST</title>
-  <meta name="description" content="El SG-SST de campo para contratistas, obras y plantas en Colombia. Permisos de alto riesgo, ATS y preoperacionales sin señal, listos para auditoría Res. 0312 y $0 por usuario adicional." />
+  <title>Suite Digital SST · SG-SST, Nómina, Formación y Pausas Activas | Carlos Ríos</title>
+  <meta name="description" content="Cuatro soluciones digitales en el celular para contratistas, obras y plantas en Colombia: Portal SSTA (Res. 0312), Control de Jornada y nómina, Formación SST con QR y Pausas Activas firmadas." />
   <meta name="robots" content="index, follow" />
 
   <!-- Open Graph / Vista previa profesional al compartir por WhatsApp y LinkedIn -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_CO" />
-  <meta property="og:title" content="Portal SSTA · Permisos, ATS y Preoperacionales sin señal" />
-  <meta property="og:description" content="SG-SST de campo para contratistas en Colombia. Funciona sin señal, firma en pantalla, evidencias Res. 0312 y $0 por usuario adicional." />
+  <meta property="og:title" content="Suite Digital SST · SG-SST, Nómina, Formación y Pausas Activas" />
+  <meta property="og:description" content="Cuatro soluciones en el celular para obras y plantas en Colombia: permisos y Res. 0312 sin señal, control de jornada y recargos, 19 cursos con QR y pausas activas firmadas." />
   <meta property="og:url" content="https://carcrios.github.io/" />
   <meta property="og:image" content="https://carcrios.github.io/assets/screens/ssta-permiso.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -34,14 +34,14 @@
       <a href="#inicio" class="brand">
         <div class="brand-badge">CR</div>
         <span>
-          Portal SSTA · Suite SST
+          Suite Digital SST
           <small>Carlos Ríos · Especialista en SST</small>
         </span>
       </a>
       <nav class="nav-links">
         <a href="#como-funciona">Cómo funciona</a>
-        <a href="#contratistas">Para contratistas</a>
-        <a href="#comparacion">Comparación</a>
+        <a href="#soluciones">Soluciones</a>
+        <a href="#contratistas">Contratistas</a>
         <a href="#combos">Planes</a>
         <a href="#diagnostico">Diagnóstico</a>
       </nav>
@@ -57,13 +57,13 @@
     <div class="container hero-grid-app">
       <div>
         <div class="eyebrow">Res. 0312 · Dec. 1072 · Ley 1581 · Colombia</div>
-        <h1>Permisos, ATS y preoperacionales <span>sin señal</span></h1>
+        <h1>SST, nómina y formación de campo <span>sin señal</span></h1>
         <p class="hero-lead">
-          El SG-SST de campo para contratistas, obras y plantas: evidencias listas para la auditoría de tu cliente, directamente desde el celular y con <strong>$0 por usuario adicional</strong>.
+          Cuatro soluciones en el celular para contratistas, obras y plantas: <strong>SG-SST y permisos (Res. 0312)</strong>, <strong>control de jornada y recargos</strong>, <strong>19 cursos con QR</strong> y <strong>pausas activas firmadas</strong>.
         </p>
         <div class="hero-cta">
           <a href="#diagnostico" class="btn btn-gold">Recibir diagnóstico y cotización</a>
-          <a href="https://carcrios.github.io/DEMOSSTA/" target="_blank" rel="noopener" class="btn btn-outline-light" data-track="demo-hero">Probar demo ↗</a>
+          <a href="#soluciones" class="btn btn-outline-light" data-track="demo-hero">Ver las 4 soluciones ↓</a>
         </div>
       </div>
 
@@ -72,7 +72,7 @@
           <div class="phone-notch" aria-hidden="true"></div>
           <img src="assets/screens/ssta-permiso.png" class="zoomable" alt="Captura real de un Permiso de Trabajo en Alturas con código QR en Portal SSTA" loading="eager" />
         </div>
-        <div class="phone-caption">Captura real · Toca para ampliar</div>
+        <div class="phone-caption">Captura real · Portal SSTA (1 de 4 soluciones) · Toca para ampliar</div>
       </div>
     </div>
   </section>
@@ -155,15 +155,23 @@
           <a href="https://carcrios.github.io/DEMOSSTA/" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="margin-top:10px;">Probarlo tú mismo en el demo ↗</a>
         </div>
         <div class="video-slot">
-          <!-- Cuando grabes tu video de 45-60s, guárdalo como assets/demo-modo-avion.mp4 y el reproductor aparecerá automáticamente -->
+          <!-- Cuando grabes tu video de 45-60s, guárdalo como assets/demo-modo-avion.mp4 y el reproductor real aparecerá automáticamente -->
           <video id="demoVideo" controls playsinline preload="metadata" poster="assets/screens/ssta-permiso.png" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:14px;">
             <source src="assets/demo-modo-avion.mp4" type="video/mp4" />
           </video>
-          <div id="videoPlaceholder" class="video-placeholder">
-            <img src="assets/screens/ssta-permiso.png" alt="Vista previa del flujo de permiso de alturas en modo avión" />
-            <a href="https://carcrios.github.io/DEMOSSTA/" target="_blank" rel="noopener" class="video-play-pill">
-              ▶ Abrir flujo en vivo (DEMOSSTA)
-            </a>
+          <div id="videoPlaceholder" class="sim-player" aria-label="Recorrido animado del permiso de alturas sin señal">
+            <img id="simImg" src="assets/screens/ssta-permiso.png" alt="Paso 1: Permiso de alturas abierto en modo avión" />
+            <div class="sim-hud-top">
+              <span id="simBadge" class="sim-badge offline">✈ Modo avión · Sin señal</span>
+              <span id="simStepCount" class="sim-counter">1 / 4</span>
+            </div>
+            <div class="sim-hud-bottom">
+              <div id="simCaption" class="sim-caption">1. Abre el Permiso de Alturas con QR sin internet</div>
+              <div class="sim-controls">
+                <button type="button" id="simPlayBtn" class="sim-btn">▶ Reproducir recorrido</button>
+                <div class="sim-progress"><div id="simProgressFill" class="sim-progress-fill"></div></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
