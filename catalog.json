@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-07",
+  "currency": "COP",
+  "country": "CO",
+  "provider": {
+    "name": "Carlos Andrés Ríos Castillo",
+    "role": "Especialista en Seguridad y Salud en el Trabajo",
+    "license": "Licencia SST vigente en Colombia",
+    "nit": "1018455016-7",
+    "city": "Bogotá D.C., Colombia",
+    "whatsapp": "+57 323 715 7915",
+    "whatsapp_url": "https://wa.me/573237157915",
+    "email": "carcrios@gmail.com",
+    "website": "https://carcrios.github.io/"
+  },
+  "policies": {
+    "offline_capable": true,
+    "per_user_fee_ssta_and_pausas": 0,
+    "data_ownership": "Customer Google account (Colombian Law 1581 of 2012), full Excel/PDF export",
+    "pilot_guarantee": "30-day pilot: full installation fee refund if the system does not fit field operations",
+    "annual_billing_discount": "Pay 10 months, receive 12 months"
+  },
+  "products": [
+    {
+      "id": "portal-ssta",
+      "name": "Portal SSTA",
+      "category": "SG-SST, HSEQ & High-Risk Permits",
+      "demo_url": "https://carcrios.github.io/DEMOSSTA/",
+      "brochure_url": "https://carcrios.github.io/brochures/brochure-portal-ssta.html",
+      "implementation_time": "1 a 2 semanas",
+      "compliance": ["Res. 0312 de 2019", "Dec. 1072 de 2015", "Res. 1401 de 2007", "Res. 3461 de 2025", "Ley 1581 de 2012", "ISO 45001"],
+      "plans": [
+        { "name": "Micro 7", "max_workers": 10, "monthly_cop": 220000, "setup_from_cop": 900000 },
+        { "name": "SG-SST Esencial (hasta 10)", "max_workers": 10, "monthly_cop": 350000, "setup_from_cop": 2500000 },
+        { "name": "SG-SST Esencial (11 a 50)", "max_workers": 50, "monthly_cop": 480000, "setup_from_cop": 2500000 },
+        { "name": "SG-SST Esencial (51 a 200)", "max_workers": 200, "monthly_cop": 650000, "setup_from_cop": 2500000 },
+        { "name": "SG-SST Esencial (>200)", "max_workers": null, "monthly_cop": 850000, "setup_from_cop": 2500000 },
+        { "name": "SG-SST + Obra (hasta 10)", "max_workers": 10, "monthly_cop": 520000, "setup_from_cop": 3000000 },
+        { "name": "SG-SST + Obra (11 a 50)", "max_workers": 50, "monthly_cop": 680000, "setup_from_cop": 3000000 },
+        { "name": "SG-SST + Obra (51 a 200)", "max_workers": 200, "monthly_cop": 900000, "setup_from_cop": 3000000 },
+        { "name": "SG-SST + Obra (>200)", "max_workers": null, "monthly_cop": 1150000, "setup_from_cop": 3000000 },
+        { "name": "Integral HSEQ (hasta 10)", "max_workers": 10, "monthly_cop": 800000, "setup_from_cop": 4000000 },
+        { "name": "Integral HSEQ (11 a 50)", "max_workers": 50, "monthly_cop": 980000, "setup_from_cop": 4000000 },
+        { "name": "Integral HSEQ (51 a 200)", "max_workers": 200, "monthly_cop": 1250000, "setup_from_cop": 4000000 },
+        { "name": "Integral HSEQ (>200)", "max_workers": null, "monthly_cop": 1600000, "setup_from_cop": 4000000 }
+      ]
+    },
+    {
+      "id": "control-jornada",
+      "name": "Control de Jornada",
+      "category": "Field Attendance GPS & Colombian Payroll",
+      "demo_url": "https://carcrios.github.io/DEMOJORNADA/",
+      "brochure_url": "https://carcrios.github.io/brochures/brochure-control-jornada.html",
+      "implementation_time": "2 a 3 días hábiles",
+      "setup_cop": 350000,
+      "plans": [
+        { "name": "Básico", "max_workers": 25, "monthly_cop": 190000 },
+        { "name": "Profesional", "max_workers": 60, "monthly_cop": 420000 },
+        { "name": "Empresarial", "max_workers": 150, "monthly_cop": 850000, "extra_worker_cop": 5000 }
+      ]
+    },
+    {
+      "id": "formacion-sst",
+      "name": "Formación SST",
+      "category": "Interactive Safety E-Learning with Verifiable QR Certificates",
+      "demo_url": "https://carcrios.github.io/Plataformasst/",
+      "brochure_url": "https://carcrios.github.io/brochures/brochure-formacion-sst.html",
+      "implementation_time": "Inmediato",
+      "access_months": 12,
+      "volume_discounts": [
+        { "min_seats": 10, "discount_percent": 10 },
+        { "min_seats": 30, "discount_percent": 20 }
+      ],
+      "price_range_per_person_cop": { "min": 49000, "max": 119000 },
+      "courses_count": 19
+    },
+    {
+      "id": "pausas-activas",
+      "name": "Pausas Activas SST",
+      "category": "Digital Active Breaks & SVE DME Evidence",
+      "demo_url": "https://carcrios.github.io/DEMO-PAUSAS-ACTIVAS/",
+      "brochure_url": "https://carcrios.github.io/brochures/brochure-pausas-activas.html",
+      "implementation_time": "1 a 2 días hábiles",
+      "billing_model": "one_time",
+      "plans": [
+        { "name": "Básico", "max_workers": 30, "one_time_cop": 190000 },
+        { "name": "Planta", "max_workers": 150, "one_time_cop": 390000, "optional_support_monthly_cop": 60000 },
+        { "name": "Multisede", "max_workers": null, "one_time_from_cop": 790000 }
+      ]
+    }
+  ],
+  "bundles": [
+    {
+      "id": "arranque-rapido",
+      "name": "Arranque Rápido",
+      "billing": "one_time",
+      "price_cop": 690000,
+      "includes": ["Pausas Activas Básico (hasta 30 personas)", "10 cupos Formación SST 2h con QR"]
+    },
+    {
+      "id": "obra-segura",
+      "name": "Obra Segura",
+      "billing": "monthly",
+      "price_cop": 1000000,
+      "workers_range": "11 a 50",
+      "savings_monthly_cop": 100000,
+      "includes": ["Portal SSTA (SG-SST + Obra)", "Control de Jornada Profesional", "Instalación de Jornada incluida", "15% dto. en Formación SST"]
+    },
+    {
+      "id": "planta-cumplida",
+      "name": "Planta Cumplida",
+      "billing": "hybrid",
+      "monthly_cop": 480000,
+      "one_time_pausas_cop": 312000,
+      "workers_range": "11 a 50",
+      "includes": ["Portal SSTA Esencial", "Pausas Activas Planta (20% dto.)", "20% dto. en paquetes de Formación SST"]
+    }
+  ]
+}

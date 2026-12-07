@@ -409,3 +409,147 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 });
+
+
+/* ============================================================
+   Generador de Cotización Formal en PDF (1 clic desde cotizador)
+   ============================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+  const pdfBtn = document.getElementById('sum-pdf-btn');
+  if (!pdfBtn) return;
+
+  pdfBtn.addEventListener('click', () => {
+    const companyInput = document.getElementById('calc-company');
+    const companyName = (companyInput?.value || '').trim() || 'Empresa Cliente';
+    const monthlyText = document.getElementById('sum-monthly')?.textContent?.trim() || '$0/mes';
+    const oneTimeWrap = document.getElementById('sum-onetime-wrap');
+    const oneTimeText =
+      oneTimeWrap && oneTimeWrap.style.display !== 'none'
+        ? document.getElementById('sum-onetime')?.textContent?.trim() || ''
+        : '';
+    const savingsEl = document.getElementById('sum-savings');
+    const savingsText =
+      savingsEl && savingsEl.style.display !== 'none' ? savingsEl.textContent.trim() : '';
+    const perDayText = document.getElementById('sum-per-day')?.textContent?.trim() || '';
+    const items = Array.from(document.querySelectorAll('#sum-breakdown li')).map((li) => li.textContent.trim());
+
+    if (items.length === 0) {
+      alert('Selecciona al menos un módulo para generar la cotización en PDF.');
+      return;
+    }
+
+    const now = new Date();
+    const fecha = now.toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric' });
+    const consecutivo = `COT-${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`;
+    const sizeLabel = SIZE_META[currentSize]?.label || '11 a 50 trabajadores';
+
+    const esc = (s) =>
+      String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+
+    const rowsHtml = items
+      .map((line, i) => `<tr><td style="width:36px;text-align:center;color:#64748b;">${i + 1}</td><td>${esc(line)}</td></tr>`)
+      .join('');
+
+    const html = `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>${consecutivo} — Cotización Suite Digital SST</title>
+  <style>
+    @page { size: letter; margin: 14mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Inter, Arial, sans-serif; color: #1e293b; background: #fff; line-height: 1.5; }
+    .bar { background: #0f1b2d; color: #fff; padding: 22px 26px; border-radius: 12px; border-bottom: 4px solid #d99b26; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .bar h1 { font-size: 20px; margin-bottom: 3px; }
+    .bar small { color: #cbd5e1; font-size: 12px; display: block; }
+    .meta { text-align: right; font-size: 12px; color: #e2e8f0; }
+    .meta strong { color: #f6c967; font-size: 14px; display: block; }
+    .client-box { margin: 18px 0; padding: 14px 18px; background: #faf8f4; border: 1px solid #e4dfd5; border-radius: 10px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 13px; }
+    h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em; color: #0f1b2d; margin: 16px 0 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 16px; }
+    th { background: #0f1b2d; color: #fff; text-align: left; padding: 9px 12px; }
+    td { padding: 9px 12px; border-bottom: 1px solid #e5e7eb; }
+    .totals { background: #0f1b2d; color: #fff; border-radius: 12px; padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 16px; }
+    .totals .val { font-size: 24px; font-weight: 800; color: #f6c967; }
+    .totals small { color: #cbd5e1; display: block; font-size: 12px; }
+    .savings { background: #e8f6f2; border: 1px solid #b6e3d5; color: #0a5c47; padding: 10px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 700; margin-bottom: 16px; }
+    .conds { background: #faf8f4; border: 1px solid #e4dfd5; border-radius: 10px; padding: 14px 18px; font-size: 12px; color: #475569; }
+    .conds ul { margin-left: 16px; margin-top: 6px; }
+    .conds li { margin-bottom: 4px; }
+    .foot { margin-top: 22px; padding-top: 12px; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; font-size: 11.5px; color: #64748b; }
+    .no-print { margin-bottom: 14px; text-align: right; }
+    .no-print button { background: #d99b26; color: #0f1b2d; border: none; padding: 9px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    @media print { .no-print { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="no-print">
+    <button onclick="window.print()">Guardar / Imprimir PDF</button>
+  </div>
+  <div class="bar">
+    <div>
+      <h1>Suite Digital SST · Propuesta Comercial</h1>
+      <small>Carlos Andrés Ríos Castillo · Especialista en SST · Licencia SST vigente</small>
+      <small>NIT 1018455016-7 · Bogotá D.C., Colombia</small>
+    </div>
+    <div class="meta">
+      <strong>${consecutivo}</strong>
+      Fecha: ${esc(fecha)}<br/>
+      Vigencia: 15 días calendario
+    </div>
+  </div>
+
+  <div class="client-box">
+    <div><strong>Cliente:</strong> ${esc(companyName)}</div>
+    <div><strong>Tamaño del equipo:</strong> ${esc(sizeLabel)}</div>
+    <div><strong>Moneda:</strong> Pesos colombianos (COP)</div>
+  </div>
+
+  <h2>Detalle de módulos seleccionados</h2>
+  <table>
+    <thead><tr><th style="width:36px;text-align:center;">#</th><th>Concepto y tarifa</th></tr></thead>
+    <tbody>${rowsHtml}</tbody>
+  </table>
+
+  ${savingsText ? `<div class="savings">✓ ${esc(savingsText)}</div>` : ''}
+
+  <div class="totals">
+    <div>
+      <small>Inversión mensual estimada</small>
+      <div class="val">${esc(monthlyText)}</div>
+      ${perDayText ? `<small>${esc(perDayText)}</small>` : ''}
+    </div>
+    ${oneTimeText ? `<div style="text-align:right;"><small>Pago único (implementación / cupos)</small><div class="val">${esc(oneTimeText)}</div></div>` : ''}
+  </div>
+
+  <div class="conds">
+    <strong>Condiciones comerciales y tiempos de implementación:</strong>
+    <ul>
+      <li><strong>$0 por usuario adicional</strong> en Portal SSTA y Pausas Activas SST. Operación sin señal en obra y datos en la cuenta de Google de su empresa (Ley 1581 de 2012).</li>
+      <li><strong>Tiempos de implementación:</strong> Pausas Activas (1 a 2 días hábiles), Control de Jornada (2 a 3 días hábiles), Portal SSTA (1 a 2 semanas con carga desde Excel y capacitación).</li>
+      <li><strong>Garantía de piloto de 30 días:</strong> Si en el primer mes el sistema no se adapta a su operación en campo, devolvemos el valor de la instalación.</li>
+      <li><strong>Beneficio pago anual:</strong> En planes mensuales, paga 10 meses y recibe 12 completos. Cotización formal según régimen tributario vigente.</li>
+    </ul>
+  </div>
+
+  <div class="foot">
+    <div><strong>Contacto directo:</strong> WhatsApp +57 323 715 7915 · carcrios@gmail.com</div>
+    <div>Demos en vivo: carcrios.github.io</div>
+  </div>
+  <script>window.onload = function(){ setTimeout(function(){ window.print(); }, 250); };</script>
+</body>
+</html>`;
+
+    const win = window.open('', '_blank', 'width=860,height=900');
+    if (win) {
+      win.document.open();
+      win.document.write(html);
+      win.document.close();
+    } else {
+      alert('Permite las ventanas emergentes en tu navegador para abrir y guardar la cotización en PDF.');
+    }
+  });
+});

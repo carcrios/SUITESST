@@ -22,6 +22,108 @@
   <!-- Analítica ligera (GoatCounter gratuito, sin cookies): crea tu cuenta en goatcounter.com y descomenta la línea de abajo cambiando TU-CODIGO -->
   <!-- <script data-goatcounter="https://TU-CODIGO.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script> -->
 
+  <!-- Descubrimiento explícito para agentes de IA y motores generativos -->
+  <link rel="alternate" type="text/plain" title="Información estructurada para agentes de IA (llms.txt)" href="llms.txt" />
+  <link rel="alternate" type="application/json" title="Catálogo estructurado de productos y tarifas" href="catalog.json" />
+
+  <!-- Schema.org JSON-LD (Google, ChatGPT Search, Gemini, Perplexity y agentes de compras) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://carcrios.github.io/#provider",
+        "name": "Suite Digital SST · Carlos Ríos",
+        "url": "https://carcrios.github.io/",
+        "email": "carcrios@gmail.com",
+        "telephone": "+57-323-715-7915",
+        "areaServed": { "@type": "Country", "name": "Colombia" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Bogotá D.C.", "addressCountry": "CO" },
+        "founder": {
+          "@type": "Person",
+          "name": "Carlos Andrés Ríos Castillo",
+          "jobTitle": "Especialista en Seguridad y Salud en el Trabajo"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Portal SSTA",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web, Android, iOS",
+        "description": "SG-SST de campo para contratistas, obras y plantas en Colombia (Res. 0312 y Dec. 1072). Permisos de alto riesgo, ATS GTC 45, preoperacionales QR y firma en pantalla sin señal. $0 por usuario adicional.",
+        "url": "https://carcrios.github.io/DEMOSSTA/",
+        "offers": {
+          "@type": "AggregateOffer",
+          "priceCurrency": "COP",
+          "lowPrice": "220000",
+          "highPrice": "1600000",
+          "offerCount": "4"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Control de Jornada",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web, Android, iOS",
+        "description": "Marcación con GPS y foto sin señal en obra y liquidación de recargos, horas extra, nómina y prima según la ley colombiana.",
+        "url": "https://carcrios.github.io/DEMOJORNADA/",
+        "offers": {
+          "@type": "AggregateOffer",
+          "priceCurrency": "COP",
+          "lowPrice": "190000",
+          "highPrice": "850000",
+          "offerCount": "3"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Pausas Activas SST",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "Web, Android, iOS",
+        "description": "Programa digital de pausas activas con firma en pantalla, actas firmadas, alertas SVE DME y operación sin señal en pago único.",
+        "url": "https://carcrios.github.io/DEMO-PAUSAS-ACTIVAS/",
+        "offers": {
+          "@type": "AggregateOffer",
+          "priceCurrency": "COP",
+          "lowPrice": "190000",
+          "highPrice": "790000",
+          "offerCount": "3"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Realmente funciona si en la obra o bodega no hay señal?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. Portal SSTA, Control de Jornada y Pausas Activas guardan permisos, fotos, firmas y marcaciones localmente en el celular y sincronizan automáticamente al recuperar señal."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cobran por cada trabajador o supervisor nuevo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. En Portal SSTA y Pausas Activas el costo por usuario adicional es $0. En Control de Jornada se cobra tarifa fija por rango de trabajadores."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cuánto tarda la implementación?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pausas Activas SST: 1 a 2 días hábiles. Control de Jornada: 2 a 3 días hábiles. Portal SSTA: 1 a 2 semanas con carga desde Excel y capacitación."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -575,9 +677,16 @@
             <div class="calc-savings-badge" id="sum-savings" style="display:none;"></div>
             <div class="calc-per-day" id="sum-per-day"></div>
             <ul class="calc-breakdown" id="sum-breakdown"></ul>
+            <div class="calc-company-wrap" style="margin-bottom:14px;">
+              <label for="calc-company" style="display:block;font-size:0.78rem;color:#cbd5e1;margin-bottom:5px;">Nombre de tu empresa (opcional para el PDF)</label>
+              <input type="text" id="calc-company" placeholder="Ej. Montajes Andinos S.A.S." style="width:100%;padding:9px 11px;border-radius:9px;border:1px solid rgba(255,255,255,0.22);background:rgba(11,21,38,0.8);color:#fff;font-family:inherit;font-size:0.88rem;" />
+            </div>
             <a id="sum-wa-btn" href="https://wa.me/573237157915" target="_blank" rel="noopener" class="btn btn-gold" style="width:100%;" data-track="wa-calc">
               Enviar esta cotización por WhatsApp
             </a>
+            <button type="button" id="sum-pdf-btn" class="btn btn-outline-light" style="width:100%;margin-top:8px;" data-track="pdf-calc">
+              Descargar cotización formal (PDF)
+            </button>
             <small class="calc-disclaimer">Precios en COP. Pago anual: pagas 10 meses y recibes 12.</small>
           </aside>
         </div>
