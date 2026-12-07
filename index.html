@@ -39,9 +39,9 @@
         </span>
       </a>
       <nav class="nav-links">
+        <a href="#preguntar">Preguntar</a>
         <a href="#como-funciona">Cómo funciona</a>
         <a href="#soluciones">Soluciones</a>
-        <a href="#contratistas">Contratistas</a>
         <a href="#combos">Planes</a>
         <a href="#diagnostico">Diagnóstico</a>
       </nav>
@@ -101,6 +101,47 @@
       </div>
     </div>
   </div>
+
+  <!-- Bloque Interactivo estilo Coframe: Pregunta lo que necesites en vivo -->
+  <section id="preguntar" class="ask-section">
+    <div class="container">
+      <div class="ask-shell">
+        <div class="ask-head">
+          <span class="ask-live-pill"><span class="ask-dot" aria-hidden="true"></span> Asistente interactivo · Respuesta inmediata</span>
+          <h2>¿Qué quieres saber sobre tu operación?</h2>
+          <p>Escribe tu pregunta o toca un tema: calcula precios según tu número de trabajadores, consulta cursos, normativa Res. 0312 o cómo funciona sin señal.</p>
+        </div>
+
+        <form id="askForm" class="ask-bar" autocomplete="off">
+          <input
+            type="text"
+            id="askInput"
+            placeholder="Ej: Somos 35 trabajadores en obra, ¿cuánto cuesta? o ¿tienen curso de LOTO?"
+            aria-label="Escribe tu pregunta sobre la Suite Digital SST"
+          />
+          <button type="submit" class="btn btn-gold">Preguntar →</button>
+        </form>
+
+        <div class="ask-chips" aria-label="Preguntas frecuentes rápidas">
+          <button type="button" class="ask-chip" data-q="Somos 35 trabajadores en obra, ¿cuánto cuesta?">¿Cuánto cuesta para 35 en obra?</button>
+          <button type="button" class="ask-chip" data-q="¿Funciona sin señal en obra o bodega?">¿Funciona sin señal?</button>
+          <button type="button" class="ask-chip" data-q="¿Qué incluye Portal SSTA?">¿Qué incluye Portal SSTA?</button>
+          <button type="button" class="ask-chip" data-q="¿Cómo calcula recargos y nómina en Control de Jornada?">Recargos y nómina</button>
+          <button type="button" class="ask-chip" data-q="¿Qué cursos virtuales de SST tienen y cuánto valen?">Cursos con QR</button>
+          <button type="button" class="ask-chip" data-q="¿Cuánto tarda la implementación y qué garantía tiene?">Tiempos y garantía</button>
+        </div>
+
+        <div id="askThread" class="ask-thread" aria-live="polite">
+          <div class="ask-a-card ask-welcome">
+            <div class="ask-a-title">Respuestas directas con datos reales</div>
+            <div class="ask-a-body">
+              Toca cualquiera de las preguntas de arriba o escribe el número de trabajadores de tu empresa (por ejemplo: <strong>"somos 60 personas en planta"</strong>) para ver al instante el plan recomendado, los precios en COP y el acceso directo al demo.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Cómo funciona en campo (3 pasos con capturas reales + espacio de video 60s) -->
   <section id="como-funciona">
@@ -718,5 +759,6 @@
   </a>
 
   <script src="app.js"></script>
+  <script src="assistant.js"></script>
 </body>
 </html>
