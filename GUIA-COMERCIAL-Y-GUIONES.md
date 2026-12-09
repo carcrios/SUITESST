@@ -6,10 +6,23 @@ Esta guía acompaña el **Hub Central** (`index.html`), la **Presentación Ejecu
 
 ## 1. Estrategia de precios y combos recomendados
 
+**Modelo de cobro (desde 2026-12):** todo se presenta en dos partes.
+- **Implementación (pago único):** configuración, carga desde Excel, capacitación y piloto de 30 días con reembolso del 100% de este valor.
+- **Mantenimiento (mensual):** alojamiento, soporte por WhatsApp, actualizaciones normativas y respaldo. Sin permanencia.
+
+| Portal SSTA · implementación | ≤10 trab. | 11–50 | 51–200 | >200 |
+| :--- | :--- | :--- | :--- | :--- |
+| Micro 7 | \$600.000 | – | – | – |
+| SG-SST Esencial | \$1.200.000 | \$1.800.000 | \$2.500.000 | \$3.000.000 |
+| SG-SST + Obra | \$1.500.000 | \$2.200.000 | \$3.000.000 | \$3.500.000 |
+| Integral HSEQ | \$2.500.000 | \$3.200.000 | \$4.000.000 | \$4.500.000 |
+
+Control de Jornada: \$350.000 de implementación. Pausas Activas: el pago único es la implementación (mantenimiento opcional \$60.000/mes en Planta). Formación SST: por cupo, sin implementación.
+
 | Combo | Qué incluye | Precio sugerido | Por qué vende bien |
 | :--- | :--- | :--- | :--- |
 | **Arranque Rápido** | Pausas Activas Básico (\$190.000) + 10 cupos Formación SST 2h | **\$690.000 pago único** | Cero mensualidad. Muy fácil de aprobar por un coordinador SST o gerente; sirve como puerta de entrada para luego vender Portal SSTA. |
-| **Obra Segura** | Portal SSTA (*SG-SST + Obra*, 11–50 trab. \$680k) + Control de Jornada (*Profesional* \$420k) | **\$1.000.000/mes** *(ahorro de \$100k/mes + instalación de Jornada incluida)* | Resuelve los dos dolores más costosos de constructoras y contratistas: permisos de alto riesgo y liquidación de recargos/nómina. |
+| **Obra Segura** | Portal SSTA (*SG-SST + Obra*, 11–50 trab. \$680k) + Control de Jornada (*Profesional* \$420k) | **\$2.200.000 implementación única + \$1.000.000/mes de mantenimiento** *(ahorro de \$100k/mes + implementación de Jornada incluida)* | Resuelve los dos dolores más costosos de constructoras y contratistas: permisos de alto riesgo y liquidación de recargos/nómina. |
 | **Planta Cumplida** | Portal SSTA (*Esencial*, 11–50 trab. \$480k/mes) + Pausas Activas Planta (20% dto.: \$312k único) + 20% dto. en paquetes de cursos | **\$480.000/mes + complementos con 20% dto.** | Cubre auditoría Res. 0312, SVE de desórdenes músculo-esqueléticos y capacitación sin parar turnos. |
 
 > **Nota importante sobre el IVA:** Revisa tu régimen tributario actual. En los brochures nuevos dejé *"Precios en pesos colombianos (COP). Cotización formal según régimen tributario vigente"* (y en Formación SST dejé *"sin IVA adicional (no responsable de IVA)"*). Si facturas todo como persona natural no responsable de IVA, unifica todos los brochures diciendo *"Precios finales sin IVA adicional"*.

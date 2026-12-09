@@ -14,9 +14,9 @@ const CATALOG = {
     name: 'Portal SSTA · Plan Micro 7',
     scope: '1 sede · hasta 10 trabajadores (riesgo I–III)',
     price: 220000,
-    setupFee: 900000,
+    setupFee: 600000,
     billing: 'monthly',
-    unitAnchor: 'Desde $22.000/mes por trabajador · + implementación única $900.000 (garantía 30 días).'
+    unitAnchor: 'Desde $22.000/mes por trabajador.'
   },
   'ssta-esencial-10': {
     id: 'ssta-esencial-10',
@@ -24,9 +24,9 @@ const CATALOG = {
     name: 'Portal SSTA · SG-SST Esencial (hasta 10 trab.)',
     scope: '1 sede · hasta 10 trabajadores (ciclo Res. 0312 completo)',
     price: 350000,
-    setupFee: 2500000,
+    setupFee: 1200000,
     billing: 'monthly',
-    unitAnchor: 'Ciclo completo Res. 0312 · + implementación única $2.500.000 (carga Excel + 6 h capacitación).'
+    unitAnchor: 'Ciclo completo Res. 0312.'
   },
   'ssta-esencial-50': {
     id: 'ssta-esencial-50',
@@ -34,7 +34,7 @@ const CATALOG = {
     name: 'Portal SSTA · SG-SST Esencial (11 a 50 trab.)',
     scope: '1 sede · 11 a 50 trabajadores (ciclo Res. 0312 completo)',
     price: 480000,
-    setupFee: 2500000,
+    setupFee: 1800000,
     billing: 'monthly',
     planTitle: 'Incluye en SG-SST Esencial (1 sede · planta, comercio u oficina):',
     includes: [
@@ -42,7 +42,7 @@ const CATALOG = {
       'Personas y salud: personal habilitado, restricciones, PVE, ausentismo, reintegro y EPP.',
       'COPASST, Convivencia, emergencias, contratistas e informes gerenciales.'
     ],
-    unitAnchor: 'Tarifa 11–50 trab. (equipos ≤10 trab. desde $220.000/mes) · + montaje único $2.500.000.'
+    unitAnchor: 'Tarifa 11–50 trab. (equipos ≤10 trab. desde $220.000/mes).'
   },
   'ssta-esencial-150': {
     id: 'ssta-esencial-150',
@@ -52,7 +52,7 @@ const CATALOG = {
     price: 650000,
     setupFee: 2500000,
     billing: 'monthly',
-    unitAnchor: 'Desde $3.250/mes por trabajador · + implementación única $2.500.000.'
+    unitAnchor: 'Desde $3.250/mes por trabajador.'
   },
   'ssta-obra-10': {
     id: 'ssta-obra-10',
@@ -60,9 +60,9 @@ const CATALOG = {
     name: 'Portal SSTA · SG-SST + Obra (hasta 10 trab.)',
     scope: '1 sede + 1 obra activa · hasta 10 trab. (con 5 permisos alto riesgo)',
     price: 520000,
-    setupFee: 3000000,
+    setupFee: 1500000,
     billing: 'monthly',
-    unitAnchor: 'Incluye los 5 permisos de alto riesgo y QR · + implementación única $3.000.000.'
+    unitAnchor: 'Incluye los 5 permisos de alto riesgo y QR.'
   },
   'ssta-obra-50': {
     id: 'ssta-obra-50',
@@ -70,7 +70,7 @@ const CATALOG = {
     name: 'Portal SSTA · SG-SST + Obra (11 a 50 trab.)',
     scope: '1 sede + 1 obra activa · 11 a 50 trab. (con 5 permisos alto riesgo)',
     price: 680000,
-    setupFee: 3000000,
+    setupFee: 2200000,
     billing: 'monthly',
     planTitle: 'Incluye todo Esencial + Operación de Alto Riesgo en Campo:',
     includes: [
@@ -78,7 +78,7 @@ const CATALOG = {
       'ATS con peligros GTC 45, preoperacionales escaneando QR en equipos y MEDEVAC.',
       'Control diario de personal habilitado en obra y enlace de auditor por cliente.'
     ],
-    unitAnchor: 'Tarifa 11–50 trab. (hasta 10 trab.: $520.000/mes) · + montaje único $3.000.000.'
+    unitAnchor: 'Tarifa 11–50 trab. (hasta 10 trab.: $520.000/mes).'
   },
   'ssta-obra-150': {
     id: 'ssta-obra-150',
@@ -88,7 +88,7 @@ const CATALOG = {
     price: 900000,
     setupFee: 3000000,
     billing: 'monthly',
-    unitAnchor: 'Desde $4.500/mes por trabajador · + implementación única $3.000.000.'
+    unitAnchor: 'Desde $4.500/mes por trabajador.'
   },
   'ssta-integral-50': {
     id: 'ssta-integral-50',
@@ -96,7 +96,7 @@ const CATALOG = {
     name: 'Portal SSTA · Integral HSEQ (11 a 50 trab.)',
     scope: '2 sedes + 2 obras · 11 a 50 trab. (+ PESV, Ambiental e ISO 9001)',
     price: 980000,
-    setupFee: 4000000,
+    setupFee: 3200000,
     billing: 'monthly',
     planTitle: 'Incluye todo SG-SST + Obra (2 sedes + 2 obras) + Sistemas HSEQ:',
     includes: [
@@ -104,7 +104,7 @@ const CATALOG = {
       'Gestión Ambiental: matriz de aspectos, control de residuos y consumos.',
       'Calidad ISO 9001: salidas no conformes, PQRS, satisfacción y mejora continua.'
     ],
-    unitAnchor: '2 sedes + 2 obras activas incluidas · + montaje único $4.000.000.'
+    unitAnchor: '2 sedes + 2 obras activas incluidas.'
   },
   'ssta-integral-150': {
     id: 'ssta-integral-150',
@@ -114,7 +114,7 @@ const CATALOG = {
     price: 1250000,
     setupFee: 4000000,
     billing: 'monthly',
-    unitAnchor: 'HSEQ completo multisede · + implementación única $4.000.000.'
+    unitAnchor: 'HSEQ completo multisede.'
   },
 
   // Control de Jornada (Mensualidad + implementación acompañada $350.000)
@@ -132,7 +132,7 @@ const CATALOG = {
       'Programación de horarios, turnos y alertas de llegadas tarde o ausencias.',
       'Solicitud y aprobación de permisos en un toque + reporte de horas en Excel.'
     ],
-    unitAnchor: 'Equivale a $7.600/mes por trabajador · + montaje acompañado único $350.000.'
+    unitAnchor: 'Equivale a $7.600/mes por trabajador.'
   },
   'jornada-pro': {
     id: 'jornada-pro',
@@ -148,7 +148,7 @@ const CATALOG = {
       'Preliquidación del periodo en Excel para tu contador + desprendible en el celular.',
       'Cálculo de prima de servicios, intereses a cesantías y supervisores por obra.'
     ],
-    unitAnchor: 'Equivale a $7.000/mes por trabajador · + montaje acompañado único $350.000.'
+    unitAnchor: 'Equivale a $7.000/mes por trabajador.'
   },
   'jornada-emp': {
     id: 'jornada-emp',
@@ -164,7 +164,7 @@ const CATALOG = {
       'Soporte prioritario con respuesta el mismo día y capacitación a supervisores.',
       'Revisión mensual de alertas e indicadores de ausentismo y horas extra.'
     ],
-    unitAnchor: 'Equivale a $5.660/mes por trabajador · + montaje acompañado único $350.000.'
+    unitAnchor: 'Equivale a $5.660/mes por trabajador.'
   },
 
   // Formación SST (Pago único, sin cobro de instalación)
@@ -309,7 +309,7 @@ const CATALOG = {
       'Reporte de molestias por segmento corporal con alerta al 3er aviso para tu SVE DME.',
       'Aviso previo de restricciones médicas por trabajador y correo diario de cierre a SST.'
     ],
-    unitAnchor: 'Pago único ($2.600 por persona una sola vez) · sin mensualidad obligatoria.'
+    unitAnchor: 'Pago único ($2.600 por persona una sola vez) · mantenimiento opcional $60.000/mes.'
   },
   'pausas-multi': {
     id: 'pausas-multi',
@@ -357,8 +357,14 @@ function updateLiveCardPrices(onlyId = null) {
       badge.textContent = item.priceLabel
         ? item.priceLabel
         : item.billing === 'monthly'
-          ? `${formatCOP(item.price)} / mes`
+          ? `${formatCOP(item.price)} / mes mantenimiento`
           : `${formatCOP(item.price)} · pago único`;
+      const setupEl = badge.parentElement && badge.parentElement.querySelector('.setup-tag');
+      if (setupEl) {
+        setupEl.textContent = item.billing === 'monthly'
+          ? (item.setupFee > 0 ? `+ Implementación única ${formatCOP(item.setupFee)}` : 'Sin costo de implementación')
+          : (item.group === 'formacion' ? 'Sin costo de implementación' : 'Incluye implementación');
+      }
       const anchorEl = document.querySelector(`[data-anchor-for="${selId}"]`);
       if (anchorEl) anchorEl.textContent = item.unitAnchor || '';
 
