@@ -3,196 +3,282 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Brochure Control de Jornada — Suite Digital SST · Carlos Ríos</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>Dossier Control de Jornada — Asistencia GPS y Preliquidación · Carlos Ríos</title>
+  <link rel="icon" type="image/png" href="../assets/logo-cr.png" />
   <link rel="stylesheet" href="brochure-print.css" />
 </head>
-<body>
+<body data-theme="sapphire">
   <div class="print-toolbar">
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-      <a href="../index.html" class="tb-back">← Volver a la Suite</a>
-      <a href="https://carcrios.github.io/DEMOJORNADA/" target="_blank" rel="noopener" class="tb-demo">Abrir Demo Control de Jornada ↗</a>
+      <a href="../index.html">← Volver al inicio</a>
+      <a href="https://carcrios.github.io/DEMOJORNADA/" target="_blank" rel="noopener" class="tb-demo">Probar Demo Control de Jornada ↗</a>
     </div>
-    <button class="tb-print" onclick="window.print()">Guardar / Imprimir PDF</button>
+    <button class="tb-print" onclick="window.print()">Guardar / Imprimir</button>
   </div>
 
-  <!-- PÁGINA 1 -->
+  <!-- PÁGINA 1: HERRAMIENTAS DE CAMPO, GPS, FOTO Y SUPERVISIÓN -->
   <div class="page">
     <div>
-      <header class="page-hero compact">
-        <div class="hero-kicker">
-          <span>CONTROL DE JORNADA · ASISTENCIA Y NÓMINA EN CAMPO</span>
-          <span class="suite-stamp">Suite Digital SST · Carlos Ríos</span>
+      <div class="doc-topbar">
+        <div class="doc-brand">
+          <img src="../assets/logo-cr.png" alt="Logo Carlos Ríos" class="brochure-logo" />
+          <div>
+            <div class="doc-brand-kicker">Control de Jornada · Asistencia Móvil y Preliquidación</div>
+            <div class="doc-brand-sub">Carlos Andrés Ríos Castillo · Especialista en SST</div>
+          </div>
         </div>
-        <h1>Elimine errores de recargos, fugas de tiempo y demandas laborales</h1>
-        <p>Asistencia con GPS y foto sin relojes biométricos, más cálculo automático de recargos nocturnos, dominicales, festivos, horas extra y nómina según la ley colombiana — funciona incluso sin señal en obra.</p>
-        <div class="hero-badges">
-          <span class="h-badge gold">Hecho para Colombia</span>
-          <span class="h-badge">Funciona sin señal</span>
-          <span class="h-badge">Se instala en minutos</span>
-          <span class="h-badge">Implementación en 2 a 3 días</span>
+        <span class="doc-pill">Legislación Laboral Colombiana · Ley 1581</span>
+      </div>
+
+      <header class="hero-split">
+        <div>
+          <h1>Asistencia en campo con <span>GPS, foto y hora real</span>, sin relojes biométricos ni planillas.</h1>
+          <p class="hero-lead">
+            Una sola aplicación ligera para el trabajador, el supervisor de frente y la administración: captura entradas, salidas y permisos aun sin internet y convierte las marcaciones reales en recargos y horas extra calculados al instante.
+          </p>
+          <div class="hero-checks">
+            <span class="hero-check primary">✓ GPS + Foto + Hora del servidor</span>
+            <span class="hero-check">✓ Opera sin señal en obra</span>
+            <span class="hero-check">✓ Sin instalar de tiendas de apps</span>
+            <span class="hero-check">✓ Datos en cuenta Google de su empresa</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <img src="../assets/mod-jornada.jpg" alt="Trabajador registrando entrada con GPS y fotografía desde su celular en obra" />
+          <div class="hero-visual-cap">
+            <span>Marcación georreferenciada con prueba visual</span>
+            <strong>Cero hardware biométrico</strong>
+          </div>
         </div>
       </header>
-      <img src="../assets/mod-jornada.jpg" alt="Registro de asistencia con GPS y foto en obra con Control de Jornada" class="hero-banner-img" />
 
-      <main class="page-body compact">
-        <h2 class="sec-title">Del registro en campo a la nómina con recargos de ley, sin planillas a mano</h2>
-        <p class="sec-sub" style="margin-bottom:12px;">Una sola app para trabajador, supervisor y administrador. Se instala con un enlace sin tienda de apps y evita errores de liquidación.</p>
+      <main class="page-body">
+        <div class="sec-eyebrow">Herramientas de captura y supervisión diaria</div>
+        <h2 class="sec-title">Control exacto de cada cuadrilla, turno y sede desde el celular</h2>
+        <p class="sec-sub">Pensada para contratistas, obras civiles, montajes, logística y personal distribuido que no pasa por una recepción fija.</p>
 
-        <div class="grid-3" style="margin-bottom:12px;gap:10px;">
-          <div class="card" style="padding:10px 12px;">
-            <h3>Marcación con GPS y foto</h3>
-            <p>Entrada y salida en celular con ubicación, hora real y foto como soporte laboral.</p>
+        <div class="grid-2">
+          <div class="tool-card">
+            <div class="tool-head">
+              <span class="tool-num">01</span>
+              <h3>Triple Prueba: GPS + Fotografía + Servidor</h3>
+            </div>
+            <p>En cada entrada y salida la herramienta registra ubicación GPS exacta, toma foto del trabajador y sella con la hora oficial del servidor (imposible de alterar cambiando la hora del teléfono).</p>
+            <div class="tool-benefit">→ Beneficio: Elimina marcaciones por terceros y deja soporte probatorio real.</div>
           </div>
-          <div class="card" style="padding:10px 12px;">
-            <h3>Funciona sin señal</h3>
-            <p>Sin internet en obra o bodega, guarda local y sincroniza al volver cobertura.</p>
+
+          <div class="tool-card">
+            <div class="tool-head">
+              <span class="tool-num">02</span>
+              <h3>Motor Offline para Obras y Zonas Rurales</h3>
+            </div>
+            <p>Si en el sótano, bodega o vía no hay internet, la marcación queda guardada y cifrada localmente en el teléfono del colaborador y se envía sola apenas recupera cobertura.</p>
+            <div class="tool-benefit">→ Beneficio: Ningún turno queda en blanco por fallas de señal móvil.</div>
           </div>
-          <div class="card" style="padding:10px 12px;">
-            <h3>Horarios y turnos</h3>
-            <p>Turnos por obra o cuadrilla con alertas de llegadas tarde, salidas o ausencias.</p>
+
+          <div class="tool-card">
+            <div class="tool-head">
+              <span class="tool-num">03</span>
+              <h3>Programación de Horarios, Turnos y Alertas</h3>
+            </div>
+            <p>Configure turnos fijos o rotativos por persona, cuadrilla u obra. El panel detecta y resalta automáticamente llegadas tarde, salidas antes de hora o personal que no ha marcado.</p>
+            <div class="tool-benefit">→ Beneficio: El residente corrige ausencias a primera hora, no quince días después.</div>
           </div>
-          <div class="card" style="padding:10px 12px;">
-            <h3>Permisos en línea</h3>
-            <p>El trabajador solicita desde la app y el supervisor aprueba con un toque.</p>
+
+          <div class="tool-card">
+            <div class="tool-head">
+              <span class="tool-num">04</span>
+              <h3>Permisos Laborales Solicitados en un Toque</h3>
+            </div>
+            <p>El trabajador solicita citas médicas, calamidades o licencias desde su celular indicando fecha y motivo, y su jefe directo aprueba o rechaza con notificación inmediata.</p>
+            <div class="tool-benefit">→ Beneficio: Centraliza autorizaciones que antes se perdían en chats de WhatsApp.</div>
           </div>
-          <div class="card" style="padding:10px 12px;">
-            <h3>Recargos y horas extra</h3>
-            <p>Recargo nocturno, dominical, festivo y extras según legislación colombiana.</p>
+
+          <div class="tool-card">
+            <div class="tool-head">
+              <span class="tool-num">05</span>
+              <h3>Supervisores por Equipo y Multi-Obra</h3>
+            </div>
+            <p>Cada supervisor o maestro de obra visualiza únicamente a su personal asignado y valida novedades de su frente, mientras Administración consolida todas las obras y sedes en tiempo real.</p>
+            <div class="tool-benefit">→ Beneficio: Orden operativo claro cuando su empresa ejecuta varios contratos a la vez.</div>
           </div>
-          <div class="card" style="padding:10px 12px;">
-            <h3>Nómina y desprendibles</h3>
-            <p>Liquida el periodo y cada trabajador consulta su desprendible en la app.</p>
-          </div>
-          <div class="card" style="padding:10px 12px;">
-            <h3>Prima e intereses</h3>
-            <p>Calcula prima de servicios (junio y diciembre) e intereses a cesantías.</p>
-          </div>
-          <div class="card" style="padding:10px 12px;">
-            <h3>Supervisores y obras</h3>
-            <p>Cada supervisor ve su equipo. Controle varias obras o sedes a la vez.</p>
-          </div>
-          <div class="card" style="padding:10px 12px;">
-            <h3>Panel e informes Excel</h3>
-            <p>Vea en vivo quién está trabajando, alertas del día y descargue Excel.</p>
+
+          <div class="tool-card">
+            <div class="tool-head">
+              <span class="tool-num">06</span>
+              <h3>3 Perfiles en 1 App con Guías Ilustradas</h3>
+            </div>
+            <p>Se instala desde un simple enlace en Android o iPhone sin tiendas de aplicaciones, e incluye ayudas visuales paso a paso dentro de cada pantalla para cualquier nivel digital.</p>
+            <div class="tool-benefit">→ Beneficio: Adopción inmediata en cuadrillas operativas sin curvas largas de aprendizaje.</div>
           </div>
         </div>
 
-        <div class="card" style="background:#fdfbf7;padding:10px 14px;">
-          <h3>Así funciona un día normal</h3>
-          <p style="margin-top:4px;"><strong>1. Trabajador:</strong> marca con foto/GPS en su celular &nbsp;→&nbsp; <strong>2. Supervisor:</strong> ve asistencia y aprueba permisos &nbsp;→&nbsp; <strong>3. Administrador:</strong> recibe horas, recargos y nómina listos en Excel.</p>
-        </div>
-
-        <div class="callout" style="margin-top:10px;padding:10px 14px;">
-          <strong>Tus datos son tuyos (Ley 1581 de 2012):</strong> La información queda en la cuenta de Google de su empresa, con acceso por usuario y actualizaciones automáticas sin reinstalar nada.
+        <div class="flow-strip">
+          <div class="flow-step">
+            <span class="flow-badge">1</span>
+            <div>
+              <strong>El trabajador marca en 5 segundos</strong>
+              <span>Toca "Llegué", captura foto/GPS y ve en pantalla sus horas acumuladas.</span>
+            </div>
+          </div>
+          <div class="flow-step">
+            <span class="flow-badge">2</span>
+            <div>
+              <strong>El supervisor controla su frente</strong>
+              <span>Revisa quién está activo en obra, recibe alertas del día y aprueba permisos.</span>
+            </div>
+          </div>
+          <div class="flow-step">
+            <span class="flow-badge">3</span>
+            <div>
+              <strong>Contabilidad recibe todo calculado</strong>
+              <span>Descarga horas, recargos y novedades en Excel sin transcribir planillas a mano.</span>
+            </div>
+          </div>
         </div>
       </main>
     </div>
 
     <footer class="page-footer">
-      <div><strong>Carlos Andrés Ríos Castillo · Especialista en SST</strong> · NIT 1018455016-7 · Bogotá D.C.</div>
-      <div>Demo: <a href="https://carcrios.github.io/DEMOJORNADA/">carcrios.github.io/DEMOJORNADA/</a> · WhatsApp +57 323 715 7915</div>
+      <div><strong>Carlos Andrés Ríos Castillo · Especialista en SST</strong> · Licencia SST vigente · NIT 1018455016-7</div>
+      <div>Demo en vivo: <a href="https://carcrios.github.io/DEMOJORNADA/">carcrios.github.io/DEMOJORNADA/</a> · Página 1 de 2</div>
     </footer>
   </div>
 
-  <!-- PÁGINA 2 -->
+  <!-- PÁGINA 2: MOTOR DE RECARGOS, PRELIQUIDACIÓN Y GRANDES BENEFICIOS EMPRESARIALES -->
   <div class="page">
     <div>
-      <div class="page-top-bar">
-        <strong>Planes y Precios</strong>
-        <span>Control de Jornada · Suite Digital SST</span>
+      <div class="doc-topbar">
+        <div class="doc-brand">
+          <img src="../assets/logo-cr.png" alt="Logo Carlos Ríos" class="brochure-logo" />
+          <div>
+            <div class="doc-brand-kicker">Control de Jornada · Motor de Recargos y Preliquidación</div>
+            <div class="doc-brand-sub">Exactitud matemática sobre la legislación laboral colombiana vigente</div>
+          </div>
+        </div>
+        <span class="doc-pill">Exportación Excel · Transparencia Laboral</span>
       </div>
 
       <main class="page-body">
-        <h2 class="sec-title">Tarifa fija mensual: sin cobros por marcación ni relojes biométricos</h2>
-        <p class="sec-sub">Ahorre millones en equipos y reprocesos de nómina. Cambie de plan solo cuando su equipo crezca.</p>
-
-        <div class="grid-3" style="margin-bottom:16px;">
-          <div class="plan-card">
-            <div>
-              <h3>Básico</h3>
-              <div class="plan-price">$190.000/mes</div>
-              <div class="plan-meta">Hasta 25 trabajadores (~$9.500 c/u con 20 personas)</div>
-              <ul class="plan-list">
-                <li>Marcación con GPS y foto</li>
-                <li>Funciona sin señal y envía al volver</li>
-                <li>Horarios, turnos y alertas de llegadas tarde</li>
-                <li>Permisos pedidos y aprobados en app</li>
-                <li>Panel en vivo e informes en Excel</li>
-                <li>Ayuda y guías ilustradas</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="plan-card featured">
-            <div>
-              <span class="plan-pill">El más elegido</span>
-              <h3>Profesional</h3>
-              <div class="plan-price">$420.000/mes</div>
-              <div class="plan-meta">Hasta 60 trabajadores (~$8.400 c/u con 50 personas)</div>
-              <ul class="plan-list">
-                <li>Todo lo del plan Básico</li>
-                <li>Recargo nocturno, dominical y festivo</li>
-                <li>Horas extra según ley colombiana</li>
-                <li>Nómina calculada y desprendible en app</li>
-                <li>Prima de servicios e intereses cesantías</li>
-                <li>Supervisores por equipo y varias obras</li>
-                <li>Soporte por WhatsApp horario laboral</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="plan-card">
-            <div>
-              <h3>Empresarial</h3>
-              <div class="plan-price">$850.000/mes</div>
-              <div class="plan-meta">Hasta 150 trabajadores (~$5.700 c/u con 150 personas)</div>
-              <ul class="plan-list">
-                <li>Todo lo del plan Profesional</li>
-                <li>Soporte prioritario, respuesta el mismo día</li>
-                <li>Acompañamiento en cada cierre de nómina</li>
-                <li>Capacitación a supervisores y administradores</li>
-                <li>Revisión mensual de alertas e indicadores</li>
-                <li>Más de 150: $5.000 por trabajador adicional</li>
-              </ul>
-            </div>
-          </div>
+        <div class="kpi-strip">
+          <div><strong>$0</strong><span>inversión en biométricos</span></div>
+          <div><strong>100%</strong><span>recargos de ley automáticos</span></div>
+          <div><strong>2 a 3 días</strong><span>puesta en marcha guiada</span></div>
+          <div><strong>Excel</strong><span>listo para su contador</span></div>
         </div>
+
+        <div class="sec-eyebrow">Del terreno a administración sin errores humanos</div>
+        <h2 class="sec-title">Herramientas administrativas que protegen el flujo de caja y evitan reclamos</h2>
+        <p class="sec-sub">Transforme días enteros revisando hojas de asistencia y fórmulas manuales en un cierre limpio, transparente y auditable.</p>
 
         <div class="grid-2" style="margin-bottom:14px;">
-          <div class="card">
-            <h3>Instalación acompañada</h3>
-            <p><strong>$350.000 pago único.</strong> Configuramos con usted empresa, horarios, obras y personal. <strong>Incluida con pago anual</strong> o al contratar el Combo Obra Segura.</p>
+          <div class="tool-card tinted">
+            <div class="tool-head">
+              <span class="tool-num">A</span>
+              <h3>Cálculo Automático de Recargos y Extras</h3>
+            </div>
+            <p>Identifica horarios ordinarios, festivos de Colombia y franjas nocturnas para liquidar automáticamente recargo nocturno, dominical, festivo, hora extra diurna, extra nocturna y extra dominical.</p>
+            <div class="tool-benefit">→ Cero sobrecostos por errores de fórmula o redondeos manuales en quincena.</div>
           </div>
-          <div class="card">
-            <h3>Demo en vivo y pago anual</h3>
-            <p>Explore el demo interactivo sin registro antes de contratar. <strong>Pago anual:</strong> paga 10 meses y recibe 12 completos.</p>
+
+          <div class="tool-card tinted">
+            <div class="tool-head">
+              <span class="tool-num">B</span>
+              <h3>Preliquidación del Periodo para Contabilidad</h3>
+            </div>
+            <p>Consolida salario base, días trabajados, permisos, deducciones de ley y recargos en un reporte estructurado en Excel listo para que su contador valide y cargue en su sistema contable.</p>
+            <div class="tool-benefit">→ Reduce hasta en un 80% el tiempo operativo de cada cierre quincenal o mensual.</div>
+          </div>
+
+          <div class="tool-card tinted">
+            <div class="tool-head">
+              <span class="tool-num">C</span>
+              <h3>Desprendible y Consulta en el Celular</h3>
+            </div>
+            <p>Cada colaborador puede revisar desde su propia app el detalle día por día de sus jornadas registradas, el avance estimado de su periodo y sus colillas o desprendibles informativos.</p>
+            <div class="tool-benefit">→ Disminuye filas, discusiones y reclamos por horas no reconocidas.</div>
+          </div>
+
+          <div class="tool-card tinted">
+            <div class="tool-head">
+              <span class="tool-num">D</span>
+              <h3>Prima de Servicios e Intereses a Cesantías</h3>
+            </div>
+            <p>Incluye módulo especializado para calcular con base en los promedios reales del semestre la prima de servicios (junio y diciembre) y los intereses anuales sobre cesantías.</p>
+            <div class="tool-benefit">→ Prepara las obligaciones semestrales con anticipación y respaldo exacto.</div>
+          </div>
+
+          <div class="tool-card tinted">
+            <div class="tool-head">
+              <span class="tool-num">E</span>
+              <h3>Defensa Objetiva ante Reclamaciones</h3>
+            </div>
+            <p>Conserva el expediente histórico de cada marcación con foto, coordenadas, hora del servidor y aprobaciones de permisos para responder con pruebas técnicas ante cualquier revisión laboral.</p>
+            <div class="tool-benefit">→ Blindaje documental frente a controversias sobre horas extra o asistencia.</div>
+          </div>
+
+          <div class="tool-card tinted">
+            <div class="tool-head">
+              <span class="tool-num">F</span>
+              <h3>Sus Datos Viven en la Cuenta Google de su Empresa</h3>
+            </div>
+            <p>Toda la base de datos queda alojada directamente bajo la cuenta Google corporativa de su empresa (Ley 1581 de 2012), con control de accesos por usuario y actualizaciones sin reinstalar.</p>
+            <div class="tool-benefit">→ Usted es dueño permanente del 100% de su información histórica.</div>
           </div>
         </div>
 
-        <div class="roi-banner">
+        <div class="plans-section">
+          <div class="plans-header">
+            <h3>Planes mensuales fijos (sin cobros por marcación ni equipos)</h3>
+            <span>Sin cláusula de permanencia · Cambie de plan solo al crecer</span>
+          </div>
+          <div class="plans-grid-3">
+            <div class="mini-plan">
+              <div class="mini-plan-top">
+                <span class="mini-plan-name">1. Plan Básico</span>
+              </div>
+              <div class="mini-plan-price">$190.000 <small>/ mes</small></div>
+              <div class="mini-plan-desc">Hasta 25 trabajadores. Marcación GPS y foto sin señal, turnos, alertas, permisos en app y reporte Excel.</div>
+            </div>
+            <div class="mini-plan featured">
+              <div class="mini-plan-top">
+                <span class="mini-plan-name">2. Plan Profesional</span>
+                <span class="mini-plan-badge">Más elegido</span>
+              </div>
+              <div class="mini-plan-price">$420.000 <small>/ mes</small></div>
+              <div class="mini-plan-desc">Hasta 60 trabajadores. Suma recargos, horas extra, preliquidación Excel, desprendibles, prima y multi-obra.</div>
+            </div>
+            <div class="mini-plan">
+              <div class="mini-plan-top">
+                <span class="mini-plan-name">3. Plan Empresarial</span>
+              </div>
+              <div class="mini-plan-price">$850.000 <small>/ mes</small></div>
+              <div class="mini-plan-desc">Hasta 150 trabajadores. Suma soporte mismo día, cierre acompañado y capacitación (+150 trab.: $5.000 c/u).</div>
+            </div>
+          </div>
+          <div class="plans-subnote">
+            <strong>Implementación acompañada:</strong> <strong>$350.000 pago único</strong> (dejamos configurados su empresa, horarios, turnos, obras y personal en 2 a 3 días hábiles).
+          </div>
+        </div>
+
+        <div class="cta-banner">
           <div>
-            <span class="roi-tag">ROI inmediato · Ahorro en nómina y equipos</span>
-            <p>Un solo error de liquidación en recargos o una reclamación laboral por falta de prueba de asistencia supera varios meses del sistema. Además ahorra <strong>$1.200.000+ por cada reloj biométrico</strong> que no compra ni mantiene.</p>
+            <strong>Pruebe Control de Jornada hoy mismo con datos de ejemplo</strong>
+            <p>Implementación acompañada en <strong>2 a 3 días hábiles</strong>: dejamos configurados sus horarios, turnos, obras, supervisores y nómina inicial de trabajadores.</p>
           </div>
-          <div class="roi-metric">
-            <strong>$280 / día</strong>
-            <span>por trabajador (Plan Pro)</span>
-          </div>
+          <a href="https://carcrios.github.io/DEMOJORNADA/" target="_blank" rel="noopener" class="cta-pill">Abrir Demo en vivo ↗</a>
         </div>
 
-        <div class="callout dark" style="margin-top:12px;">
-          <strong>Agende su demostración de 15 minutos hoy:</strong> WhatsApp <strong>+57 323 715 7915</strong> · Demo sin registro: <a href="https://carcrios.github.io/DEMOJORNADA/">carcrios.github.io/DEMOJORNADA/</a><br/>
-          Precios en COP. Cotización formal según régimen tributario vigente. Si cancela, toda la información sigue siendo suya en su cuenta de Google.
+        <div class="norm-note">
+          <strong>Alcance técnico y condición tributaria unificada:</strong> Control de Jornada es una herramienta de control de asistencia en campo y preliquidación laboral que entrega reportes en Excel como insumo para su contador o software contable (no reemplaza la transmisión de Nómina Electrónica ante la DIAN). Tarifas y propuestas en <strong>carcrios.github.io</strong>: valores finales en pesos colombianos (COP), sin IVA adicional (Régimen Persona Natural No Responsable de IVA · NIT 1018455016-7; soporte mediante Cuenta de Cobro para Documento Soporte DIAN Res. 000167/2021 y RUT). Política Ley 1581 en <em>carcrios.github.io/legal.html</em>.
         </div>
       </main>
     </div>
 
     <footer class="page-footer">
-      <div><strong>Carlos Andrés Ríos Castillo · Especialista en SST</strong> · NIT 1018455016-7 · Licencia SST vigente</div>
-      <div>WhatsApp <strong>+57 323 715 7915</strong> · carcrios@gmail.com · carcrios.github.io</div>
+      <div><strong>Carlos Andrés Ríos Castillo · Especialista en SST</strong> · Bogotá D.C., Colombia</div>
+      <div>WhatsApp <a href="https://wa.me/573237157915">+57 323 715 7915</a> · carcrios@gmail.com · <a href="https://carcrios.github.io/">carcrios.github.io</a> · Página 2 de 2</div>
     </footer>
   </div>
 </body>

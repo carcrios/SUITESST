@@ -53,7 +53,7 @@ Hola [Nombre],
 Soy **Carlos Andrés Ríos Castillo**, Especialista en Seguridad y Salud en el Trabajo. Ayudo a constructoras, contratistas y plantas industriales en Colombia a reemplazar planillas de papel y hojas de Excel sueltas por aplicaciones prácticas que funcionan en el celular incluso sin señal.
 
 Te comparto nuestra **Suite Digital SST**, donde cada módulo puede implementarse de forma independiente o integrada:
-1. **Portal SSTA:** Más de 60 módulos sobre Res. 0312 y Dec. 1072 (permisos de alto riesgo, ATS GTC 45, preoperacionales QR, EPP, FURAT automático y auditoría).
+1. **Portal SSTA:** Más de 60 módulos sobre Res. 0312 y Dec. 1072 (permisos de alto riesgo y QR en campo, planeación del sistema, control de personal habilitado/salud/PVE/ausentismo/reintegro, e indicadores de gerencia).
 2. **Control de Jornada:** Marcación con GPS y foto + liquidación automática de recargos, horas extra, nómina y prima según ley colombiana.
 3. **Formación SST:** 19 cursos virtuales interactivos con simuladores de planta y constancia verificable con QR.
 4. **Pausas Activas SST:** Evidencia firmada en pantalla, actas automáticas y alertas de molestias para el SVE DME (pago único, sin mensualidad).
@@ -161,18 +161,23 @@ Pega este pequeño fragmento justo antes de `</body>` en el `index.html` de `DEM
 
 ---
 
-## 8. Checklist técnico para activar en 10 minutos
+## 8. Checklist rápido de confianza máxima (los 3 ajustes que solo tú puedes subir)
 
-1. **Video de 45–60 segundos (modo avión):**
-   - Graba la pantalla de tu celular en modo avión llenando un permiso de alturas, firmando en pantalla y desactivando el modo avión para mostrar la sincronización.
-   - Guarda el archivo como `assets/demo-modo-avion.mp4`. La página detecta el archivo automáticamente y muestra el reproductor.
-2. **Tu foto real en "Quién está detrás":**
-   - Guarda una foto tuya profesional (cuadrada o retrato) como `assets/carlos-foto.jpg`. Mientras no esté, la web muestra tus iniciales `CR` limpiamente.
-3. **Testimonios de tus 2 clientes activos:**
-   - Cuando tengas su autorización por escrito, abre `index.html`, busca el bloque comentado `TESTIMONIOS DE TUS 2 CLIENTES`, quita `<!--` y `-->` y reemplaza las frases, nombres y empresas.
-4. **Analítica sin cookies (GoatCounter):**
-   - Crea una cuenta gratuita en `https://www.goatcounter.com`, copia tu código y descomenta la línea `data-goatcounter` en el `<head>` de `index.html`. Medirá visitas y cada clic en los botones de WhatsApp (`click-wa-*`).
-5. **Dominio propio (~$50.000/año en lugar de `github.io`):**
-   - Compra un dominio como `portalssta.co` o `carlosriossst.com` (en Cloudflare Registrar, Namecheap o Porkbun).
-   - En tu repositorio `carcrios.github.io`, ve a **Settings → Pages → Custom domain**, escribe tu dominio y apunta los 4 registros `A` de GitHub Pages en tu DNS (`185.199.108.153`, `.109.153`, `.110.153`, `.111.153`). Activa **Enforce HTTPS**.
-   - Luego actualiza las etiquetas `og:url` y `og:image` en `index.html` con tu nuevo dominio para que al compartirlo por WhatsApp muestre la tarjeta con tu dominio propio.
+1. **Quitar el aviso `"Esta empresa no tiene licencia registrada"` de tu repo `DEMOSSTA`:**
+   - Entra a tu repositorio `DEMOSSTA` (`https://carcrios.github.io/DEMOSSTA/`). En la vista **Gestión**, el sistema muestra el banner `"Licencia: Esta empresa no tiene licencia registrada. El portal sigue funcionando. Pide la renovación a tu proveedor."`
+   - En el código de `DEMOSSTA`, envuelve ese aviso con una validación de modo demo para que nunca aparezca en la URL pública:
+     ```js
+     const esModoDemo = location.hostname.includes('github.io') || window.DEMO_MODE === true;
+     if (!esModoDemo && !empresaTieneLicencia) {
+       mostrarAvisoLicencia();
+     }
+     ```
+2. **Subir una foto real tuya en obra como portada (`assets/hero-sst.jpg`):**
+   - Ya reemplazamos la imagen anterior para eliminar los carnés con texto deformado por IA, pero **una foto real tuya con casco y chaleco en obra o planta** vende al especialista 10 veces más.
+   - Tómate una foto horizontal (proporción 16:9, buena luz natural, sosteniendo el celular en campo) y guárdala encima de `assets/hero-sst.jpg`.
+3. **Conseguir y activar tus primeros 2 casos / pilotos reales:**
+   - Envíale hoy este mensaje por WhatsApp a 2 colegas HSEQ o directores de obra de confianza:
+     > *"Hola [Nombre], construí un sistema para llevar permisos de alto riesgo sin señal, pausas activas firmadas o control de jornada con GPS desde el celular. Estoy abriendo **2 cupos de Empresa Piloto por 30 días** para montarlo con tu cuadrilla real. Mi único acuerdo: si al día 30 les ahorra tiempo de verdad, me autorizas una frase corta con tu cargo y logo como caso real (y decides si continúan con tarifa fija); si no les sirve, te quedas con todos los exportables en Excel sin compromiso. ¿Lo probamos en un frente esta semana?"*
+   - Apenas tengas su autorización por escrito, abre `index.html`, busca `PLANTILLA LISTA PARA TUS 2 PRIMEROS CASOS`, borra `<!--` y `-->` y escribe sus frases reales, nombre, cargo y empresa.
+4. **Dominio propio (~$50.000/año en lugar de `github.io`):**
+   - En tu repositorio `carcrios.github.io`, ve a **Settings → Pages → Custom domain**, apunta los 4 registros `A` de GitHub Pages (`185.199.108.153`, `.109.153`, `.110.153`, `.111.153`), activa **Enforce HTTPS** y actualiza `og:url` / `og:image` en `index.html`.

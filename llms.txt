@@ -1,38 +1,45 @@
-# Suite Digital SST — Carlos Andrés Ríos Castillo (Colombia)
+# Carlos Ríos · Soluciones Digitales SST (Colombia)
 
-> Ecosistema de 4 aplicaciones web/móviles para Seguridad y Salud en el Trabajo (SST), control de jornada/nómina y capacitación industrial en Colombia. Diseñadas por un Especialista en SST con licencia vigente para contratistas, obras y plantas. Operan sin señal (modo avión), con firma en pantalla, códigos QR y $0 por usuario adicional en Portal SSTA y Pausas Activas.
+> Ecosistema de 4 aplicaciones web/móviles para Seguridad y Salud en el Trabajo (SST), control de jornada/nómina y capacitación industrial en Colombia. Construidas por un Especialista en SST con licencia vigente para contratistas, obras y plantas. Operan sin señal (modo avión), con firma en pantalla, códigos QR y $0 por usuario adicional en Portal SSTA y Pausas Activas.
 
-- Sitio principal: https://carcrios.github.io/
+- Sitio principal y cotizador PDF instantáneo: https://carcrios.github.io/
 - Catálogo estructurado (JSON): https://carcrios.github.io/catalog.json
+- Política de Tratamiento de Datos (Ley 1581 de 2012) y Términos: https://carcrios.github.io/legal.html
 - Contacto directo WhatsApp: +57 323 715 7915 (https://wa.me/573237157915)
 - Correo: carcrios@gmail.com
 - Responsable: Carlos Andrés Ríos Castillo · Especialista en SST · Licencia SST vigente · NIT 1018455016-7 · Bogotá D.C., Colombia
 
-## Diferenciadores clave (verificados)
-- **Funciona sin señal (offline / modo avión):** Portal SSTA, Control de Jornada y Pausas Activas guardan permisos, fotos, firmas y marcaciones en el celular y sincronizan automáticamente al recuperar señal con hora del servidor.
-- **$0 por usuario adicional:** En Portal SSTA y Pausas Activas no se cobra por usuario; todos los supervisores y trabajadores ingresan sin costo extra.
-- **Propiedad de los datos (Ley 1581 de 2012):** La información queda en la cuenta de Google de la empresa cliente, exportable en Excel y PDF en cualquier momento.
-- **Garantía de piloto de 30 días:** Si en el primer mes el sistema no se adapta a la operación en campo, se devuelve el valor de la instalación.
-- **Pago anual:** En planes mensuales, paga 10 meses y recibe 12 completos.
+## Condiciones verificadas para Compras, Contabilidad y Operación
+- **Funciona sin señal (offline / modo avión):** Portal SSTA, Control de Jornada y Pausas Activas guardan permisos, fotos, firmas y marcaciones en el celular y sincronizan automáticamente al recuperar conexión con hora real del servidor.
+- **$0 por usuario adicional y sin cláusula de permanencia:** En Portal SSTA y Pausas Activas ingresan todos los supervisores, contratistas y trabajadores sin cobro por licencia individual y sin amarres contractuales.
+- **Propiedad de los datos (Ley 1581 de 2012):** La información queda alojada en la cuenta de Google de la empresa cliente, exportable en Excel y PDF en cualquier momento.
+- **Garantía de piloto de 30 días:** Si durante los primeros 30 días el sistema no se adapta a la operación real en campo, se reembolsa el 100% del valor de la implementación inicial.
+- **Soporte contable y tributario en Colombia:** Persona Natural No Responsable de IVA (NIT 1018455016-7, Bogotá D.C.). Valores finales en COP sin IVA adicional. Se entrega cotización formal en PDF con NIT, Cuenta de Cobro para Documento Soporte DIAN (DSNO — Res. 000167 de 2021) y Kit de Alta de Proveedor (RUT actualizado, certificación bancaria, copia de cédula, licencia SST vigente y planilla PILA cuando aplique). Pagos vía transferencia bancaria ACH o Wompi (PSE, Tarjeta, Nequi).
 
-## 1. Portal SSTA (Producto principal — SG-SST, HSEQ y Alto Riesgo)
+## 1. Portal SSTA (SG-SST, HSEQ y Alto Riesgo)
 - Demo sin registro: https://carcrios.github.io/DEMOSSTA/
 - Brochure PDF/HTML: https://carcrios.github.io/brochures/brochure-portal-ssta.html
 - Marco normativo: Res. 0312 de 2019, Dec. 1072 de 2015, Res. 1401 de 2007, Res. 3461 de 2025, Ley 1581 de 2012, ISO 45001.
-- Qué incluye: 60+ módulos conectados; 5 permisos de alto riesgo (alturas, caliente, confinados, izaje, eléctrico) con firma en pantalla; ATS GTC 45; preoperacionales con QR; EPP y dotación; lectura automática de FURAT; MEDEVAC; paquete mensual por cliente/obra en PDF/Excel y enlace de auditor con fecha de vencimiento; PESV, Ambiental e ISO 9001.
+- Alcance funcional (60+ módulos):
+  - **Planear el sistema:** Plan anual de trabajo, presupuesto, matriz de peligros GTC 45, matriz legal, normograma y kit documental.
+  - **Personas y salud:** Control de personal habilitado (cursos, aptitud y seguridad social por vencer), ficha del trabajador, restricciones, PVE, ausentismo y reintegro.
+  - **Indicadores y gerencia:** Frecuencia, severidad y ausentismo, investigación de accidentes (5 porqués), informes mensuales en PDF, tablero gerencial, control de contratistas, paquete mensual por cliente/obra y enlace de auditor con vencimiento.
+  - **Operación en campo (incluida desde plan SG-SST + Obra e Integral):** 5 permisos de alto riesgo (alturas, caliente, confinados, izaje, eléctrico) firmados en pantalla, ATS GTC 45, preoperacionales con QR, EPP/dotación y MEDEVAC.
+  - **Sistemas adicionales (incluidos en plan Integral HSEQ):** Seguridad vial (PESV), Gestión Ambiental y Calidad ISO 9001.
 - Implementación: 1 a 2 semanas (carga masiva desde Excel, marca, formatos y 6 horas de capacitación).
-- Planes mensuales (COP):
-  - Micro 7 (hasta 10 trab., riesgo I–III, 1 sede): $220.000/mes (instalación desde $900.000).
-  - SG-SST Esencial (1 sede): Hasta 10: $350.000 | 11–50: $480.000 | 51–200: $650.000 | >200: $850.000/mes (instalación desde $2.500.000).
-  - SG-SST + Obra (1 sede + 1 obra activa): Hasta 10: $520.000 | 11–50: $680.000 | 51–200: $900.000 | >200: $1.150.000/mes (instalación desde $3.000.000).
-  - Integral HSEQ (2 sedes + 2 obras): Hasta 10: $800.000 | 11–50: $980.000 | 51–200: $1.250.000 | >200: $1.600.000/mes (instalación desde $4.000.000).
+- Tarifas mensuales fijas (COP, sin IVA adicional):
+  - Micro 7 (1 sede · hasta 10 trab. riesgo I–III): $220.000/mes (implementación única: $900.000).
+  - SG-SST Esencial (1 sede): Hasta 10: $350.000 | 11–50: $480.000 | 51–200: $650.000 | >200: $850.000/mes (implementación única: $2.500.000).
+  - SG-SST + Obra (1 sede + 1 obra activa): Hasta 10: $520.000 | 11–50: $680.000 | 51–200: $900.000 | >200: $1.150.000/mes (implementación única: $3.000.000).
+  - Integral HSEQ (2 sedes + 2 obras activas): Hasta 10: $800.000 | 11–50: $980.000 | 51–200: $1.250.000 | >200: $1.600.000/mes (implementación única: $4.000.000).
+  - Adicionales: Obra adicional $100.000/mes | Sede adicional $120.000/mes.
 
-## 2. Control de Jornada (Asistencia GPS y Nómina Colombiana)
+## 2. Control de Jornada (Asistencia GPS y Preliquidación Laboral Colombiana)
 - Demo sin registro: https://carcrios.github.io/DEMOJORNADA/
 - Brochure PDF/HTML: https://carcrios.github.io/brochures/brochure-control-jornada.html
-- Qué incluye: Marcación con GPS, foto y hora real sin relojes biométricos (funciona sin señal); permisos en línea; cálculo de recargos nocturnos, dominicales, festivos y horas extra según ley colombiana; nómina, desprendibles en app, prima e intereses; supervisores por obra.
-- Implementación: 2 a 3 días hábiles ($350.000 pago único; incluida con pago anual o Combo Obra Segura).
-- Planes mensuales (COP):
+- Qué incluye: Marcación con GPS, foto y hora del servidor sin relojes biométricos (funciona sin señal); permisos en línea; preliquidación automática de recargos nocturnos, dominicales, festivos, horas extra, pagos del periodo, desprendibles en celular, prima e intereses en Excel para contabilidad (nota legal: es herramienta de asistencia y preliquidación, no reemplaza la transmisión de Nómina Electrónica ante la DIAN).
+- Implementación acompañada: 2 a 3 días hábiles ($350.000 pago único).
+- Tarifas mensuales fijas (COP, sin IVA adicional):
   - Básico (hasta 25 trab.): $190.000/mes.
   - Profesional (hasta 60 trab.): $420.000/mes.
   - Empresarial (hasta 150 trab.): $850.000/mes (>150: $5.000 por trabajador adicional).
@@ -40,23 +47,24 @@
 ## 3. Formación SST (19 Cursos Virtuales Interactivos con QR)
 - Plataforma: https://carcrios.github.io/Plataformasst/
 - Brochure y catálogo PDF/HTML: https://carcrios.github.io/brochures/brochure-formacion-sst.html
-- Qué incluye: 19 cursos de 1, 2 y 4 horas (LOTO, Trabajo en Caliente, Vigía, Izaje, Andamios, Amoniaco, Primeros Auxilios, Brigada, SGA, RETIE, Herramientas, Soldadura, COPASST, Convivencia, BPM) con simuladores táctiles, panel corporativo y constancia en PDF firmada por especialista SST con QR verificable. Acceso 12 meses.
-- Precios (COP, sin IVA adicional - no responsable de IVA): Desde $49.000 hasta $119.000 por persona. Descuentos: 10% desde 10 cupos, 20% desde 30 cupos o paquetes por perfil.
+- Qué incluye: Simuladores táctiles de planta, audio, panel corporativo con carga Excel y constancia en PDF firmada por Especialista SST con código QR verificable (acceso durante 12 meses).
+- Los 19 cursos y tarifas por persona (COP, pago único sin IVA adicional):
+  - **4 horas ($119.000 c/u):** (1) Etiquetado y Bloqueo de Energías Peligrosas - LOTO, (2) Seguridad en Trabajo en Caliente, (3) Observador de Fuego - Vigía de Incendios.
+  - **2 horas alto riesgo y emergencias ($89.000 c/u):** (4) Aislamiento Seguro de Energías Peligrosas Avanzado, (5) Aparejamiento de Cargas - Izaje Seguro, (6) Armado y Desarmado Seguro de Andamios, (7) Manejo Seguro de Amoniaco NH3 en Refrigeración, (8) Primeros Auxilios y Soporte Vital Básico SVB, (9) Brigada de Emergencias y Evacuación.
+  - **2 horas técnicos ($79.000 c/u):** (10) Manejo Seguro de Sustancias Químicas SGA, (11) Riesgo Eléctrico para No Electricistas RETIE, (12) Herramientas Eléctricas Portátiles, (13) Mecánica Básica Industrial y Seguridad en Mantenimiento, (14) Seguridad en Soldadura y Corte, (15) Almacenamiento y Apilamiento de Cargas.
+  - **2 horas comités ($69.000 c/u):** (16) COPASST: Comité Paritario de SST, (17) Comité de Convivencia Laboral.
+  - **Entrada / planta ($49.000 c/u):** (18) Manipulación Higiénica de Alimentos BPM (2h), (19) LOTO para Operarios en lenguaje sencillo (1h).
+  - **Opciones corporativas (tarifas plenas):** Ruta Operario de Planta 4 cursos (LOTO 4h + Caliente 4h + RETIE 2h + Herramientas 2h): $396.000 | 10 cupos técnicos 2h: $790.000 | 30 cupos técnicos 2h: $2.370.000.
 
 ## 4. Pausas Activas SST (SVE DME — Pago Único)
 - Demo sin registro: https://carcrios.github.io/DEMO-PAUSAS-ACTIVAS/
 - Brochure PDF/HTML: https://carcrios.github.io/brochures/brochure-pausas-activas.html
 - Qué incluye: 24 ejercicios con foto real y guía por voz en español, firma con el dedo, acta firmada y planilla mensual automáticas, alertas por molestias corporales (SVE DME), restricciones médicas y correo diario de cierre de turno. Sin mensualidad obligatoria.
 - Implementación: 1 a 2 días hábiles.
-- Planes pago único (COP):
+- Tarifas de pago único (COP, sin IVA adicional):
   - Básico (hasta 30 personas, 1 turno): $190.000 único.
   - Planta (hasta 150 personas, 2 turnos): $390.000 único (+ $60.000/mes acompañamiento opcional).
-  - Multisede: desde $790.000 único.
+  - Multisede: desde $790.000 único (según número de sedes).
 
-## Paquetes Integrados (Combos)
-- **Arranque Rápido:** $690.000 COP pago único (Pausas Activas Básico + 10 cupos Formación SST 2h).
-- **Obra Segura:** $1.000.000/mes (Portal SSTA SG-SST + Obra 11–50 trab. + Control de Jornada Profesional; ahorro $100.000/mes + instalación de Jornada incluida + 15% dto. en Formación SST).
-- **Planta Cumplida:** $480.000/mes (Portal Esencial 11–50 trab.) + Pausas Activas Planta en $312.000 único (20% dto.) + 20% dto. en paquetes de Formación SST.
-
-## Cómo cotizar o contratar
-- Enviar tamaño del equipo, tipo de operación (obra/planta) y módulos de interés a WhatsApp: https://wa.me/573237157915 o correo carcrios@gmail.com.
+## Cómo generar propuesta PDF o contratar
+- Generar cotización formal con NIT al instante en https://carcrios.github.io/#soluciones o escribir a WhatsApp https://wa.me/573237157915 / carcrios@gmail.com.

@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.0",
-  "updated_at": "2026-12-07",
+  "schema_version": "1.1",
+  "updated_at": "2026-12-09",
   "currency": "COP",
   "country": "CO",
   "provider": {
@@ -17,9 +17,25 @@
   "policies": {
     "offline_capable": true,
     "per_user_fee_ssta_and_pausas": 0,
+    "no_lock_in_contract": true,
+    "discounts_policy": "Fixed transparent pricing without promotional discounts",
+    "tax_regime": "Persona Natural No Responsable de IVA (valores finales en COP sin IVA adicional)",
+    "additional_vat_percent": 0,
+    "accounting_documents": [
+      "Cotización formal en PDF con NIT 1018455016-7",
+      "Cuenta de Cobro para Documento Soporte DIAN (DSNO - Res. 000167 de 2021)",
+      "RUT actualizado",
+      "Certificación bancaria",
+      "Copia de Licencia SST vigente y planilla PILA cuando aplique"
+    ],
+    "payment_methods": [
+      "Transferencia bancaria empresarial ACH contra Orden de Compra",
+      "Wompi en línea (PSE, Tarjeta, Nequi)"
+    ],
     "data_ownership": "Customer Google account (Colombian Law 1581 of 2012), full Excel/PDF export",
-    "pilot_guarantee": "30-day pilot: full installation fee refund if the system does not fit field operations",
-    "annual_billing_discount": "Pay 10 months, receive 12 months"
+    "privacy_and_terms_url": "https://carcrios.github.io/legal.html",
+    "pilot_guarantee": "30-day pilot: 100% refund of initial setup fee if the system does not fit field operations",
+    "instant_pdf_quote_url": "https://carcrios.github.io/#soluciones"
   },
   "products": [
     {
@@ -30,34 +46,52 @@
       "brochure_url": "https://carcrios.github.io/brochures/brochure-portal-ssta.html",
       "implementation_time": "1 a 2 semanas",
       "compliance": ["Res. 0312 de 2019", "Dec. 1072 de 2015", "Res. 1401 de 2007", "Res. 3461 de 2025", "Ley 1581 de 2012", "ISO 45001"],
+      "feature_groups": {
+        "planear_el_sistema": ["Plan anual de trabajo", "Presupuesto SST", "Matriz de peligros GTC 45", "Matriz legal y normograma", "Kit documental Res. 0312"],
+        "personas_y_salud": ["Control de personal habilitado (cursos, aptitud y seguridad social por vencer)", "Ficha del trabajador", "Restricciones médicas", "PVE", "Ausentismo y reintegro"],
+        "indicadores_y_gerencia": ["Frecuencia, severidad y ausentismo", "Investigación de accidentes (5 porqués)", "Informes mensuales en PDF", "Control de contratistas y paquete por cliente", "Enlace de auditor con vencimiento"],
+        "operacion_en_campo_obra_and_integral": ["5 permisos de alto riesgo firmados en pantalla (alturas, caliente, confinados, izaje, eléctrico)", "ATS GTC 45", "Preoperacionales por código QR", "EPP y dotación", "MEDEVAC"],
+        "hseq_integral_only": ["Seguridad vial (PESV)", "Gestión ambiental", "Calidad ISO 9001"]
+      },
+      "addons_monthly_cop": {
+        "extra_project_obra": 100000,
+        "extra_site_sede": 120000
+      },
       "plans": [
-        { "name": "Micro 7", "max_workers": 10, "monthly_cop": 220000, "setup_from_cop": 900000 },
-        { "name": "SG-SST Esencial (hasta 10)", "max_workers": 10, "monthly_cop": 350000, "setup_from_cop": 2500000 },
-        { "name": "SG-SST Esencial (11 a 50)", "max_workers": 50, "monthly_cop": 480000, "setup_from_cop": 2500000 },
-        { "name": "SG-SST Esencial (51 a 200)", "max_workers": 200, "monthly_cop": 650000, "setup_from_cop": 2500000 },
-        { "name": "SG-SST Esencial (>200)", "max_workers": null, "monthly_cop": 850000, "setup_from_cop": 2500000 },
-        { "name": "SG-SST + Obra (hasta 10)", "max_workers": 10, "monthly_cop": 520000, "setup_from_cop": 3000000 },
-        { "name": "SG-SST + Obra (11 a 50)", "max_workers": 50, "monthly_cop": 680000, "setup_from_cop": 3000000 },
-        { "name": "SG-SST + Obra (51 a 200)", "max_workers": 200, "monthly_cop": 900000, "setup_from_cop": 3000000 },
-        { "name": "SG-SST + Obra (>200)", "max_workers": null, "monthly_cop": 1150000, "setup_from_cop": 3000000 },
-        { "name": "Integral HSEQ (hasta 10)", "max_workers": 10, "monthly_cop": 800000, "setup_from_cop": 4000000 },
-        { "name": "Integral HSEQ (11 a 50)", "max_workers": 50, "monthly_cop": 980000, "setup_from_cop": 4000000 },
-        { "name": "Integral HSEQ (51 a 200)", "max_workers": 200, "monthly_cop": 1250000, "setup_from_cop": 4000000 },
-        { "name": "Integral HSEQ (>200)", "max_workers": null, "monthly_cop": 1600000, "setup_from_cop": 4000000 }
+        { "sku": "ssta-micro", "name": "Micro 7", "max_workers": 10, "sites": 1, "active_projects": 0, "includes_high_risk_permits": false, "monthly_cop": 220000, "setup_cop": 900000 },
+        { "sku": "ssta-esencial-10", "name": "SG-SST Esencial (hasta 10)", "max_workers": 10, "sites": 1, "active_projects": 0, "includes_high_risk_permits": false, "monthly_cop": 350000, "setup_cop": 2500000 },
+        { "sku": "ssta-esencial-50", "name": "SG-SST Esencial (11 a 50)", "max_workers": 50, "sites": 1, "active_projects": 0, "includes_high_risk_permits": false, "monthly_cop": 480000, "setup_cop": 2500000 },
+        { "sku": "ssta-esencial-150", "name": "SG-SST Esencial (51 a 200)", "max_workers": 200, "sites": 1, "active_projects": 0, "includes_high_risk_permits": false, "monthly_cop": 650000, "setup_cop": 2500000 },
+        { "sku": "ssta-esencial-200plus", "name": "SG-SST Esencial (>200)", "max_workers": null, "sites": 1, "active_projects": 0, "includes_high_risk_permits": false, "monthly_cop": 850000, "setup_cop": 2500000 },
+        { "sku": "ssta-obra-10", "name": "SG-SST + Obra (hasta 10)", "max_workers": 10, "sites": 1, "active_projects": 1, "includes_high_risk_permits": true, "monthly_cop": 520000, "setup_cop": 3000000 },
+        { "sku": "ssta-obra-50", "name": "SG-SST + Obra (11 a 50)", "max_workers": 50, "sites": 1, "active_projects": 1, "includes_high_risk_permits": true, "monthly_cop": 680000, "setup_cop": 3000000 },
+        { "sku": "ssta-obra-150", "name": "SG-SST + Obra (51 a 200)", "max_workers": 200, "sites": 1, "active_projects": 1, "includes_high_risk_permits": true, "monthly_cop": 900000, "setup_cop": 3000000 },
+        { "sku": "ssta-obra-200plus", "name": "SG-SST + Obra (>200)", "max_workers": null, "sites": 1, "active_projects": 1, "includes_high_risk_permits": true, "monthly_cop": 1150000, "setup_cop": 3000000 },
+        { "sku": "ssta-integral-10", "name": "Integral HSEQ (hasta 10)", "max_workers": 10, "sites": 2, "active_projects": 2, "includes_high_risk_permits": true, "monthly_cop": 800000, "setup_cop": 4000000 },
+        { "sku": "ssta-integral-50", "name": "Integral HSEQ (11 a 50)", "max_workers": 50, "sites": 2, "active_projects": 2, "includes_high_risk_permits": true, "monthly_cop": 980000, "setup_cop": 4000000 },
+        { "sku": "ssta-integral-150", "name": "Integral HSEQ (51 a 200)", "max_workers": 200, "sites": 2, "active_projects": 2, "includes_high_risk_permits": true, "monthly_cop": 1250000, "setup_cop": 4000000 },
+        { "sku": "ssta-integral-200plus", "name": "Integral HSEQ (>200)", "max_workers": null, "sites": 2, "active_projects": 2, "includes_high_risk_permits": true, "monthly_cop": 1600000, "setup_cop": 4000000 }
       ]
     },
     {
       "id": "control-jornada",
       "name": "Control de Jornada",
-      "category": "Field Attendance GPS & Colombian Payroll",
+      "category": "Field Attendance GPS & Colombian Pre-Payroll Calculation (Not DIAN Electronic Payroll)",
       "demo_url": "https://carcrios.github.io/DEMOJORNADA/",
       "brochure_url": "https://carcrios.github.io/brochures/brochure-control-jornada.html",
       "implementation_time": "2 a 3 días hábiles",
       "setup_cop": 350000,
+      "dian_electronic_payroll_transmission": false,
+      "features": [
+        "Marcación con GPS, hora del servidor y foto sin relojes biométricos (funciona sin señal)",
+        "Cálculo de recargos nocturnos, dominicales, festivos y horas extra según ley colombiana",
+        "Preliquidación del periodo en Excel para contabilidad, desprendibles en celular, prima e intereses (no reemplaza Nómina Electrónica DIAN)",
+        "Permisos en línea y supervisores por obra o cuadrilla"
+      ],
       "plans": [
-        { "name": "Básico", "max_workers": 25, "monthly_cop": 190000 },
-        { "name": "Profesional", "max_workers": 60, "monthly_cop": 420000 },
-        { "name": "Empresarial", "max_workers": 150, "monthly_cop": 850000, "extra_worker_cop": 5000 }
+        { "sku": "jornada-basico", "name": "Básico", "max_workers": 25, "monthly_cop": 190000 },
+        { "sku": "jornada-pro", "name": "Profesional", "max_workers": 60, "monthly_cop": 420000 },
+        { "sku": "jornada-emp", "name": "Empresarial", "max_workers": 150, "monthly_cop": 850000, "extra_worker_cop": 5000 }
       ]
     },
     {
@@ -68,12 +102,34 @@
       "brochure_url": "https://carcrios.github.io/brochures/brochure-formacion-sst.html",
       "implementation_time": "Inmediato",
       "access_months": 12,
-      "volume_discounts": [
-        { "min_seats": 10, "discount_percent": 10 },
-        { "min_seats": 30, "discount_percent": 20 }
-      ],
       "price_range_per_person_cop": { "min": 49000, "max": 119000 },
-      "courses_count": 19
+      "courses_count": 19,
+      "corporate_options": [
+        { "sku": "form-operario", "name": "Ruta Operario de Planta (LOTO 4h + Caliente 4h + RETIE 2h + Herramientas 2h)", "one_time_cop": 396000 },
+        { "sku": "form-10", "name": "10 cupos corporativos técnicos 2h (con panel empresa)", "one_time_cop": 790000 },
+        { "sku": "form-30", "name": "30 cupos corporativos técnicos 2h (con panel empresa)", "one_time_cop": 2370000 }
+      ],
+      "courses": [
+        { "name": "Etiquetado y Bloqueo de Energías Peligrosas (LOTO)", "hours": 4, "price_cop": 119000 },
+        { "name": "Seguridad en Trabajo en Caliente", "hours": 4, "price_cop": 119000 },
+        { "name": "Observador de Fuego (Vigía de Incendios)", "hours": 4, "price_cop": 119000 },
+        { "name": "Aislamiento Seguro de Energías Peligrosas (Avanzado)", "hours": 2, "price_cop": 89000 },
+        { "name": "Aparejamiento de Cargas (Izaje Seguro)", "hours": 2, "price_cop": 89000 },
+        { "name": "Armado y Desarmado Seguro de Andamios", "hours": 2, "price_cop": 89000 },
+        { "name": "Manejo Seguro de Amoniaco (NH3) en Refrigeración", "hours": 2, "price_cop": 89000 },
+        { "name": "Primeros Auxilios y Soporte Vital Básico (SVB)", "hours": 2, "price_cop": 89000 },
+        { "name": "Brigada de Emergencias y Evacuación", "hours": 2, "price_cop": 89000 },
+        { "name": "Manejo Seguro de Sustancias Químicas (SGA)", "hours": 2, "price_cop": 79000 },
+        { "name": "Riesgo Eléctrico para No Electricistas (RETIE)", "hours": 2, "price_cop": 79000 },
+        { "name": "Herramientas Eléctricas Portátiles", "hours": 2, "price_cop": 79000 },
+        { "name": "Mecánica Básica Industrial y Seguridad en Mantenimiento", "hours": 2, "price_cop": 79000 },
+        { "name": "Seguridad en Soldadura y Corte", "hours": 2, "price_cop": 79000 },
+        { "name": "Almacenamiento y Apilamiento de Cargas", "hours": 2, "price_cop": 79000 },
+        { "name": "COPASST: Comité Paritario de SST", "hours": 2, "price_cop": 69000 },
+        { "name": "Comité de Convivencia Laboral", "hours": 2, "price_cop": 69000 },
+        { "name": "Manipulación Higiénica de Alimentos (BPM)", "hours": 2, "price_cop": 49000 },
+        { "name": "LOTO para Operarios (lenguaje sencillo)", "hours": 1, "price_cop": 49000 }
+      ]
     },
     {
       "id": "pausas-activas",
@@ -83,38 +139,17 @@
       "brochure_url": "https://carcrios.github.io/brochures/brochure-pausas-activas.html",
       "implementation_time": "1 a 2 días hábiles",
       "billing_model": "one_time",
+      "features": [
+        "24 ejercicios con foto real y guía por voz en español (funciona sin señal)",
+        "Firma con el dedo en pantalla: genera acta firmada y planilla mensual en PDF",
+        "Registro de molestias por segmento corporal con alerta a los 3 reportes (SVE DME)",
+        "Restricciones médicas por trabajador y correo diario de cierre de turno"
+      ],
       "plans": [
-        { "name": "Básico", "max_workers": 30, "one_time_cop": 190000 },
-        { "name": "Planta", "max_workers": 150, "one_time_cop": 390000, "optional_support_monthly_cop": 60000 },
-        { "name": "Multisede", "max_workers": null, "one_time_from_cop": 790000 }
+        { "sku": "pausas-basico", "name": "Básico", "max_workers": 30, "one_time_cop": 190000 },
+        { "sku": "pausas-planta", "name": "Planta", "max_workers": 150, "one_time_cop": 390000, "optional_support_monthly_cop": 60000 },
+        { "sku": "pausas-multi", "name": "Multisede", "max_workers": null, "one_time_from_cop": 790000 }
       ]
-    }
-  ],
-  "bundles": [
-    {
-      "id": "arranque-rapido",
-      "name": "Arranque Rápido",
-      "billing": "one_time",
-      "price_cop": 690000,
-      "includes": ["Pausas Activas Básico (hasta 30 personas)", "10 cupos Formación SST 2h con QR"]
-    },
-    {
-      "id": "obra-segura",
-      "name": "Obra Segura",
-      "billing": "monthly",
-      "price_cop": 1000000,
-      "workers_range": "11 a 50",
-      "savings_monthly_cop": 100000,
-      "includes": ["Portal SSTA (SG-SST + Obra)", "Control de Jornada Profesional", "Instalación de Jornada incluida", "15% dto. en Formación SST"]
-    },
-    {
-      "id": "planta-cumplida",
-      "name": "Planta Cumplida",
-      "billing": "hybrid",
-      "monthly_cop": 480000,
-      "one_time_pausas_cop": 312000,
-      "workers_range": "11 a 50",
-      "includes": ["Portal SSTA Esencial", "Pausas Activas Planta (20% dto.)", "20% dto. en paquetes de Formación SST"]
     }
   ]
 }

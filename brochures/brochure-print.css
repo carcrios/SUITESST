@@ -1,27 +1,59 @@
 /* ============================================================
-   Estilos compartidos para Brochures Imprimibles (Hoja Carta)
-   Suite Digital SST · Carlos Ríos — Editorial Corporativo
+   Sistema Editorial Ejecutivo para Brochures (Hoja Carta)
+   Carlos Ríos · Soluciones Digitales SST
+   Estética limpia, luminosa, fotos completas y foco 100% en
+   herramientas desarrolladas y beneficios operativos
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
 
 :root {
-  --navy-deep: #0b1526;
-  --navy: #0f1b2d;
-  --navy-light: #1a2d4a;
-  --gold: #d99b26;
-  --gold-bright: #f6c967;
-  --gold-soft: #fdf5e6;
-  --emerald: #0d7a5f;
-  --emerald-soft: #e8f6f2;
-  --cream: #faf8f4;
-  --white: #ffffff;
-  --border: #e4dfd5;
-  --border-strong: #d3ccbe;
-  --text: #1e293b;
-  --muted: #556275;
+  --ink: #0a0a0a;
+  --ink-2: #1e293b;
+  --muted: #475569;
+  --subtle: #64748b;
+  --bg-canvas: #e2e8f0;
+  --page-bg: #ffffff;
+  --surface: #f8fafc;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  /* Tema por defecto: Esmeralda Ejecutivo (Portal SSTA / Suite) */
+  --accent: #047857;
+  --accent-dark: #065f46;
+  --accent-soft: #ecfdf5;
+  --accent-border: #a7f3d0;
+
   --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+body[data-theme="emerald"] {
+  --accent: #047857;
+  --accent-dark: #065f46;
+  --accent-soft: #ecfdf5;
+  --accent-border: #a7f3d0;
+}
+
+body[data-theme="sapphire"] {
+  --accent: #1d4ed8;
+  --accent-dark: #1e3a8a;
+  --accent-soft: #eff6ff;
+  --accent-border: #bfdbfe;
+}
+
+body[data-theme="violet"] {
+  --accent: #6d28d9;
+  --accent-dark: #4c1d95;
+  --accent-soft: #f5f3ff;
+  --accent-border: #ddd6fe;
+}
+
+body[data-theme="amber"] {
+  --accent: #b45309;
+  --accent-dark: #78350f;
+  --accent-soft: #fffbeb;
+  --accent-border: #fde68a;
 }
 
 * {
@@ -32,553 +64,559 @@
 
 body {
   font-family: var(--font-sans);
-  background: linear-gradient(180deg, #cfd6e1 0%, #dde2ea 100%);
-  color: var(--text);
-  line-height: 1.5;
+  background: var(--bg-canvas);
+  color: var(--ink-2);
+  line-height: 1.48;
   -webkit-font-smoothing: antialiased;
-  padding: 24px 16px 60px;
+  padding: 24px 16px 56px;
 }
 
 h1, h2, h3, h4 {
   font-family: var(--font-display);
+  color: var(--ink);
+  letter-spacing: -0.025em;
 }
 
-/* Barra superior solo en pantalla (no se imprime) */
+/* Barra superior flotante en pantalla (oculta al imprimir) */
 .print-toolbar {
   max-width: 850px;
-  margin: 0 auto 20px;
-  background: linear-gradient(135deg, var(--navy-deep) 0%, #152847 100%);
-  color: var(--white);
-  padding: 12px 20px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin: 0 auto 18px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  padding: 10px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
-  box-shadow: 0 10px 28px rgba(11, 21, 38, 0.22);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
 }
 
 .print-toolbar a,
 .print-toolbar button {
   font-family: var(--font-sans);
-  font-size: 0.85rem;
+  font-size: 0.83rem;
   font-weight: 600;
   padding: 8px 14px;
-  border-radius: 8px;
-  border: 1px solid transparent;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
   cursor: pointer;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  transition: transform 0.18s ease, background 0.18s ease;
+  background: #ffffff;
+  color: var(--ink);
+  transition: all 0.16s ease;
 }
 
 .print-toolbar a:hover,
 .print-toolbar button:hover {
   transform: translateY(-1px);
-}
-
-.tb-back {
-  background: rgba(255, 255, 255, 0.09);
-  color: var(--white);
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: var(--ink);
 }
 
 .tb-demo {
-  background: rgba(13, 122, 95, 0.28);
-  color: #9bf2da;
-  border-color: rgba(155, 242, 218, 0.35);
+  background: var(--accent-soft) !important;
+  border-color: var(--accent-border) !important;
+  color: var(--accent-dark) !important;
+  font-weight: 700 !important;
 }
 
 .tb-print {
-  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-  color: var(--navy-deep);
-  box-shadow: 0 3px 10px rgba(217, 155, 38, 0.35);
+  background: var(--ink) !important;
+  border-color: var(--ink) !important;
+  color: #ffffff !important;
 }
 
-/* Hoja tamaño carta */
+/* Hoja Tamaño Carta Exacta */
 .page {
   width: 100%;
   max-width: 850px;
-  min-height: 1100px;
-  margin: 0 auto 28px;
-  background: var(--cream);
-  border-radius: 10px;
+  min-height: 1096px;
+  margin: 0 auto 26px;
+  background: var(--page-bg);
+  border-radius: 14px;
+  border-top: 5px solid var(--accent);
   overflow: hidden;
-  box-shadow: 0 16px 42px rgba(11, 21, 38, 0.18), 0 2px 8px rgba(11, 21, 38, 0.08);
+  box-shadow: 0 20px 48px rgba(15, 23, 42, 0.12);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
 
-/* Hero Editorial */
-.page-hero {
-  position: relative;
-  background:
-    radial-gradient(ellipse 65% 85% at 92% 10%, rgba(217, 155, 38, 0.18) 0%, transparent 65%),
-    linear-gradient(135deg, var(--navy-deep) 0%, #132542 58%, #19345c 100%);
-  color: var(--white);
-  padding: 36px 40px 30px;
-  border-bottom: 3px solid var(--gold);
+/* Encabezado de marca superior */
+.doc-topbar {
+  padding: 18px 36px 14px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
 }
 
-.page-hero.emerald {
-  background:
-    radial-gradient(ellipse 65% 85% at 92% 10%, rgba(246, 201, 103, 0.16) 0%, transparent 65%),
-    linear-gradient(135deg, #091d30 0%, #0b3c3c 58%, #0d5a4b 100%);
-  border-bottom: 3px solid var(--gold);
+.doc-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
 }
 
-.hero-kicker {
-  font-family: var(--font-display);
+.brochure-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  padding: 2px;
+  flex-shrink: 0;
+}
+
+.doc-brand-kicker {
+  font-size: 0.71rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.doc-brand-sub {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.doc-pill {
   font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-  color: var(--gold-bright);
-  margin-bottom: 11px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-dark);
+  white-space: nowrap;
+}
+
+/* Portada Dividida a 2 Columnas (Foto completa SIN recortes de cabezas) */
+.hero-split {
+  padding: 22px 36px 20px;
+  background: linear-gradient(180deg, var(--surface) 0%, #ffffff 100%);
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.hero-split h1 {
+  font-size: 1.72rem;
+  line-height: 1.12;
+  font-weight: 800;
+  margin-bottom: 9px;
+  color: var(--ink);
+}
+
+.hero-split h1 span {
+  color: var(--accent);
+}
+
+.hero-lead {
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.52;
+  margin-bottom: 13px;
+}
+
+.hero-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hero-check {
+  font-size: 0.73rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  color: var(--ink-2);
+}
+
+.hero-check.primary {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+
+.hero-visual {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.12);
+}
+
+.hero-visual img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+.hero-visual-cap {
+  padding: 7px 12px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
 }
 
-.suite-stamp {
-  font-family: var(--font-sans);
-  font-size: 0.68rem;
-  font-weight: 600;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  color: #e2e8f0;
-  padding: 4px 11px;
-  border-radius: 999px;
-  letter-spacing: 0.05em;
+.hero-visual-cap strong {
+  color: var(--accent-dark);
 }
 
-.page-hero h1 {
-  font-size: 2.18rem;
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
-  margin-bottom: 12px;
-  color: #ffffff;
-}
-
-.page-hero p {
-  font-size: 0.96rem;
-  line-height: 1.55;
-  color: #cbd5e1;
-  max-width: 670px;
-}
-
-.hero-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 18px;
-}
-
-.h-badge {
-  padding: 5px 12px;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  background: rgba(255, 255, 255, 0.09);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: var(--white);
-}
-
-.h-badge.gold {
-  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-  color: var(--navy-deep);
-  border-color: var(--gold-bright);
-  font-weight: 700;
-}
-
-/* Imagen panorámica debajo del hero */
-.hero-banner-img {
-  width: 100%;
-  height: 155px;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-  border-bottom: 3px solid var(--gold);
-}
-
-/* Miniatura panorámica para tarjetas del Brochure Maestro */
-.module-thumb {
-  width: 100%;
-  height: 86px;
-  object-fit: cover;
-  object-position: center;
-  border-radius: 8px;
-  margin-bottom: 8px;
-  display: block;
-}
-
-.page-hero.compact {
-  padding: 24px 40px 20px;
-}
-
-.page-hero.compact h1 {
-  font-size: 1.95rem;
-  margin-bottom: 8px;
-}
-
-.page-hero.compact .hero-badges {
-  margin-top: 12px;
-}
-
+/* Cuerpo de página */
 .page-body {
-  padding: 28px 40px;
+  padding: 20px 36px 18px;
   flex: 1;
 }
 
-.page-body.compact {
-  padding: 18px 40px;
-}
-
-.page-top-bar {
-  background: linear-gradient(90deg, var(--navy-deep) 0%, #162c4d 100%);
-  color: var(--white);
-  padding: 13px 40px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.79rem;
-  border-bottom: 2px solid var(--gold);
-}
-
-.page-top-bar strong {
-  font-family: var(--font-display);
-  color: var(--gold-bright);
-  letter-spacing: 0.06em;
+.sec-eyebrow {
+  font-size: 0.7rem;
+  font-weight: 800;
   text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 3px;
 }
 
 .sec-title {
-  font-size: 1.26rem;
+  font-size: 1.18rem;
   font-weight: 800;
-  color: var(--navy-deep);
-  margin-bottom: 5px;
-  letter-spacing: -0.018em;
+  color: var(--ink);
+  margin-bottom: 4px;
 }
 
 .sec-sub {
-  font-size: 0.87rem;
+  font-size: 0.83rem;
   color: var(--muted);
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
-/* Grids */
-.grid-3 {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-}
-
-.grid-2 {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-}
-
-.grid-4 {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-}
-
-/* Cards */
-.card {
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 16px;
-  box-shadow: 0 3px 10px rgba(11, 21, 38, 0.045), 0 1px 2px rgba(11, 21, 38, 0.03);
-}
-
-.card h3 {
-  font-size: 0.94rem;
-  font-weight: 700;
-  color: var(--navy-deep);
-  margin-bottom: 5px;
-  letter-spacing: -0.01em;
-}
-
-.card p {
-  font-size: 0.81rem;
-  color: var(--muted);
-  line-height: 1.46;
-}
-
-/* KPI Strip */
+/* Franja de métricas clave / capacidades */
 .kpi-strip {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  background: var(--emerald-soft);
-  border: 1px solid #bce4d6;
+  gap: 10px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
   border-radius: 12px;
-  padding: 16px;
-  margin-bottom: 20px;
+  padding: 11px 14px;
+  margin-bottom: 14px;
   text-align: center;
-  box-shadow: 0 2px 8px rgba(13, 122, 95, 0.06);
-}
-
-.kpi-strip.gold-bg {
-  background: var(--gold-soft);
-  border-color: #ecd095;
-  box-shadow: 0 2px 8px rgba(217, 155, 38, 0.08);
 }
 
 .kpi-strip strong {
   display: block;
   font-family: var(--font-display);
-  font-size: 1.42rem;
+  font-size: 1.24rem;
   font-weight: 800;
-  color: var(--navy-deep);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  color: var(--accent-dark);
+  line-height: 1.15;
 }
 
 .kpi-strip span {
-  font-size: 0.74rem;
-  color: var(--muted);
+  font-size: 0.72rem;
+  color: var(--ink-2);
+  font-weight: 500;
 }
 
-/* ROI Banner (Bloque destacado de retorno de inversión) */
-.roi-banner {
-  background:
-    radial-gradient(ellipse 55% 90% at 95% 20%, rgba(217, 155, 38, 0.22) 0%, transparent 65%),
-    linear-gradient(135deg, var(--navy-deep) 0%, #152b4c 65%, #0f3a3a 100%);
-  color: var(--white);
-  border: 1.5px solid rgba(217, 155, 38, 0.55);
-  border-left: 5px solid var(--gold);
+/* Grillas de herramientas y beneficios */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 11px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 11px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+/* Tarjeta de Herramienta Desarrollada */
+.tool-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 16px 20px;
-  margin: 18px 0;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tool-card.tinted {
+  background: var(--surface);
+}
+
+.tool-head {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  box-shadow: 0 8px 22px rgba(11, 21, 38, 0.14);
+  gap: 8px;
 }
 
-.roi-banner h3,
-.roi-banner strong {
+.tool-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-dark);
   font-family: var(--font-display);
-  color: var(--gold-bright);
-  font-size: 0.98rem;
+  font-size: 0.73rem;
   font-weight: 800;
-  letter-spacing: -0.01em;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
 }
 
-.roi-banner p {
-  font-size: 0.8rem;
-  color: #dbe4f0;
-  line-height: 1.45;
+.tool-card h3 {
+  font-size: 0.89rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.tool-card p {
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.44;
+}
+
+.tool-benefit {
   margin-top: 3px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--accent-dark);
 }
 
-.roi-banner .roi-metric {
-  font-family: var(--font-display);
-  font-size: 1.55rem;
-  font-weight: 800;
-  color: var(--gold-bright);
-  line-height: 1.05;
-  white-space: nowrap;
-  padding-right: 16px;
-  border-right: 1px solid rgba(255, 255, 255, 0.16);
-}
-
-/* Pricing cards */
-.plan-card {
-  background: var(--white);
+/* Miniatura limpia para Brochure Maestro (16:10 completa sin cortar rostros) */
+.suite-app-card {
+  background: #ffffff;
   border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  box-shadow: 0 3px 10px rgba(11, 21, 38, 0.045);
+  border-radius: 12px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 148px 1fr;
 }
 
-.plan-card.featured {
-  background:
-    radial-gradient(circle at top right, rgba(217, 155, 38, 0.18) 0%, transparent 58%),
-    linear-gradient(160deg, var(--navy-deep) 0%, #172e52 100%);
-  color: var(--white);
-  border: 2px solid var(--gold);
-  box-shadow: 0 12px 28px rgba(11, 21, 38, 0.2), 0 0 0 1px rgba(246, 201, 103, 0.25);
+.suite-app-card img {
+  width: 100%;
+  height: 100%;
+  min-height: 118px;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
 }
 
-.plan-card.featured h3 {
-  color: var(--white);
+.suite-app-body {
+  padding: 11px 14px;
 }
 
-.plan-card.featured .plan-price {
-  color: var(--gold-bright);
-}
-
-.plan-card.featured p,
-.plan-card.featured li {
-  color: #cbd5e1;
-}
-
-.plan-pill {
-  display: inline-block;
-  font-family: var(--font-display);
-  font-size: 0.67rem;
+.suite-app-tag {
+  font-size: 0.68rem;
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #fce09b 0%, var(--gold-bright) 48%, var(--gold) 100%);
-  color: var(--navy-deep);
-  margin-bottom: 9px;
-  box-shadow: 0 2px 8px rgba(217, 155, 38, 0.38);
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin-bottom: 2px;
 }
 
-.plan-card h3 {
-  font-size: 1.08rem;
-  font-weight: 800;
-  color: var(--navy-deep);
-  margin-bottom: 4px;
+.suite-app-body h3 {
+  font-size: 0.95rem;
+  margin-bottom: 3px;
 }
 
-.plan-price {
-  font-family: var(--font-display);
-  font-size: 1.48rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--navy-deep);
-  margin: 8px 0 4px;
-}
-
-.plan-meta {
-  font-size: 0.76rem;
+.suite-app-body p {
+  font-size: 0.77rem;
   color: var(--muted);
-  margin-bottom: 12px;
+  line-height: 1.42;
+  margin-bottom: 5px;
 }
 
-.plan-card.featured .plan-meta {
-  color: #a9b8ce;
+.suite-app-demo {
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--accent-dark);
 }
 
-.plan-list {
-  list-style: none;
+/* Flujo operativo paso a paso */
+.flow-strip {
+  margin-top: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 14px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.flow-step {
   display: flex;
-  flex-direction: column;
-  gap: 5px;
-  font-size: 0.78rem;
+  align-items: flex-start;
+  gap: 9px;
 }
 
-.plan-list li {
-  padding-left: 16px;
-  position: relative;
-}
-
-.plan-list li::before {
-  content: '✓';
-  position: absolute;
-  left: 0;
-  color: var(--emerald);
+.flow-badge {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
   font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-top: 1px;
 }
 
-.plan-card.featured .plan-list li::before {
-  color: var(--gold-bright);
+.flow-step strong {
+  display: block;
+  font-size: 0.79rem;
+  color: var(--ink);
 }
 
-/* Tables */
-table.data-table {
+.flow-step span {
+  font-size: 0.74rem;
+  color: var(--muted);
+  line-height: 1.38;
+}
+
+/* Tabla limpia para catálogo de cursos o tiempos de implementación */
+table.clean-table {
   width: 100%;
   border-collapse: collapse;
-  background: var(--white);
+  border: 1px solid var(--border);
   border-radius: 10px;
   overflow: hidden;
-  border: 1px solid var(--border);
-  font-size: 0.78rem;
-  box-shadow: 0 2px 8px rgba(11, 21, 38, 0.04);
+  font-size: 0.76rem;
 }
 
-table.data-table th {
-  background: var(--navy-deep);
-  color: var(--white);
-  text-align: left;
-  padding: 8px 10px;
+table.clean-table th {
+  background: var(--surface);
+  color: var(--ink);
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 0.76rem;
-  letter-spacing: 0.02em;
+  text-align: left;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border-strong);
 }
 
-table.data-table td {
+table.clean-table td {
   padding: 6px 10px;
   border-bottom: 1px solid var(--border);
+  color: var(--ink-2);
 }
 
-table.data-table tr:last-child td {
+table.clean-table tr:last-child td {
   border-bottom: none;
 }
 
-table.data-table tr:nth-child(even) td {
-  background: #fbfaf7;
-}
-
-/* Callout / Note */
-.callout {
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-left: 4px solid var(--gold);
-  border-radius: 10px;
-  padding: 14px 16px;
-  font-size: 0.8rem;
-  color: var(--text);
-  margin-top: 16px;
-  box-shadow: 0 2px 8px rgba(11, 21, 38, 0.04);
-}
-
-.callout.dark {
-  background: linear-gradient(135deg, var(--navy-deep) 0%, #152949 100%);
-  color: var(--white);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-left: 4px solid var(--gold);
-}
-
-.callout.dark a {
-  color: var(--gold-bright);
-  font-weight: 700;
-}
-
-/* Footer de cada hoja */
-.page-footer {
-  background: var(--navy-deep);
-  color: #cbd5e1;
-  padding: 14px 40px;
+/* Bloque destacado de cierre ejecutivo (Demo en vivo + contacto) */
+.cta-banner {
+  margin-top: 13px;
+  background: var(--surface);
+  border: 1px solid var(--accent-border);
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+  padding: 12px 16px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.74rem;
-  gap: 12px;
-  border-top: 2px solid rgba(217, 155, 38, 0.45);
+  gap: 16px;
 }
 
-.page-footer strong {
-  color: var(--white);
+.cta-banner strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  color: var(--ink);
+  margin-bottom: 2px;
 }
 
-.page-footer a {
-  color: var(--gold-bright);
+.cta-banner p {
+  font-size: 0.77rem;
+  color: var(--muted);
+  line-height: 1.42;
+}
+
+.cta-banner a {
+  color: var(--accent-dark);
+  font-weight: 700;
   text-decoration: none;
 }
 
-/* Print Rules — Hoja Carta exacta */
+.cta-pill {
+  background: var(--accent);
+  color: #ffffff !important;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+/* Nota técnica / normativa discreta */
+.norm-note {
+  margin-top: 10px;
+  font-size: 0.72rem;
+  color: var(--subtle);
+  line-height: 1.42;
+}
+
+/* Pie de página limpio en cada hoja */
+.page-footer {
+  padding: 11px 36px;
+  background: #ffffff;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.page-footer strong {
+  color: var(--ink);
+}
+
+.page-footer a {
+  color: var(--accent-dark);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Impresión exacta en Hoja Carta */
 @media print {
   @page {
     size: letter;
@@ -586,7 +624,7 @@ table.data-table tr:nth-child(even) td {
   }
 
   body {
-    background: var(--white);
+    background: #ffffff;
     padding: 0;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
@@ -612,45 +650,206 @@ table.data-table tr:nth-child(even) td {
     break-after: auto;
   }
 
-  .card,
-  .plan-card,
-  .callout,
+  .tool-card,
+  .suite-app-card,
+  .flow-strip,
   .kpi-strip,
-  .roi-banner,
-  .hero-banner-img,
-  .module-thumb,
-  table.data-table {
+  .cta-banner,
+  .hero-visual {
     box-shadow: none !important;
     break-inside: avoid;
     page-break-inside: avoid;
   }
-
-  .card,
-  .plan-card:not(.featured) {
-    border-color: var(--border-strong);
-  }
 }
 
 @media (max-width: 720px) {
-  .grid-3, .grid-2, .grid-4, .kpi-strip {
+  .hero-split,
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .kpi-strip,
+  .flow-strip,
+  .suite-app-card {
     grid-template-columns: 1fr;
   }
 
-  .roi-banner {
+  .cta-banner {
     flex-direction: column;
     align-items: flex-start;
   }
 
-  .roi-banner .roi-metric {
-    border-right: none;
-    padding-right: 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-    padding-bottom: 10px;
-    width: 100%;
+  .doc-topbar,
+  .hero-split,
+  .page-body,
+  .page-footer {
+    padding-left: 18px;
+    padding-right: 18px;
   }
+}
 
-  .page-hero, .page-body, .page-footer, .page-top-bar {
-    padding-left: 20px;
-    padding-right: 20px;
+
+/* Bloque compacto y ejecutivo de Inversión y Planes (Página 2) */
+.plans-section {
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px solid var(--border);
+}
+
+.plans-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.plans-header h3 {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.plans-header span {
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--accent-dark);
+}
+
+.plans-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+
+.mini-plan {
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  border-radius: 11px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mini-plan.featured {
+  background: var(--accent-soft);
+  border: 1.5px solid var(--accent);
+}
+
+.mini-plan-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.mini-plan-name {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.mini-plan-badge {
+  font-size: 0.63rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.mini-plan-price {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 2px 0;
+}
+
+.mini-plan-price small {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.mini-plan-desc {
+  font-size: 0.73rem;
+  color: var(--ink-2);
+  line-height: 1.36;
+}
+
+.plans-subnote {
+  margin-top: 6px;
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.38;
+}
+
+.course-price-tag {
+  float: right;
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+
+@media print {
+  .plans-section,
+  .mini-plan {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+@media (max-width: 720px) {
+  .plans-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .page {
+    min-height: 0;
+    height: 11in;
+  }
+  .doc-topbar {
+    padding: 13px 32px 10px;
+  }
+  .hero-split {
+    padding: 16px 32px 14px;
+  }
+  .page-body {
+    padding: 14px 32px 12px;
+  }
+  .kpi-strip {
+    padding: 8px 12px;
+    margin-bottom: 10px;
+  }
+  .grid-2, .grid-3 {
+    gap: 8px;
+  }
+  .tool-card {
+    padding: 9px 12px;
+  }
+  .plans-section {
+    margin-top: 9px;
+    padding-top: 8px;
+  }
+  .mini-plan {
+    padding: 8px 10px;
+  }
+  .cta-banner {
+    margin-top: 9px;
+    padding: 9px 14px;
+  }
+  .norm-note {
+    margin-top: 7px;
+  }
+  .page-footer {
+    padding: 9px 32px;
   }
 }

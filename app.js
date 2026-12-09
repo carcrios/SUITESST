@@ -1,555 +1,1057 @@
+/* ============================================================
+   Motor Comercial B2B — Propuesta Formal WebView-Proof + Wompi
+   Sincronizado con Compras/Contabilidad DIAN, Móvil y Asistente
+   ============================================================ */
+
+const WOMPI_PUBLIC_KEY = '';
 const WA_NUMBER = '573237157915';
 
-function formatCOP(value) {
-  return '$' + Math.round(value).toLocaleString('es-CO');
+const CATALOG = {
+  // Portal SSTA (Mensualidad + implementación inicial según brochure)
+  'ssta-micro': {
+    id: 'ssta-micro',
+    group: 'ssta',
+    name: 'Portal SSTA · Plan Micro 7',
+    scope: '1 sede · hasta 10 trabajadores (riesgo I–III)',
+    price: 220000,
+    setupFee: 900000,
+    billing: 'monthly',
+    unitAnchor: 'Desde $22.000/mes por trabajador · + implementación única $900.000 (garantía 30 días).'
+  },
+  'ssta-esencial-10': {
+    id: 'ssta-esencial-10',
+    group: 'ssta',
+    name: 'Portal SSTA · SG-SST Esencial (hasta 10 trab.)',
+    scope: '1 sede · hasta 10 trabajadores (ciclo Res. 0312 completo)',
+    price: 350000,
+    setupFee: 2500000,
+    billing: 'monthly',
+    unitAnchor: 'Ciclo completo Res. 0312 · + implementación única $2.500.000 (carga Excel + 6 h capacitación).'
+  },
+  'ssta-esencial-50': {
+    id: 'ssta-esencial-50',
+    group: 'ssta',
+    name: 'Portal SSTA · SG-SST Esencial (11 a 50 trab.)',
+    scope: '1 sede · 11 a 50 trabajadores (ciclo Res. 0312 completo)',
+    price: 480000,
+    setupFee: 2500000,
+    billing: 'monthly',
+    planTitle: 'Incluye en SG-SST Esencial (1 sede · planta, comercio u oficina):',
+    includes: [
+      'Ciclo Res. 0312 completo: plan anual, presupuesto, matriz GTC 45, matriz legal e indicadores.',
+      'Personas y salud: personal habilitado, restricciones, PVE, ausentismo, reintegro y EPP.',
+      'COPASST, Convivencia, emergencias, contratistas e informes gerenciales.'
+    ],
+    unitAnchor: 'Tarifa 11–50 trab. (equipos ≤10 trab. desde $220.000/mes) · + montaje único $2.500.000.'
+  },
+  'ssta-esencial-150': {
+    id: 'ssta-esencial-150',
+    group: 'ssta',
+    name: 'Portal SSTA · SG-SST Esencial (51 a 200 trab.)',
+    scope: '1 sede · 51 a 200 trabajadores (ciclo Res. 0312 completo)',
+    price: 650000,
+    setupFee: 2500000,
+    billing: 'monthly',
+    unitAnchor: 'Desde $3.250/mes por trabajador · + implementación única $2.500.000.'
+  },
+  'ssta-obra-10': {
+    id: 'ssta-obra-10',
+    group: 'ssta',
+    name: 'Portal SSTA · SG-SST + Obra (hasta 10 trab.)',
+    scope: '1 sede + 1 obra activa · hasta 10 trab. (con 5 permisos alto riesgo)',
+    price: 520000,
+    setupFee: 3000000,
+    billing: 'monthly',
+    unitAnchor: 'Incluye los 5 permisos de alto riesgo y QR · + implementación única $3.000.000.'
+  },
+  'ssta-obra-50': {
+    id: 'ssta-obra-50',
+    group: 'ssta',
+    name: 'Portal SSTA · SG-SST + Obra (11 a 50 trab.)',
+    scope: '1 sede + 1 obra activa · 11 a 50 trab. (con 5 permisos alto riesgo)',
+    price: 680000,
+    setupFee: 3000000,
+    billing: 'monthly',
+    planTitle: 'Incluye todo Esencial + Operación de Alto Riesgo en Campo:',
+    includes: [
+      'Los 5 permisos en pantalla sin señal: alturas, caliente, confinados, izaje y eléctrico.',
+      'ATS con peligros GTC 45, preoperacionales escaneando QR en equipos y MEDEVAC.',
+      'Control diario de personal habilitado en obra y enlace de auditor por cliente.'
+    ],
+    unitAnchor: 'Tarifa 11–50 trab. (hasta 10 trab.: $520.000/mes) · + montaje único $3.000.000.'
+  },
+  'ssta-obra-150': {
+    id: 'ssta-obra-150',
+    group: 'ssta',
+    name: 'Portal SSTA · SG-SST + Obra (51 a 200 trab.)',
+    scope: '1 sede + 1 obra activa · 51 a 200 trab. (con 5 permisos alto riesgo)',
+    price: 900000,
+    setupFee: 3000000,
+    billing: 'monthly',
+    unitAnchor: 'Desde $4.500/mes por trabajador · + implementación única $3.000.000.'
+  },
+  'ssta-integral-50': {
+    id: 'ssta-integral-50',
+    group: 'ssta',
+    name: 'Portal SSTA · Integral HSEQ (11 a 50 trab.)',
+    scope: '2 sedes + 2 obras · 11 a 50 trab. (+ PESV, Ambiental e ISO 9001)',
+    price: 980000,
+    setupFee: 4000000,
+    billing: 'monthly',
+    planTitle: 'Incluye todo SG-SST + Obra (2 sedes + 2 obras) + Sistemas HSEQ:',
+    includes: [
+      'Seguridad Vial (PESV): flota, conductores, preoperacional vehicular y siniestros.',
+      'Gestión Ambiental: matriz de aspectos, control de residuos y consumos.',
+      'Calidad ISO 9001: salidas no conformes, PQRS, satisfacción y mejora continua.'
+    ],
+    unitAnchor: '2 sedes + 2 obras activas incluidas · + montaje único $4.000.000.'
+  },
+  'ssta-integral-150': {
+    id: 'ssta-integral-150',
+    group: 'ssta',
+    name: 'Portal SSTA · Integral HSEQ (51 a 200 trab.)',
+    scope: '2 sedes + 2 obras · 51 a 200 trab. (+ PESV, Ambiental e ISO 9001)',
+    price: 1250000,
+    setupFee: 4000000,
+    billing: 'monthly',
+    unitAnchor: 'HSEQ completo multisede · + implementación única $4.000.000.'
+  },
+
+  // Control de Jornada (Mensualidad + implementación acompañada $350.000)
+  'jornada-basico': {
+    id: 'jornada-basico',
+    group: 'jornada',
+    name: 'Control de Jornada · Plan Básico',
+    scope: 'Hasta 25 trabajadores (marcación GPS/foto, turnos y Excel)',
+    price: 190000,
+    setupFee: 350000,
+    billing: 'monthly',
+    planTitle: 'Incluye en Plan Básico (hasta 25 trabajadores):',
+    includes: [
+      'Marcación de entrada y salida en celular con GPS, foto y hora real (opera sin señal).',
+      'Programación de horarios, turnos y alertas de llegadas tarde o ausencias.',
+      'Solicitud y aprobación de permisos en un toque + reporte de horas en Excel.'
+    ],
+    unitAnchor: 'Equivale a $7.600/mes por trabajador · + montaje acompañado único $350.000.'
+  },
+  'jornada-pro': {
+    id: 'jornada-pro',
+    group: 'jornada',
+    name: 'Control de Jornada · Plan Profesional',
+    scope: 'Hasta 60 trabajadores (+ recargos, horas extra, preliquidación y prima — insumo contable, no Nómina Electrónica DIAN)',
+    price: 420000,
+    setupFee: 350000,
+    billing: 'monthly',
+    planTitle: 'Incluye todo Básico + Recargos y Preliquidación (hasta 60 trab.):',
+    includes: [
+      'Cálculo automático de recargo nocturno, dominical, festivo y horas extra de ley.',
+      'Preliquidación del periodo en Excel para tu contador + desprendible en el celular.',
+      'Cálculo de prima de servicios, intereses a cesantías y supervisores por obra.'
+    ],
+    unitAnchor: 'Equivale a $7.000/mes por trabajador · + montaje acompañado único $350.000.'
+  },
+  'jornada-emp': {
+    id: 'jornada-emp',
+    group: 'jornada',
+    name: 'Control de Jornada · Plan Empresarial',
+    scope: 'Hasta 150 trabajadores (+ cierre de preliquidación acompañado — insumo contable, no Nómina Electrónica DIAN)',
+    price: 850000,
+    setupFee: 350000,
+    billing: 'monthly',
+    planTitle: 'Incluye todo Profesional + Operación Multicuadrilla (hasta 150 trab.):',
+    includes: [
+      'Acompañamiento directo en cada cierre quincenal o mensual de preliquidación.',
+      'Soporte prioritario con respuesta el mismo día y capacitación a supervisores.',
+      'Revisión mensual de alertas e indicadores de ausentismo y horas extra.'
+    ],
+    unitAnchor: 'Equivale a $5.660/mes por trabajador · + montaje acompañado único $350.000.'
+  },
+
+  // Formación SST (Pago único, sin cobro de instalación)
+  'form-1h': {
+    id: 'form-1h',
+    group: 'formacion',
+    name: 'Formación SST · Top 1: Curso Operativo Individual',
+    scope: 'LOTO Operarios (1h) o Manipulación BPM (2h) · acceso 12 meses + constancia QR',
+    price: 49000,
+    priceLabel: 'Desde $49.000 / cupo',
+    setupFee: 0,
+    billing: 'once',
+    allowQty: true,
+    planTitle: 'Top 1 · Curso individual a elección (acceso 12 meses):',
+    includes: [
+      'Entrada ($49.000): LOTO Operarios (1h) o Manipulación de Alimentos BPM (2h).',
+      'Técnicos 2h ($69.000–$89.000): SGA, RETIE, Izaje, Andamios, Brigada o COPASST.',
+      'Especializados 4h ($119.000): LOTO Completo, Trabajo en Caliente o Vigía + constancia QR.'
+    ],
+    unitAnchor: 'Puedes ajustar el número de cupos con (+) en tu propuesta · sin costo de montaje.'
+  },
+  'form-comite': {
+    id: 'form-comite',
+    group: 'formacion',
+    name: 'Formación SST · Cupo Comités 2h',
+    scope: 'COPASST o Comité de Convivencia (2h) · acceso 12 meses + QR',
+    price: 69000,
+    setupFee: 0,
+    billing: 'once',
+    allowQty: true,
+    unitAnchor: 'Ideal para certificar integrantes de COPASST y Convivencia sin frenar operación.'
+  },
+  'form-1': {
+    id: 'form-1',
+    group: 'formacion',
+    name: 'Formación SST · Cupo Individual Técnico 2h',
+    scope: 'SGA, RETIE, Herramientas, Mecánica, Soldadura o Almacenamiento · 12 meses + QR',
+    price: 79000,
+    setupFee: 0,
+    billing: 'once',
+    allowQty: true,
+    unitAnchor: 'Otros cursos entre $49.000 (1h) y $119.000 (4h) en el catálogo del brochure.'
+  },
+  'form-riesgo': {
+    id: 'form-riesgo',
+    group: 'formacion',
+    name: 'Formación SST · Cupo Alto Riesgo / Brigada 2h',
+    scope: 'Izaje, Andamios, Amoniaco, Energías Avanzado, Primeros Auxilios o Brigada',
+    price: 89000,
+    setupFee: 0,
+    billing: 'once',
+    allowQty: true,
+    unitAnchor: 'Escenarios prácticos de planta con verificación pública por código QR.'
+  },
+  'form-4h': {
+    id: 'form-4h',
+    group: 'formacion',
+    name: 'Formación SST · Cupo Especializado 4h',
+    scope: 'LOTO (4h), Trabajo en Caliente (4h) o Vigía de Incendios (4h) · 12 meses',
+    price: 119000,
+    setupFee: 0,
+    billing: 'once',
+    allowQty: true,
+    unitAnchor: 'Formación intensiva de 4 horas con simulador táctil y constancia QR.'
+  },
+  'form-operario': {
+    id: 'form-operario',
+    group: 'formacion',
+    name: 'Formación SST · Top 2: Ruta Operario de Planta (4 cursos)',
+    scope: 'Incluye LOTO 4h + Trabajo en Caliente 4h + Riesgo Eléctrico 2h + Herramientas 2h',
+    price: 396000,
+    priceLabel: '$396.000 · 4 cursos',
+    setupFee: 0,
+    billing: 'once',
+    allowQty: true,
+    planTitle: 'Top 2 · Ruta completa para 1 operario (12 horas certificadas):',
+    includes: [
+      'Bloqueo de Energías LOTO (4 h) + Seguridad en Trabajo en Caliente (4 h).',
+      'Riesgo Eléctrico RETIE (2 h) + Herramientas Eléctricas Portátiles (2 h).',
+      'Simuladores táctiles en el celular y 4 constancias firmadas con código QR.'
+    ],
+    unitAnchor: '4 certificaciones clave para habilitar personal técnico · acceso por 12 meses.'
+  },
+  'form-10': {
+    id: 'form-10',
+    group: 'formacion',
+    name: 'Formación SST · Top 3: Paquete Empresa 10 Cupos',
+    scope: '10 códigos asignables en cursos técnicos 2h + panel corporativo Excel',
+    price: 790000,
+    priceLabel: '$790.000 · 10 cupos',
+    setupFee: 0,
+    billing: 'once',
+    allowQty: true,
+    planTitle: 'Top 3 · Paquete corporativo para cuadrillas o áreas (10 cupos):',
+    includes: [
+      '10 cupos asignables entre SGA, RETIE, Soldadura, Mecánica, Herramientas o Cargas.',
+      'Panel de empresa con carga masiva de trabajadores desde plantilla Excel.',
+      'Seguimiento en vivo de avance, calificaciones y descarga masiva de constancias QR.'
+    ],
+    unitAnchor: '$79.000 por cupo · habilitación inmediata del panel corporativo.'
+  },
+  'form-30': {
+    id: 'form-30',
+    group: 'formacion',
+    name: 'Formación SST · 30 Cupos Corporativos Técnicos 2h',
+    scope: '30 códigos asignables (cursos técnicos de $79.000) + panel de empresa Excel',
+    price: 2370000,
+    setupFee: 0,
+    billing: 'once',
+    allowQty: true,
+    unitAnchor: '$79.000 por cupo · seguimiento en vivo de avance, notas y constancias QR.'
+  },
+
+  // Pausas Activas SST (Pago único de implementación, sin mensualidad)
+  'pausas-basico': {
+    id: 'pausas-basico',
+    group: 'pausas',
+    name: 'Pausas Activas SST · Plan Básico',
+    scope: 'Hasta 30 personas · 1 turno (implementación completa con logo y QR)',
+    price: 190000,
+    setupFee: 0,
+    billing: 'once',
+    planTitle: 'Incluye en Plan Básico (hasta 30 personas · 1 turno):',
+    includes: [
+      'Instancia propia configurada con el logo de tu empresa, personal y código QR.',
+      'Las 24 rutinas ilustradas con guía por voz en español y cronómetro de 5 min.',
+      'Historial de asistencia, exportación a Excel y 1 capacitación al líder.'
+    ],
+    unitAnchor: 'Pago único ($6.330 por persona una sola vez) · sin mensualidades.'
+  },
+  'pausas-planta': {
+    id: 'pausas-planta',
+    group: 'pausas',
+    name: 'Pausas Activas SST · Plan Planta',
+    scope: 'Hasta 150 personas · 2 turnos (actas firmadas, alertas SVE DME y cierre diario)',
+    price: 390000,
+    setupFee: 0,
+    billing: 'once',
+    planTitle: 'Incluye todo Básico + Firma Grupal y SVE Osteomuscular (hasta 150 pers.):',
+    includes: [
+      'Modo grupal en 2 turnos: cada asistente firma con el dedo y genera acta + planilla mensual.',
+      'Reporte de molestias por segmento corporal con alerta al 3er aviso para tu SVE DME.',
+      'Aviso previo de restricciones médicas por trabajador y correo diario de cierre a SST.'
+    ],
+    unitAnchor: 'Pago único ($2.600 por persona una sola vez) · sin mensualidad obligatoria.'
+  },
+  'pausas-multi': {
+    id: 'pausas-multi',
+    group: 'pausas',
+    name: 'Pausas Activas SST · Plan Multisede (Base)',
+    scope: 'Varias sedes o razones sociales (tablero consolidado y entrega de código)',
+    price: 790000,
+    priceLabel: 'Desde $790.000 · único',
+    setupFee: 0,
+    billing: 'once',
+    planTitle: 'Incluye todo Planta + Consolidado Corporativo Multisede:',
+    includes: [
+      'Despliegue independiente por sede o razón social con turnos y rutinas propios.',
+      'Tablero gerencial consolidado de cumplimiento e indicadores del SG-SST.',
+      'Capacitación en cada sede y entrega del código en la cuenta de la empresa.'
+    ],
+    unitAnchor: 'Valor base en pago único · ajustado al número de sedes.'
+  }
+};
+
+let cart = [];
+
+function formatCOP(n) {
+  return '$' + Math.round(n).toLocaleString('es-CO');
 }
 
-/* ============================================================
-   Cotizador Interactivo (colapsable desde "Arma tu propia combinación")
-   ============================================================ */
-const SIZE_META = {
-  '10': { label: 'Hasta 10 trabajadores', avgWorkers: 10 },
-  '50': { label: '11 a 50 trabajadores', avgWorkers: 40 },
-  '150': { label: '51 a 150 trabajadores', avgWorkers: 100 },
-  '200': { label: 'Más de 150 trabajadores', avgWorkers: 200 }
-};
+function navigateToWhatsApp(url) {
+  const isMobileOrWebView = /Android|iPhone|iPad|iPod|WhatsApp|LinkedInApp|FBAN|FBAV|Instagram/i.test(
+    navigator.userAgent
+  );
+  if (isMobileOrWebView) {
+    window.location.href = url;
+  } else {
+    window.open(url, '_blank', 'noopener');
+  }
+}
 
-const SSTA_PRICES = {
-  micro: { '10': 220000, '50': null, '150': null, '200': null },
-  esencial: { '10': 350000, '50': 480000, '150': 650000, '200': 850000 },
-  obra: { '10': 520000, '50': 680000, '150': 900000, '200': 1150000 }
-};
+function updateLiveCardPrices(onlyId = null) {
+  document.querySelectorAll('[data-price-for]').forEach((badge) => {
+    const selId = badge.getAttribute('data-price-for');
+    if (onlyId && selId !== onlyId) return;
+    const sel = selId ? document.getElementById(selId) : null;
+    const item = sel ? CATALOG[sel.value] : null;
+    if (item) {
+      badge.textContent = item.priceLabel
+        ? item.priceLabel
+        : item.billing === 'monthly'
+          ? `${formatCOP(item.price)} / mes`
+          : `${formatCOP(item.price)} · pago único`;
+      const anchorEl = document.querySelector(`[data-anchor-for="${selId}"]`);
+      if (anchorEl) anchorEl.textContent = item.unitAnchor || '';
 
-const SSTA_LABELS = {
-  micro: 'Portal SSTA (Micro 7)',
-  esencial: 'Portal SSTA (SG-SST Esencial)',
-  obra: 'Portal SSTA (SG-SST + Obra)'
-};
-
-const JORNADA_PRICES = {
-  '10': { price: 190000, label: 'Control de Jornada (Plan Básico · hasta 25 trab.)' },
-  '50': { price: 420000, label: 'Control de Jornada (Plan Profesional · hasta 60 trab.)' },
-  '150': { price: 850000, label: 'Control de Jornada (Plan Empresarial · hasta 150 trab.)' },
-  '200': { price: 1100000, label: 'Control de Jornada (Empresarial + 50 adicionales)' }
-};
-
-const PAUSAS_PRICES = {
-  basico: { price: 190000, label: 'Pausas Activas SST (Plan Básico · 30 pers.)' },
-  planta: { price: 390000, label: 'Pausas Activas SST (Plan Planta · 150 pers.)' },
-  multisede: { price: 790000, label: 'Pausas Activas SST (Plan Multisede)' }
-};
-
-const FORMACION_PRICES = {
-  '10': { list: 790000, price: 711000, label: 'Formación SST (10 cupos · 10% dto.)' },
-  '30': { list: 2370000, price: 1896000, label: 'Formación SST (30 cupos · 20% dto.)' }
-};
-
-let currentSize = '50';
-
-function updateCalculator() {
-  const optSsta = document.getElementById('opt-ssta');
-  const optJornada = document.getElementById('opt-jornada');
-  const optPausas = document.getElementById('opt-pausas');
-  const optFormacion = document.getElementById('opt-formacion');
-  const sstaTierEl = document.getElementById('ssta-tier');
-  const pausasTierEl = document.getElementById('pausas-tier');
-  const formacionTierEl = document.getElementById('formacion-tier');
-
-  if (!optSsta || !sstaTierEl) return;
-
-  const microOption = sstaTierEl.querySelector('option[value="micro"]');
-  if (microOption) {
-    const canMicro = currentSize === '10';
-    microOption.disabled = !canMicro;
-    if (!canMicro && sstaTierEl.value === 'micro') {
-      sstaTierEl.value = 'esencial';
+      const incEl = document.querySelector(`[data-includes-for="${selId}"]`);
+      if (incEl && Array.isArray(item.includes)) {
+        incEl.classList.remove('plan-anim');
+        void incEl.offsetWidth;
+        incEl.innerHTML = `
+          <div class="plan-inc-title">${item.planTitle || 'Qué incluye esta opción:'}</div>
+          <ul class="plan-inc-list">
+            ${item.includes.map((line) => `<li>${line}</li>`).join('')}
+          </ul>
+        `;
+        incEl.classList.add('plan-anim');
+      }
     }
+  });
+}
+
+function loadCart() {
+  try {
+    const raw = localStorage.getItem('sst_cart_v4');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        cart = parsed.filter((it) => CATALOG[it.id]);
+      }
+    }
+  } catch (_) {
+    cart = [];
   }
+}
 
-  const sstaTier = sstaTierEl.value;
-  const sstaPrice = SSTA_PRICES[sstaTier][currentSize] || SSTA_PRICES.esencial[currentSize];
-  const jornadaInfo = JORNADA_PRICES[currentSize];
-  const pausasInfo = PAUSAS_PRICES[pausasTierEl.value];
-  const formacionInfo = FORMACION_PRICES[formacionTierEl.value];
+function saveCart() {
+  try {
+    localStorage.setItem('sst_cart_v4', JSON.stringify(cart));
+  } catch (_) {}
+}
 
-  document.getElementById('price-ssta').textContent = `${formatCOP(sstaPrice)}/mes`;
-  document.getElementById('price-jornada').textContent = `${formatCOP(jornadaInfo.price)}/mes`;
-  document.getElementById('desc-jornada').textContent =
-    `${jornadaInfo.label} · Ahorro de $100.000/mes al combinar con Portal SSTA`;
-  document.getElementById('price-pausas').textContent = `${formatCOP(pausasInfo.price)} único`;
-  document.getElementById('price-formacion').textContent = `${formatCOP(formacionInfo.price)} único`;
+function addItemToCart(itemId, openAfter = false) {
+  const prod = CATALOG[itemId];
+  if (!prod) return;
 
-  let monthly = 0;
-  let oneTime = 0;
-  let monthlySavings = 0;
-  let oneTimeSavings = 0;
-  const breakdown = [];
-  const selectedNames = [];
-
-  const hasSsta = optSsta.checked;
-  const hasJornada = optJornada.checked;
-  const hasPausas = optPausas.checked;
-  const hasFormacion = optFormacion.checked;
-
-  if (hasSsta) {
-    monthly += sstaPrice;
-    breakdown.push(`${SSTA_LABELS[sstaTier]}: ${formatCOP(sstaPrice)}/mes`);
-    selectedNames.push(SSTA_LABELS[sstaTier]);
-  }
-
-  if (hasJornada) {
-    monthly += jornadaInfo.price;
-    breakdown.push(`${jornadaInfo.label}: ${formatCOP(jornadaInfo.price)}/mes`);
-    selectedNames.push(jornadaInfo.label);
-  }
-
-  if (hasSsta && hasJornada) {
-    monthly -= 100000;
-    monthlySavings += 100000;
-    breakdown.push('Descuento Combo Obra/Suite: -$100.000/mes + instalación de Jornada incluida');
-  }
-
-  if (hasPausas) {
-    let pPrice = pausasInfo.price;
-    if (hasSsta) {
-      const dto = Math.round(pPrice * 0.2);
-      pPrice -= dto;
-      oneTimeSavings += dto;
-      breakdown.push(`${pausasInfo.label} (20% dto. con Portal SSTA): ${formatCOP(pPrice)} único`);
+  if (!prod.allowQty) {
+    cart = cart.filter((it) => CATALOG[it.id]?.group !== prod.group);
+    cart.push({ id: itemId, qty: 1 });
+  } else {
+    const existing = cart.find((it) => it.id === itemId);
+    if (existing) {
+      existing.qty += 1;
     } else {
-      breakdown.push(`${pausasInfo.label}: ${formatCOP(pPrice)} único`);
+      cart.push({ id: itemId, qty: 1 });
     }
-    oneTime += pPrice;
-    selectedNames.push(pausasInfo.label);
   }
 
-  if (hasFormacion) {
-    oneTime += formacionInfo.price;
-    oneTimeSavings += formacionInfo.list - formacionInfo.price;
-    breakdown.push(`${formacionInfo.label}: ${formatCOP(formacionInfo.price)} único`);
-    selectedNames.push(formacionInfo.label);
+  saveCart();
+  renderCart();
+  if (openAfter) {
+    openCart();
+  } else {
+    showToast(`Agregado: ${prod.name}`);
   }
+}
 
-  const sumMonthlyEl = document.getElementById('sum-monthly');
-  const sumOneTimeWrap = document.getElementById('sum-onetime-wrap');
-  const sumOneTimeEl = document.getElementById('sum-onetime');
-  const sumSavingsEl = document.getElementById('sum-savings');
-  const sumPerDayEl = document.getElementById('sum-per-day');
-  const sumBreakdownEl = document.getElementById('sum-breakdown');
-  const sumWaBtn = document.getElementById('sum-wa-btn');
+function loadPlansIntoCart(planIds) {
+  if (!Array.isArray(planIds) || planIds.length === 0) return;
+  planIds.forEach((id) => {
+    const prod = CATALOG[id];
+    if (!prod) return;
+    cart = cart.filter((it) => CATALOG[it.id]?.group !== prod.group);
+    cart.push({ id, qty: 1 });
+  });
+  saveCart();
+  renderCart();
+  openCart();
+}
 
-  if (selectedNames.length === 0) {
-    sumMonthlyEl.innerHTML = '$0<span>/mes</span>';
-    sumOneTimeWrap.style.display = 'none';
-    sumSavingsEl.style.display = 'none';
-    sumPerDayEl.textContent = 'Selecciona al menos 1 módulo para calcular tu cotización.';
-    sumBreakdownEl.innerHTML = '';
-    sumWaBtn.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(
-      'Hola Carlos, quiero una cotización de la Suite Digital SST.'
-    )}`;
+function calculateCart() {
+  let monthlyTotal = 0;
+  let onceProductsTotal = 0;
+  let setupTotal = 0;
+  const lines = [];
+  const setupLines = [];
+
+  cart.forEach((it) => {
+    const p = CATALOG[it.id];
+    if (!p) return;
+    const sub = p.price * it.qty;
+    if (p.billing === 'monthly') {
+      monthlyTotal += sub;
+      lines.push({ ...it, prod: p, unitPrice: p.price, lineTotal: sub, labelBilling: 'Mensual' });
+      if (p.setupFee > 0) {
+        setupTotal += p.setupFee;
+        setupLines.push({
+          name: `Implementación inicial · ${p.name}`,
+          scope: 'Carga de datos desde Excel, configuración de marca y capacitación inicial (cubierta por garantía 30 días)',
+          amount: p.setupFee
+        });
+      }
+    } else {
+      onceProductsTotal += sub;
+      lines.push({ ...it, prod: p, unitPrice: p.price, lineTotal: sub, labelBilling: 'Pago único' });
+    }
+  });
+
+  const totalOneTime = onceProductsTotal + setupTotal;
+  return {
+    lines,
+    setupLines,
+    monthlyTotal,
+    onceProductsTotal,
+    setupTotal,
+    totalOneTime,
+    firstDisbursement: monthlyTotal + totalOneTime
+  };
+}
+
+function updateMobileStickyBar(totalQty, calc) {
+  const mBtn = document.getElementById('mobileCartBtn');
+  const mWa = document.getElementById('mobileWaBtn');
+  if (mBtn) {
+    if (totalQty > 0) {
+      const mainVal = calc.monthlyTotal > 0 ? `${formatCOP(calc.monthlyTotal)}/mes` : formatCOP(calc.totalOneTime);
+      mBtn.textContent = `Ver propuesta (${totalQty}) · ${mainVal}`;
+    } else {
+      mBtn.textContent = 'Cotizar / Activar';
+    }
+  }
+  if (mWa) {
+    if (totalQty > 0) {
+      const names = calc.lines.map((l) => l.prod.name).join(', ');
+      mWa.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(
+        `Hola Carlos, estoy revisando en la web: ${names}. Quiero confirmar alcance e implementación.`
+      )}`;
+    } else {
+      mWa.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(
+        'Hola Carlos, quiero información de las soluciones SST para mi empresa.'
+      )}`;
+    }
+  }
+}
+
+function renderCart() {
+  const countEl = document.getElementById('cartCount');
+  const itemsEl = document.getElementById('cartItems');
+  const totalsEl = document.getElementById('cartTotals');
+  const dualEl = document.getElementById('cartTotalsDual');
+  const subNoteEl = document.getElementById('cartSubNote');
+  const pickerDetails = document.getElementById('drawerPickerDetails');
+
+  const totalQty = cart.reduce((acc, it) => acc + it.qty, 0);
+  if (countEl) countEl.textContent = String(totalQty);
+
+  const calc = calculateCart();
+  updateMobileStickyBar(totalQty, calc);
+
+  if (!itemsEl || !totalsEl) return;
+
+  if (cart.length === 0) {
+    if (pickerDetails) pickerDetails.open = true;
+    itemsEl.innerHTML = `
+      <div class="cart-empty">
+        <p>Aún no has seleccionado una solución.</p>
+        <small>Elige una opción arriba para generar tu propuesta formal con NIT o activar en línea.</small>
+      </div>
+    `;
+    totalsEl.setAttribute('hidden', '');
     return;
   }
 
-  sumMonthlyEl.innerHTML = monthly > 0 ? `${formatCOP(monthly)}<span>/mes</span>` : '$0<span>/mes</span>';
+  if (pickerDetails) pickerDetails.open = false;
+  totalsEl.removeAttribute('hidden');
 
-  if (oneTime > 0) {
-    sumOneTimeWrap.style.display = 'block';
-    sumOneTimeEl.textContent = `${formatCOP(oneTime)} COP`;
-  } else {
-    sumOneTimeWrap.style.display = 'none';
+  itemsEl.innerHTML = calc.lines
+    .map((line) => {
+      const qtyControls = line.prod.allowQty
+        ? `<div class="cart-qty">
+             <button type="button" data-qty-id="${line.id}" data-delta="-1" aria-label="Restar">−</button>
+             <span>${line.qty}</span>
+             <button type="button" data-qty-id="${line.id}" data-delta="1" aria-label="Sumar">+</button>
+           </div>`
+        : '';
+      const setupSub =
+        line.prod.setupFee > 0
+          ? `<small style="display:block;color:var(--muted);font-size:0.74rem;">+ implementación única: ${formatCOP(line.prod.setupFee)}</small>`
+          : '';
+      return `
+        <div class="cart-item">
+          <div class="cart-item-info">
+            <strong>${line.prod.name}</strong>
+            <span>${formatCOP(line.unitPrice)} · ${line.labelBilling}</span>
+            ${setupSub}
+          </div>
+          <div class="cart-item-right">
+            ${qtyControls}
+            <button type="button" class="cart-remove" data-remove-id="${line.id}" aria-label="Quitar">Quitar</button>
+          </div>
+        </div>
+      `;
+    })
+    .join('');
+
+  itemsEl.querySelectorAll('[data-remove-id]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-remove-id');
+      cart = cart.filter((it) => it.id !== id);
+      saveCart();
+      renderCart();
+    });
+  });
+
+  itemsEl.querySelectorAll('[data-qty-id]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-qty-id');
+      const delta = parseInt(btn.getAttribute('data-delta') || '0', 10);
+      const target = cart.find((it) => it.id === id);
+      if (!target) return;
+      target.qty += delta;
+      if (target.qty <= 0) {
+        cart = cart.filter((it) => it.id !== id);
+      }
+      saveCart();
+      renderCart();
+    });
+  });
+
+  // Desglose dual claro: Mensualidad separada de Pago Único / Implementación
+  const blocks = [];
+  if (calc.monthlyTotal > 0) {
+    blocks.push(`
+      <div class="cart-total-row">
+        <span>Mensualidad del servicio</span>
+        <strong>${formatCOP(calc.monthlyTotal)}<small style="font-size:0.85rem;font-weight:500;">/mes</small></strong>
+      </div>
+    `);
+  }
+  if (calc.totalOneTime > 0) {
+    const labelOnce =
+      calc.setupTotal > 0 && calc.onceProductsTotal > 0
+        ? 'Pago único (cupos + implementación)'
+        : calc.setupTotal > 0
+          ? 'Implementación inicial única'
+          : 'Inversión de pago único';
+    blocks.push(`
+      <div class="cart-total-row ${calc.monthlyTotal > 0 ? 'sub-row' : ''}">
+        <span>${labelOnce}</span>
+        <strong>${formatCOP(calc.totalOneTime)}</strong>
+      </div>
+    `);
+  }
+  if (dualEl) dualEl.innerHTML = blocks.join('');
+
+  if (subNoteEl) {
+    subNoteEl.textContent =
+      calc.setupTotal > 0
+        ? 'La implementación inicial incluye carga desde Excel, configuración y garantía de devolución de 30 días.'
+        : 'Valores finales en COP sin IVA adicional.';
+  }
+}
+
+function openCart() {
+  const overlay = document.getElementById('cartOverlay');
+  if (overlay) {
+    overlay.removeAttribute('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+}
+
+function closeCart() {
+  const overlay = document.getElementById('cartOverlay');
+  if (overlay) {
+    overlay.setAttribute('hidden', '');
+    document.body.style.overflow = '';
+  }
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const toast = document.getElementById('cartToast');
+  if (!toast) return;
+  toast.textContent = msg;
+  toast.removeAttribute('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.setAttribute('hidden', '');
+  }, 2500);
+}
+
+function validateCustomerFields() {
+  const companyEl = document.getElementById('chkCompany');
+  const phoneEl = document.getElementById('chkPhone');
+  const emailEl = document.getElementById('chkEmail');
+  const company = (companyEl?.value || '').trim();
+  const phone = (phoneEl?.value || '').trim();
+  const email = (emailEl?.value || '').trim();
+
+  if (!company) {
+    companyEl?.focus();
+    showToast('Escribe la razón social o nombre para la propuesta');
+    return null;
+  }
+  if (!phone && !email) {
+    phoneEl?.focus();
+    showToast('Ingresa tu WhatsApp o correo de contacto');
+    return null;
+  }
+  return {
+    company,
+    nit: (document.getElementById('chkNit')?.value || '').trim(),
+    phone,
+    email
+  };
+}
+
+function payOnline(e) {
+  e.preventDefault();
+  if (cart.length === 0) return;
+
+  const customer = validateCustomerFields();
+  if (!customer) return;
+
+  const calc = calculateCart();
+  const ref = `SST-${Date.now()}`;
+
+  if (WOMPI_PUBLIC_KEY && typeof window.WidgetCheckout === 'function') {
+    const checkout = new window.WidgetCheckout({
+      currency: 'COP',
+      amountInCents: Math.round(calc.firstDisbursement * 100),
+      reference: ref,
+      publicKey: WOMPI_PUBLIC_KEY,
+      customerData: {
+        email: customer.email || 'cliente@empresa.co',
+        fullName: customer.company,
+        phoneNumber: customer.phone.replace(/\D/g, ''),
+        phoneNumberPrefix: '+57',
+        legalId: customer.nit.replace(/\D/g, '') || customer.nit || '0',
+        legalIdType: 'NIT'
+      }
+    });
+    checkout.open(function (result) {
+      const tx = result?.transaction;
+      if (tx && tx.status === 'APPROVED') {
+        const okMsg = [
+          `Hola Carlos, realicé el pago aprobado en línea (${ref}):`,
+          `• Empresa: ${customer.company} ${customer.nit ? `(NIT: ${customer.nit})` : ''}`,
+          `• Total pagado: ${formatCOP(calc.firstDisbursement)} COP`,
+          ...calc.lines.map((l) => `• ${l.prod.name} (x${l.qty})`)
+        ].join('\n');
+        navigateToWhatsApp(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(okMsg)}`);
+      }
+    });
+    return;
   }
 
-  const savingsParts = [];
-  if (monthlySavings > 0) savingsParts.push(`${formatCOP(monthlySavings)}/mes + instalación Jornada incluida`);
-  if (oneTimeSavings > 0) savingsParts.push(`${formatCOP(oneTimeSavings)} en pago único`);
-  if (savingsParts.length > 0) {
-    sumSavingsEl.style.display = 'block';
-    sumSavingsEl.textContent = `Ahorro aplicado: ${savingsParts.join(' · ')}`;
-  } else {
-    sumSavingsEl.style.display = 'none';
+  const orderMsg = [
+    `Hola Carlos, solicito link de pago Wompi (PSE / Nequi / Tarjeta) o datos de transferencia empresarial (${ref}):`,
+    `• Empresa: ${customer.company}`,
+    customer.nit ? `• NIT / CC: ${customer.nit}` : '',
+    customer.phone ? `• WhatsApp: ${customer.phone}` : '',
+    customer.email ? `• Correo: ${customer.email}` : '',
+    '• Detalle seleccionado:',
+    ...calc.lines.map((l) => `  - ${l.prod.name} (x${l.qty}): ${formatCOP(l.lineTotal)} (${l.labelBilling})`),
+    ...calc.setupLines.map((s) => `  - ${s.name}: ${formatCOP(s.amount)} (Pago único)`),
+    calc.monthlyTotal > 0 ? `• Mensualidad: ${formatCOP(calc.monthlyTotal)}/mes` : '',
+    calc.totalOneTime > 0 ? `• Pago único / Implementación: ${formatCOP(calc.totalOneTime)} COP` : ''
+  ]
+    .filter(Boolean)
+    .join('\n');
+
+  navigateToWhatsApp(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(orderMsg)}`);
+}
+
+/* ============================================================
+   Visor de Propuesta Formal WebView-Proof (iOS/Android WhatsApp + PC)
+   ============================================================ */
+let currentQuoteSummaryText = '';
+
+function openQuoteModal() {
+  if (cart.length === 0) return;
+  const customer = validateCustomerFields();
+  if (!customer) return;
+
+  const calc = calculateCart();
+  const now = new Date();
+  const fecha = now.toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric' });
+  const pad = (n) => String(n).padStart(2, '0');
+  const consecutivo = `COT-${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}`;
+
+  const esc = (s) =>
+    String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  let idx = 1;
+  const productRows = calc.lines
+    .map(
+      (l) => `
+      <tr>
+        <td style="text-align:center;color:#667085;">${idx++}</td>
+        <td>
+          <strong>${esc(l.prod.name)}</strong>
+          <div style="font-size:11.5px;color:#667085;">${esc(l.prod.scope || '')}</div>
+        </td>
+        <td style="text-align:center;">${l.qty}</td>
+        <td style="text-align:center;">${esc(l.labelBilling)}</td>
+        <td style="text-align:right;">${esc(formatCOP(l.unitPrice))}</td>
+        <td style="text-align:right;font-weight:700;">${esc(formatCOP(l.lineTotal))}</td>
+      </tr>`
+    )
+    .join('');
+
+  const setupRows = calc.setupLines
+    .map(
+      (s) => `
+      <tr>
+        <td style="text-align:center;color:#667085;">${idx++}</td>
+        <td>
+          <strong>${esc(s.name)}</strong>
+          <div style="font-size:11.5px;color:#667085;">${esc(s.scope)}</div>
+        </td>
+        <td style="text-align:center;">1</td>
+        <td style="text-align:center;">Pago único</td>
+        <td style="text-align:right;">${esc(formatCOP(s.amount))}</td>
+        <td style="text-align:right;font-weight:700;">${esc(formatCOP(s.amount))}</td>
+      </tr>`
+    )
+    .join('');
+
+  const summaryBoxes = [];
+  if (calc.monthlyTotal > 0) {
+    summaryBoxes.push(`
+      <div>
+        <span>Tarifa mensual del servicio</span>
+        <strong>${esc(formatCOP(calc.monthlyTotal))} COP / mes</strong>
+      </div>
+    `);
+  }
+  if (calc.totalOneTime > 0) {
+    summaryBoxes.push(`
+      <div style="${calc.monthlyTotal > 0 ? 'text-align:right;' : ''}">
+        <span>${calc.setupTotal > 0 ? 'Implementación / Pago único inicial' : 'Inversión total pago único'}</span>
+        <strong>${esc(formatCOP(calc.totalOneTime))} COP</strong>
+      </div>
+    `);
   }
 
-  const workers = SIZE_META[currentSize].avgWorkers;
-  if (monthly > 0) {
-    const perDay = Math.round(monthly / workers / 30);
-    sumPerDayEl.textContent = `Equivale aprox. a ${formatCOP(perDay)} por trabajador al día.`;
-  } else {
-    const perPerson = Math.round(oneTime / workers);
-    sumPerDayEl.textContent = `Equivale aprox. a ${formatCOP(perPerson)} por trabajador, una sola vez.`;
+  const sheetEl = document.getElementById('quoteSheet');
+  if (!sheetEl) return;
+
+  sheetEl.innerHTML = `
+    <div class="qs-head">
+      <div class="qs-brand">
+        <img src="assets/logo-cr.png" alt="Logo Carlos Ríos" />
+        <div>
+          <h1>Propuesta Comercial y Alcance Técnico</h1>
+          <small>Carlos Andrés Ríos Castillo · Especialista en Seguridad y Salud en el Trabajo</small>
+          <small>Licencia SST vigente · NIT 1018455016-7 · Bogotá D.C., Colombia</small>
+        </div>
+      </div>
+      <div class="qs-meta">
+        <strong>${consecutivo}</strong>
+        <div>Fecha: ${esc(fecha)}</div>
+        <div>Vigencia: 15 días calendario</div>
+      </div>
+    </div>
+
+    <div class="qs-client">
+      <div><strong>Cliente:</strong> ${esc(customer.company)}</div>
+      <div><strong>NIT / CC:</strong> ${esc(customer.nit || 'Por registrar en alta')}</div>
+      <div><strong>Contacto:</strong> ${esc([customer.phone, customer.email].filter(Boolean).join(' · '))}</div>
+    </div>
+
+    <div class="qs-table-wrap">
+      <table class="qs-table">
+        <thead>
+          <tr>
+            <th style="width:32px;text-align:center;">#</th>
+            <th>Solución y alcance operativo</th>
+            <th style="width:52px;text-align:center;">Cant.</th>
+            <th style="width:92px;text-align:center;">Periodicidad</th>
+            <th style="width:105px;text-align:right;">Vr. Unitario</th>
+            <th style="width:110px;text-align:right;">Subtotal COP</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${productRows}
+          ${setupRows}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="qs-totals">
+      ${summaryBoxes.join('')}
+    </div>
+
+    <div class="qs-notes">
+      <strong>Condiciones comerciales, tributarias y de implementación (Compras y Contabilidad):</strong>
+      <ul>
+        <li><strong>Régimen tributario y facturación:</strong> Persona Natural No Responsable de IVA (NIT 1018455016-7, domicilio Bogotá D.C.). Los valores cotizados son finales sin IVA adicional. Se emite Cuenta de Cobro para generación de Documento Soporte (DSNO — Res. DIAN 000167 de 2021).</li>
+        <li><strong>Kit de Alta de Proveedor incluido:</strong> Para creación en su sistema de compras se entrega RUT actualizado, Certificación Bancaria, copia de Cédula, Licencia SST vigente y planilla PILA de Seguridad Social como independiente cuando aplique.</li>
+        <li><strong>Medios de pago aceptados:</strong> Transferencia bancaria empresarial ACH contra Orden de Compra o pago en línea vía Wompi (PSE, Tarjeta corporativa o Nequi).</li>
+        <li><strong>Alcance, datos y términos legales:</strong> $0 por usuario adicional en Portal SSTA y Pausas Activas. Sin cláusulas de permanencia. Información alojada en la cuenta Google del cliente (Ley 1581 de 2012). Control de Jornada entrega preliquidación laboral e insumo Excel (no reemplaza Nómina Electrónica DIAN). Política de datos y términos completos en <em>carcrios.github.io/legal.html</em>.</li>
+        <li><strong>Garantía de piloto de 30 días:</strong> Si durante los primeros 30 días calendario el sistema no se adapta a su operación real en campo, se reembolsa el 100% del valor pagado por implementación inicial.</li>
+      </ul>
+    </div>
+
+    <div class="qs-sign">
+      <div>
+        <div class="qs-sign-line">Carlos Andrés Ríos Castillo</div>
+        <small>Especialista en Seguridad y Salud en el Trabajo · Licencia SST vigente</small>
+        <small>NIT 1018455016-7 · WhatsApp +57 323 715 7915 · carcrios@gmail.com</small>
+      </div>
+      <div style="text-align:right;font-size:11.5px;color:#667085;">
+        Documento generado en línea<br/>Referencia: <strong>${consecutivo}</strong>
+      </div>
+    </div>
+  `;
+
+  currentQuoteSummaryText = [
+    `Hola Carlos, generé la propuesta formal ${consecutivo} para ${customer.company}${customer.nit ? ` (NIT ${customer.nit})` : ''}:`,
+    ...calc.lines.map((l) => `• ${l.prod.name} (x${l.qty}): ${formatCOP(l.lineTotal)} (${l.labelBilling})`),
+    ...calc.setupLines.map((s) => `• ${s.name}: ${formatCOP(s.amount)}`),
+    'Por favor envíame el Kit de Alta de Proveedor (RUT y certificación bancaria) o link de pago para avanzar.'
+  ].join('\n');
+
+  const approveBtn = document.getElementById('approveQuoteWaBtn');
+  if (approveBtn) {
+    approveBtn.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(currentQuoteSummaryText)}`;
   }
 
-  sumBreakdownEl.innerHTML = breakdown.map((line) => `<li>${line}</li>`).join('');
+  const shareBtn = document.getElementById('shareQuoteBtn');
+  if (shareBtn) {
+    if (typeof navigator.share === 'function') {
+      shareBtn.removeAttribute('hidden');
+    } else {
+      shareBtn.setAttribute('hidden', '');
+    }
+  }
 
-  const waLines = [
-    'Hola Carlos, armé esta cotización en la web de la Suite Digital SST:',
-    `• Tamaño del equipo: ${SIZE_META[currentSize].label}`,
-    ...breakdown.map((b) => `• ${b}`),
-    monthly > 0 ? `• Total mensual estimado: ${formatCOP(monthly)}/mes` : '',
-    oneTime > 0 ? `• Total pago único estimado: ${formatCOP(oneTime)} COP` : '',
-    '¿Podemos agendar una demo de 15 min?'
-  ].filter(Boolean);
+  closeCart();
+  const modal = document.getElementById('quoteModal');
+  if (modal) {
+    modal.removeAttribute('hidden');
+    document.body.classList.add('printing-quote');
+    document.body.style.overflow = 'hidden';
+  }
+}
 
-  sumWaBtn.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waLines.join('\n'))}`;
+function closeQuoteModal() {
+  const modal = document.getElementById('quoteModal');
+  if (modal) {
+    modal.setAttribute('hidden', '');
+    document.body.classList.remove('printing-quote');
+    document.body.style.overflow = '';
+  }
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Toggle del cotizador
-  const toggleBtn = document.getElementById('toggleCalcBtn');
-  const drawer = document.getElementById('cotizador-drawer');
-  if (toggleBtn && drawer) {
-    toggleBtn.addEventListener('click', () => {
-      const isHidden = drawer.hasAttribute('hidden');
-      if (isHidden) {
-        drawer.removeAttribute('hidden');
-        toggleBtn.setAttribute('aria-expanded', 'true');
-        toggleBtn.textContent = 'Ocultar cotizador ↑';
-        drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      } else {
-        drawer.setAttribute('hidden', '');
-        toggleBtn.setAttribute('aria-expanded', 'false');
-        toggleBtn.textContent = 'Arma tu propia combinación ↓';
-      }
-    });
+  loadCart();
+  renderCart();
+  updateLiveCardPrices();
+
+  const payBtn = document.getElementById('cartPayBtn');
+  if (payBtn && WOMPI_PUBLIC_KEY) {
+    payBtn.textContent = 'Pagar ahora en línea (Tarjeta · PSE · Nequi) →';
   }
 
-  // Selector de tamaño en el cotizador
-  const sizeButtons = document.querySelectorAll('.calc-size-btn');
-  sizeButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      sizeButtons.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentSize = btn.getAttribute('data-size') || '50';
-      updateCalculator();
-    });
+  ['plan-ssta', 'plan-jornada', 'plan-formacion', 'plan-pausas'].forEach((id) => {
+    document.getElementById(id)?.addEventListener('change', () => updateLiveCardPrices(id));
   });
 
-  ['opt-ssta', 'opt-jornada', 'opt-pausas', 'opt-formacion', 'ssta-tier', 'pausas-tier', 'formacion-tier'].forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) el.addEventListener('change', updateCalculator);
-  });
+  // Pestañas interactivas por plan (muestran qué incluye y actualizan precio al instante)
+  document.querySelectorAll('.plan-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const targetId = tab.getAttribute('data-plan-target');
+      const planVal = tab.getAttribute('data-plan-value');
+      const hiddenInput = targetId ? document.getElementById(targetId) : null;
+      if (!hiddenInput || !planVal) return;
 
-  updateCalculator();
-
-  // Acordeón exclusivo en FAQ
-  const faqItems = document.querySelectorAll('.faq-item');
-  faqItems.forEach((item) => {
-    item.addEventListener('toggle', () => {
-      if (item.open) {
-        faqItems.forEach((other) => {
-          if (other !== item && other.open) other.open = false;
+      hiddenInput.value = planVal;
+      document
+        .querySelectorAll(`.plan-tab[data-plan-target="${targetId}"]`)
+        .forEach((btn) => {
+          const isActive = btn === tab;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
         });
-      }
-    });
-  });
-});
 
-
-/* ============================================================
-   Diagnóstico calificado -> WhatsApp, Lightbox, Video y Tracking
-   ============================================================ */
-document.addEventListener('DOMContentLoaded', () => {
-  // 1. Formulario de diagnóstico (3 preguntas -> WhatsApp calificado)
-  const diagForm = document.getElementById('diagForm');
-  if (diagForm) {
-    diagForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const workers = document.getElementById('diag-workers')?.value || 'No especificado';
-      const risks = Array.from(document.querySelectorAll('input[name="diag-risk"]:checked')).map((el) => el.value);
-      const clients = (document.getElementById('diag-clients')?.value || '').trim() || 'No especificado';
-
-      const msg = [
-        'Hola Carlos, completé el diagnóstico rápido en la web de Portal SSTA:',
-        `• Trabajadores en operación: ${workers}`,
-        `• Trabajos de alto riesgo / operación: ${risks.length ? risks.join(', ') : 'General'}`,
-        `• Empresas / clientes para los que trabajamos: ${clients}`,
-        '¿Qué plan y tiempos de implementación nos recomiendas?'
-      ].join('\n');
-
-      if (window.goatcounter && typeof window.goatcounter.count === 'function') {
-        window.goatcounter.count({ path: 'click-wa-diagnostico', event: true });
-      }
-      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
-    });
-  }
-
-  // 2. Lightbox para ampliar capturas reales
-  const lightbox = document.getElementById('lightbox');
-  const lbImg = document.getElementById('lightboxImg');
-  const lbCap = document.getElementById('lightboxCap');
-  const lbClose = document.getElementById('lightboxClose');
-
-  function closeLightbox() {
-    if (lightbox) lightbox.setAttribute('hidden', '');
-  }
-
-  document.querySelectorAll('img.zoomable').forEach((img) => {
-    img.addEventListener('click', () => {
-      if (!lightbox || !lbImg) return;
-      lbImg.src = img.src;
-      lbImg.alt = img.alt || '';
-      if (lbCap) lbCap.textContent = img.alt || '';
-      lightbox.removeAttribute('hidden');
+      updateLiveCardPrices(targetId);
     });
   });
 
-  if (lbClose) lbClose.addEventListener('click', closeLightbox);
-  if (lightbox) {
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
+  // Soporte de puente por URL desde los 4 demos (?cotizar=ssta-obra-50)
+  const urlPlan = new URLSearchParams(window.location.search).get('cotizar');
+  if (urlPlan && CATALOG[urlPlan]) {
+    addItemToCart(urlPlan, true);
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
+    }
   }
+
+  // Abrir / cerrar Drawer
+  document.getElementById('openCartBtn')?.addEventListener('click', openCart);
+  document.getElementById('mobileCartBtn')?.addEventListener('click', () => {
+    if (cart.length > 0) {
+      openCart();
+    } else {
+      document.getElementById('soluciones')?.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+  document.getElementById('closeCartBtn')?.addEventListener('click', closeCart);
+  document.getElementById('cartOverlay')?.addEventListener('click', (e) => {
+    if (e.target.id === 'cartOverlay') closeCart();
+  });
+
+  // Visor de Propuesta Formal WebView-Proof
+  document.getElementById('cartPdfBtn')?.addEventListener('click', openQuoteModal);
+  document.getElementById('closeQuoteBtn')?.addEventListener('click', closeQuoteModal);
+  document.getElementById('printQuoteBtn')?.addEventListener('click', () => {
+    window.print();
+  });
+  document.getElementById('shareQuoteBtn')?.addEventListener('click', async () => {
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share({
+          title: 'Propuesta Comercial · Soluciones SST Carlos Ríos',
+          text: currentQuoteSummaryText
+        });
+      } catch (_) {}
+    }
+  });
+
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'Escape') {
+      closeQuoteModal();
+      closeCart();
+    }
   });
 
-  // 3. Mostrar reproductor de video automáticamente si existe assets/demo-modo-avion.mp4
-  const demoVideo = document.getElementById('demoVideo');
-  const videoPlaceholder = document.getElementById('videoPlaceholder');
-  if (demoVideo && videoPlaceholder) {
-    demoVideo.addEventListener('loadedmetadata', () => {
-      demoVideo.style.display = 'block';
-      videoPlaceholder.style.display = 'none';
-    });
-  }
-
-  // 4. Tracking ligero de clics a WhatsApp y Demos (cuando actives GoatCounter)
-  document.querySelectorAll('[data-track]').forEach((el) => {
-    el.addEventListener('click', () => {
-      const label = el.getAttribute('data-track');
-      if (window.goatcounter && typeof window.goatcounter.count === 'function') {
-        window.goatcounter.count({ path: `click-${label}`, event: true });
+  document.querySelectorAll('.add-cart-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selId = btn.getAttribute('data-select');
+      const sel = selId ? document.getElementById(selId) : null;
+      if (sel && sel.value) {
+        addItemToCart(sel.value, true);
       }
     });
   });
-});
 
-
-/* ============================================================
-   Recorrido animado paso a paso (fallback interactivo del video)
-   ============================================================ */
-document.addEventListener('DOMContentLoaded', () => {
-  const simImg = document.getElementById('simImg');
-  const simBadge = document.getElementById('simBadge');
-  const simStepCount = document.getElementById('simStepCount');
-  const simCaption = document.getElementById('simCaption');
-  const simPlayBtn = document.getElementById('simPlayBtn');
-  const simProgressFill = document.getElementById('simProgressFill');
-
-  if (!simImg || !simPlayBtn) return;
-
-  const frames = [
-    {
-      src: 'assets/screens/ssta-permiso.png',
-      badge: '✈ Modo avión · Sin señal',
-      online: false,
-      caption: '1. Abre el Permiso de Alturas con QR sin internet'
-    },
-    {
-      src: 'assets/screens/ssta-preop.png',
-      badge: '✈ Modo avión · Guardado local',
-      online: false,
-      caption: '2. Diligencia lista de chequeo y preoperacional en campo'
-    },
-    {
-      src: 'assets/screens/ssta-firma.png',
-      badge: '✈ Modo avión · Firma en pantalla',
-      online: false,
-      caption: '3. Inspector y ejecutantes firman con el dedo en el celular'
-    },
-    {
-      src: 'assets/screens/ssta-tablero.png',
-      badge: '✓ Señal recuperada · Sincronizado',
-      online: true,
-      caption: '4. Al volver internet, la evidencia llega sola al tablero'
-    }
-  ];
-
-  let currentFrame = 0;
-  let timer = null;
-
-  function renderFrame(index) {
-    const f = frames[index];
-    simImg.style.opacity = '0.35';
-    setTimeout(() => {
-      simImg.src = f.src;
-      simImg.alt = f.caption;
-      simImg.style.opacity = '1';
-    }, 120);
-    simBadge.textContent = f.badge;
-    simBadge.className = `sim-badge ${f.online ? 'online' : 'offline'}`;
-    simStepCount.textContent = `${index + 1} / ${frames.length}`;
-    simCaption.textContent = f.caption;
-    simProgressFill.style.width = `${((index + 1) / frames.length) * 100}%`;
-  }
-
-  function stopSim() {
-    if (timer) {
-      clearInterval(timer);
-      timer = null;
-    }
-    simPlayBtn.textContent = '▶ Reproducir recorrido';
-  }
-
-  function startSim() {
-    stopSim();
-    simPlayBtn.textContent = '❚❚ Pausar';
-    currentFrame = (currentFrame + 1) % frames.length;
-    renderFrame(currentFrame);
-    timer = setInterval(() => {
-      currentFrame = (currentFrame + 1) % frames.length;
-      renderFrame(currentFrame);
-    }, 2600);
-  }
-
-  simPlayBtn.addEventListener('click', () => {
-    if (timer) {
-      stopSim();
-    } else {
-      startSim();
+  document.getElementById('drawerAddBtn')?.addEventListener('click', () => {
+    const picker = document.getElementById('drawerPlanSelect');
+    if (picker && picker.value) {
+      addItemToCart(picker.value, false);
     }
   });
-});
 
+  document.getElementById('checkoutForm')?.addEventListener('submit', payOnline);
 
-/* ============================================================
-   Generador de Cotización Formal en PDF (1 clic desde cotizador)
-   ============================================================ */
-document.addEventListener('DOMContentLoaded', () => {
-  const pdfBtn = document.getElementById('sum-pdf-btn');
-  if (!pdfBtn) return;
+  // Memoria de retorno cuando el usuario vuelve tras probar un Demo
+  let pendingDemoPlan = null;
+  let pendingDemoName = '';
+  const returnBar = document.getElementById('demoReturnBar');
+  const returnText = document.getElementById('demoReturnText');
+  const returnAct = document.getElementById('demoReturnAction');
+  const returnClose = document.getElementById('demoReturnClose');
 
-  pdfBtn.addEventListener('click', () => {
-    const companyInput = document.getElementById('calc-company');
-    const companyName = (companyInput?.value || '').trim() || 'Empresa Cliente';
-    const monthlyText = document.getElementById('sum-monthly')?.textContent?.trim() || '$0/mes';
-    const oneTimeWrap = document.getElementById('sum-onetime-wrap');
-    const oneTimeText =
-      oneTimeWrap && oneTimeWrap.style.display !== 'none'
-        ? document.getElementById('sum-onetime')?.textContent?.trim() || ''
-        : '';
-    const savingsEl = document.getElementById('sum-savings');
-    const savingsText =
-      savingsEl && savingsEl.style.display !== 'none' ? savingsEl.textContent.trim() : '';
-    const perDayText = document.getElementById('sum-per-day')?.textContent?.trim() || '';
-    const items = Array.from(document.querySelectorAll('#sum-breakdown li')).map((li) => li.textContent.trim());
+  document.querySelectorAll('.demo-link-btn').forEach((link) => {
+    link.addEventListener('click', () => {
+      const selId = link.getAttribute('data-demo-select');
+      const sel = selId ? document.getElementById(selId) : null;
+      pendingDemoPlan = sel?.value || null;
+      pendingDemoName = link.getAttribute('data-demo-name') || 'la aplicación';
+    });
+  });
 
-    if (items.length === 0) {
-      alert('Selecciona al menos un módulo para generar la cotización en PDF.');
-      return;
-    }
-
-    const now = new Date();
-    const fecha = now.toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric' });
-    const consecutivo = `COT-${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`;
-    const sizeLabel = SIZE_META[currentSize]?.label || '11 a 50 trabajadores';
-
-    const esc = (s) =>
-      String(s)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
-
-    const rowsHtml = items
-      .map((line, i) => `<tr><td style="width:36px;text-align:center;color:#64748b;">${i + 1}</td><td>${esc(line)}</td></tr>`)
-      .join('');
-
-    const html = `<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <title>${consecutivo} — Cotización Suite Digital SST</title>
-  <style>
-    @page { size: letter; margin: 14mm; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Segoe UI', Inter, Arial, sans-serif; color: #1e293b; background: #fff; line-height: 1.5; }
-    .bar { background: #0f1b2d; color: #fff; padding: 22px 26px; border-radius: 12px; border-bottom: 4px solid #d99b26; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-    .bar h1 { font-size: 20px; margin-bottom: 3px; }
-    .bar small { color: #cbd5e1; font-size: 12px; display: block; }
-    .meta { text-align: right; font-size: 12px; color: #e2e8f0; }
-    .meta strong { color: #f6c967; font-size: 14px; display: block; }
-    .client-box { margin: 18px 0; padding: 14px 18px; background: #faf8f4; border: 1px solid #e4dfd5; border-radius: 10px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 13px; }
-    h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em; color: #0f1b2d; margin: 16px 0 8px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 16px; }
-    th { background: #0f1b2d; color: #fff; text-align: left; padding: 9px 12px; }
-    td { padding: 9px 12px; border-bottom: 1px solid #e5e7eb; }
-    .totals { background: #0f1b2d; color: #fff; border-radius: 12px; padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 16px; }
-    .totals .val { font-size: 24px; font-weight: 800; color: #f6c967; }
-    .totals small { color: #cbd5e1; display: block; font-size: 12px; }
-    .savings { background: #e8f6f2; border: 1px solid #b6e3d5; color: #0a5c47; padding: 10px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 700; margin-bottom: 16px; }
-    .conds { background: #faf8f4; border: 1px solid #e4dfd5; border-radius: 10px; padding: 14px 18px; font-size: 12px; color: #475569; }
-    .conds ul { margin-left: 16px; margin-top: 6px; }
-    .conds li { margin-bottom: 4px; }
-    .foot { margin-top: 22px; padding-top: 12px; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; font-size: 11.5px; color: #64748b; }
-    .no-print { margin-bottom: 14px; text-align: right; }
-    .no-print button { background: #d99b26; color: #0f1b2d; border: none; padding: 9px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; }
-    @media print { .no-print { display: none; } }
-  </style>
-</head>
-<body>
-  <div class="no-print">
-    <button onclick="window.print()">Guardar / Imprimir PDF</button>
-  </div>
-  <div class="bar">
-    <div>
-      <h1>Suite Digital SST · Propuesta Comercial</h1>
-      <small>Carlos Andrés Ríos Castillo · Especialista en SST · Licencia SST vigente</small>
-      <small>NIT 1018455016-7 · Bogotá D.C., Colombia</small>
-    </div>
-    <div class="meta">
-      <strong>${consecutivo}</strong>
-      Fecha: ${esc(fecha)}<br/>
-      Vigencia: 15 días calendario
-    </div>
-  </div>
-
-  <div class="client-box">
-    <div><strong>Cliente:</strong> ${esc(companyName)}</div>
-    <div><strong>Tamaño del equipo:</strong> ${esc(sizeLabel)}</div>
-    <div><strong>Moneda:</strong> Pesos colombianos (COP)</div>
-  </div>
-
-  <h2>Detalle de módulos seleccionados</h2>
-  <table>
-    <thead><tr><th style="width:36px;text-align:center;">#</th><th>Concepto y tarifa</th></tr></thead>
-    <tbody>${rowsHtml}</tbody>
-  </table>
-
-  ${savingsText ? `<div class="savings">✓ ${esc(savingsText)}</div>` : ''}
-
-  <div class="totals">
-    <div>
-      <small>Inversión mensual estimada</small>
-      <div class="val">${esc(monthlyText)}</div>
-      ${perDayText ? `<small>${esc(perDayText)}</small>` : ''}
-    </div>
-    ${oneTimeText ? `<div style="text-align:right;"><small>Pago único (implementación / cupos)</small><div class="val">${esc(oneTimeText)}</div></div>` : ''}
-  </div>
-
-  <div class="conds">
-    <strong>Condiciones comerciales y tiempos de implementación:</strong>
-    <ul>
-      <li><strong>$0 por usuario adicional</strong> en Portal SSTA y Pausas Activas SST. Operación sin señal en obra y datos en la cuenta de Google de su empresa (Ley 1581 de 2012).</li>
-      <li><strong>Tiempos de implementación:</strong> Pausas Activas (1 a 2 días hábiles), Control de Jornada (2 a 3 días hábiles), Portal SSTA (1 a 2 semanas con carga desde Excel y capacitación).</li>
-      <li><strong>Garantía de piloto de 30 días:</strong> Si en el primer mes el sistema no se adapta a su operación en campo, devolvemos el valor de la instalación.</li>
-      <li><strong>Beneficio pago anual:</strong> En planes mensuales, paga 10 meses y recibe 12 completos. Cotización formal según régimen tributario vigente.</li>
-    </ul>
-  </div>
-
-  <div class="foot">
-    <div><strong>Contacto directo:</strong> WhatsApp +57 323 715 7915 · carcrios@gmail.com</div>
-    <div>Demos en vivo: carcrios.github.io</div>
-  </div>
-  <script>window.onload = function(){ setTimeout(function(){ window.print(); }, 250); };</script>
-</body>
-</html>`;
-
-    const win = window.open('', '_blank', 'width=860,height=900');
-    if (win) {
-      win.document.open();
-      win.document.write(html);
-      win.document.close();
-    } else {
-      alert('Permite las ventanas emergentes en tu navegador para abrir y guardar la cotización en PDF.');
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && pendingDemoPlan && returnBar && returnText) {
+      returnText.textContent = `¿Ya probaste ${pendingDemoName}?`;
+      returnBar.removeAttribute('hidden');
     }
   });
+
+  returnAct?.addEventListener('click', () => {
+    if (pendingDemoPlan) {
+      addItemToCart(pendingDemoPlan, true);
+      pendingDemoPlan = null;
+    }
+    returnBar?.setAttribute('hidden', '');
+  });
+
+  returnClose?.addEventListener('click', () => {
+    pendingDemoPlan = null;
+    returnBar?.setAttribute('hidden', '');
+  });
+
+  window.openSuiteCart = openCart;
+  window.loadPlansIntoCart = loadPlansIntoCart;
 });
