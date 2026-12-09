@@ -158,7 +158,7 @@ const CATALOG = {
     price: 850000,
     setupFee: 350000,
     billing: 'monthly',
-    planTitle: 'Incluye todo Profesional + Operación Multicuadrilla (hasta 150 trab.):',
+    planTitle: 'Incluye todo Profesional + Operación por grupos de trabajo (hasta 150 trab.):',
     includes: [
       'Acompañamiento directo en cada cierre quincenal o mensual de preliquidación.',
       'Soporte prioritario con respuesta el mismo día y capacitación a supervisores.',
@@ -240,7 +240,7 @@ const CATALOG = {
     setupFee: 0,
     billing: 'once',
     allowQty: true,
-    planTitle: 'Top 2 · Ruta completa para 1 operario (12 horas certificadas):',
+    planTitle: 'Top 2 · Ruta completa para 1 operario (12 horas de formación con constancia; educación informal):',
     includes: [
       'Bloqueo de Energías LOTO (4 h) + Seguridad en Trabajo en Caliente (4 h).',
       'Riesgo Eléctrico RETIE (2 h) + Herramientas Eléctricas Portátiles (2 h).',
@@ -258,7 +258,7 @@ const CATALOG = {
     setupFee: 0,
     billing: 'once',
     allowQty: true,
-    planTitle: 'Top 3 · Paquete corporativo para cuadrillas o áreas (10 cupos):',
+    planTitle: 'Top 3 · Paquete corporativo para grupos de trabajo o áreas (10 cupos):',
     includes: [
       '10 cupos asignables entre SGA, RETIE, Soldadura, Mecánica, Herramientas o Cargas.',
       'Panel de empresa con carga masiva de trabajadores desde plantilla Excel.',
@@ -307,7 +307,7 @@ const CATALOG = {
     includes: [
       'Modo grupal en 2 turnos: cada asistente firma con el dedo y genera acta + planilla mensual.',
       'Reporte de molestias por segmento corporal con alerta al 3er aviso para tu SVE DME.',
-      'Aviso previo de restricciones médicas por trabajador y correo diario de cierre a SST.'
+      'Aviso discreto de adaptación de ejercicios (sin nombres ni diagnósticos) y correo diario de cierre a SST con estados, nunca con detalle clínico.'
     ],
     unitAnchor: 'Pago único ($2.600 por persona una sola vez) · mantenimiento opcional $60.000/mes.'
   },
@@ -484,7 +484,7 @@ function calculateCart() {
 
 function updateMobileStickyBar(totalQty, calc) {
   const mBtn = document.getElementById('mobileCartBtn');
-  const mWa = document.getElementById('mobileWaBtn');
+  const mWa = document.querySelector('.wa-fab');
   if (mBtn) {
     if (totalQty > 0) {
       const mainVal = calc.monthlyTotal > 0 ? `${formatCOP(calc.monthlyTotal)}/mes` : formatCOP(calc.totalOneTime);
@@ -1061,3 +1061,28 @@ document.addEventListener('DOMContentLoaded', () => {
   window.openSuiteCart = openCart;
   window.loadPlansIntoCart = loadPlansIntoCart;
 });
+
+// Problemas dinámicos: aparición escalonada y solución desplegable
+(function () {
+  const sec = document.getElementById('problemas');
+  if (!sec) return;
+  sec.classList.add('js-problems');
+  const cards = sec.querySelectorAll('.problem-card');
+  cards.forEach((card, i) => {
+    card.style.setProperty('--d', (i * 0.12) + 's');
+    const btn = card.querySelector('.problem-toggle');
+    if (btn) btn.addEventListener('click', () => {
+      const open = card.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.firstChild.textContent = open ? 'Ocultar solución ' : 'Ver cómo se resuelve ';
+    });
+  });
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    cards.forEach((c) => io.observe(c));
+  } else {
+    cards.forEach((c) => c.classList.add('in'));
+  }
+})();

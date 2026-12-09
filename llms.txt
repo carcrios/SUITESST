@@ -19,12 +19,12 @@
 ## 1. Portal SSTA (SG-SST, HSEQ y Alto Riesgo)
 - Demo sin registro: https://carcrios.github.io/DEMOSSTA/
 - Brochure PDF/HTML: https://carcrios.github.io/brochures/brochure-portal-ssta.html
-- Marco normativo: Res. 0312 de 2019, Dec. 1072 de 2015, Res. 1401 de 2007, Res. 3461 de 2025, Ley 1581 de 2012, ISO 45001.
+- Marco normativo: Res. 0312 de 2019, Dec. 1072 de 2015, Res. 1401 de 2007, Res. 4272 de 2021 (alturas), Res. 0491 de 2020 (espacios confinados), RETIE, Res. 3461 de 2025, Ley 1581 de 2012, ISO 45001.
 - Alcance funcional (60+ módulos):
   - **Planear el sistema:** Plan anual de trabajo, presupuesto, matriz de peligros GTC 45, matriz legal, normograma y kit documental.
   - **Personas y salud:** Control de personal habilitado (cursos, aptitud y seguridad social por vencer), ficha del trabajador, restricciones, PVE, ausentismo y reintegro.
   - **Indicadores y gerencia:** Frecuencia, severidad y ausentismo, investigación de accidentes (5 porqués), informes mensuales en PDF, tablero gerencial, control de contratistas, paquete mensual por cliente/obra y enlace de auditor con vencimiento.
-  - **Operación en campo (incluida desde plan SG-SST + Obra e Integral):** 5 permisos de alto riesgo (alturas, caliente, confinados, izaje, eléctrico) firmados en pantalla, ATS GTC 45, preoperacionales con QR, EPP/dotación y MEDEVAC.
+  - **Operación en campo (incluida desde plan SG-SST + Obra e Integral):** 5 permisos de alto riesgo (alturas, caliente, confinados, izaje, eléctrico) firmados en pantalla, ATS alimentado por la matriz GTC 45, preoperacionales con QR, EPP/dotación y MEDEVAC.
   - **Sistemas adicionales (incluidos en plan Integral HSEQ):** Seguridad vial (PESV), Gestión Ambiental y Calidad ISO 9001.
 - Implementación: 1 a 2 semanas (carga masiva desde Excel, marca, formatos y 6 horas de capacitación).
 - Tarifas mensuales fijas (COP, sin IVA adicional):
@@ -59,7 +59,7 @@
 ## 4. Pausas Activas SST (SVE DME — Pago Único)
 - Demo sin registro: https://carcrios.github.io/DEMO-PAUSAS-ACTIVAS/
 - Brochure PDF/HTML: https://carcrios.github.io/brochures/brochure-pausas-activas.html
-- Qué incluye: 24 ejercicios con foto real y guía por voz en español, firma con el dedo, acta firmada y planilla mensual automáticas, alertas por molestias corporales (SVE DME), restricciones médicas y correo diario de cierre de turno. Sin mensualidad obligatoria.
+- Qué incluye: 24 ejercicios con foto real y guía por voz en español, firma con el dedo, acta firmada y planilla mensual automáticas, alertas por molestias corporales (SVE DME), adaptación de ejercicios sin datos clínicos y correo diario de cierre de turno. Sin mensualidad obligatoria.
 - Implementación: 1 a 2 días hábiles.
 - Tarifas de pago único (COP, sin IVA adicional):
   - Básico (hasta 30 personas, 1 turno): $190.000 único.

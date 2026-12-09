@@ -107,7 +107,7 @@
     {
       id: 'offline',
       keywords: ['sin senal', 'sin internet', 'offline', 'modo avion', 'cobertura', 'bodega', 'campo', 'sincroniza'],
-      title: 'Operación 100% sin señal (modo avión)',
+      title: 'Operación sin señal (modo avión) con sincronización posterior',
       body:
         'Sí. **Portal SSTA, Control de Jornada y Pausas Activas** funcionan completamente sin internet.\n' +
         '• Los permisos de alto riesgo, ATS, preoperacionales, fotos, firmas en pantalla y marcaciones GPS se guardan en el celular.\n' +
@@ -134,7 +134,7 @@
       keywords: ['por usuario', 'cuantos usuarios', 'supervisores', 'ilimitado', 'trabajador adicional', 'licencia por'],
       title: '$0 por usuario adicional',
       body:
-        'En **Portal SSTA** y **Pausas Activas SST** nunca cobramos por usuario: entran todos tus supervisores, contratistas y trabajadores sin costo extra.\n' +
+        'En **Portal SSTA** y **Pausas Activas SST** no cobramos por usuario: tus supervisores, contratistas y trabajadores entran sin costo extra dentro del rango de trabajadores de tu plan.\n' +
         'En **Control de Jornada** pagas una tarifa fija por rango de trabajadores (hasta 25, 60 o 150), sin cobros por marcación ni equipos biométricos.',
       actions: [
         { label: 'Ver soluciones', href: '#soluciones' }
@@ -184,7 +184,7 @@
       keywords: ['portal ssta', 'ssta', 'permiso', 'permisos', 'alturas', 'ats', 'preoperacional', 'epp', 'medevac', 'pesv', 'iso 9001', 'ambiental', 'hseq', 'pve', 'ausentismo', 'reintegro', 'indicadores', 'plan anual', 'matriz', 'personal habilitado'],
       title: 'Portal SSTA — Campo, Planeación, Salud e Indicadores',
       body:
-        '• **En campo (planes + Obra):** 5 permisos de alto riesgo firmados en pantalla, ATS GTC 45, preoperacionales con QR, EPP y MEDEVAC.\n' +
+        '• **En campo (planes + Obra):** 5 permisos de alto riesgo firmados en pantalla, ATS alimentado por la matriz GTC 45, preoperacionales con QR, EPP y MEDEVAC.\n' +
         '• **Planear el sistema:** Plan anual, presupuesto, matriz GTC 45, matriz legal y normograma.\n' +
         '• **Personas y salud:** Personal habilitado (cursos, aptitud y seguridad social por vencer), ficha del trabajador, restricciones, PVE, ausentismo y reintegro.\n' +
         '• **Indicadores y gerencia:** Frecuencia, severidad, informes PDF, contratistas, PESV, Ambiental e ISO 9001.',
@@ -214,7 +214,7 @@
       title: 'Diferencia entre los 3 planes de Portal SSTA',
       body:
         '• **1. SG-SST Esencial ($480.000/mes ref. 11–50 trab.):** Para 1 sede fija (planta, comercio u oficina). Cubre todo el ciclo Res. 0312, matrices, personal habilitado, salud, PVE, ausentismo, comités e indicadores.\n' +
-        '• **2. SG-SST + Obra ($680.000/mes ref. 11–50 trab.):** Suma 1 obra activa y toda la operación crítica en campo sin señal: **5 permisos de alto riesgo firmados en pantalla**, ATS GTC 45, preoperacionales QR y MEDEVAC.\n' +
+        '• **2. SG-SST + Obra ($680.000/mes ref. 11–50 trab.):** Suma 1 obra activa y toda la operación crítica en campo sin señal: **5 permisos de alto riesgo firmados en pantalla**, ATS alimentado por la matriz GTC 45, preoperacionales QR y MEDEVAC.\n' +
         '• **3. Integral HSEQ ($980.000/mes ref. 11–50 trab.):** Amplía a 2 sedes + 2 obras y agrega **PESV (Seguridad Vial), Gestión Ambiental e ISO 9001**.',
       actions: [
         { label: 'Cotizar SG-SST + Obra →', planIds: ['ssta-obra-50'] },
@@ -263,7 +263,7 @@
       title: 'Pausas Activas SST — Por qué es pago único y cómo apoya el SVE DME',
       body:
         '• **Sin mensualidades obligatorias:** Queda montada sobre la cuenta Google de tu empresa y GitHub Pages, sin servidores externos que generen renta mensual.\n' +
-        '• **Evidencia real y SVE DME:** 24 ejercicios con voz en español, firma con el dedo al finalizar, acta y planilla mensual automáticas, aviso de restricciones médicas y alerta al 3er reporte de molestia corporal.\n' +
+        '• **Evidencia real y SVE DME:** 24 ejercicios con voz en español, firma con el dedo al finalizar, acta y planilla mensual automáticas, aviso de adaptación de ejercicios (sin mostrar nombres ni diagnósticos) y alerta al 3er reporte de molestia corporal.\n' +
         '• **Pago único:** Básico **$190.000** (≤30 pers.) · Planta **$390.000** (≤150 pers., 2 turnos) · Multisede desde **$790.000**.',
       actions: [
         { label: 'Cotizar Pausas Activas →', planIds: ['pausas-planta'] },

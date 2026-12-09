@@ -53,6 +53,9 @@
         "Res. 0312 de 2019",
         "Dec. 1072 de 2015",
         "Res. 1401 de 2007",
+        "Res. 4272 de 2021 (alturas)",
+        "Res. 0491 de 2020 (espacios confinados)",
+        "RETIE",
         "Res. 3461 de 2025",
         "Ley 1581 de 2012",
         "ISO 45001"
@@ -81,7 +84,7 @@
         ],
         "operacion_en_campo_obra_and_integral": [
           "5 permisos de alto riesgo firmados en pantalla (alturas, caliente, confinados, izaje, eléctrico)",
-          "ATS GTC 45",
+          "ATS alimentado por la matriz GTC 45",
           "Preoperacionales por código QR",
           "EPP y dotación",
           "MEDEVAC"
