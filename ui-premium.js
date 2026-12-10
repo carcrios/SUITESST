@@ -47,28 +47,35 @@
     window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(move); } }, { passive: true });
   }
 
-  // 4. Contadores animados: precios de las tarjetas cuando cambian de plan
-  const animateNumber = (el) => {
-    const txt = el.textContent;
-    const m = txt.match(/\$([\d.]+)/);
-    if (!m) return;
-    const target = parseInt(m[1].replace(/\./g, ''), 10);
-    if (!target) return;
-    const start = performance.now(), dur = 650;
-    const fmt = (n) => '$' + Math.round(n).toLocaleString('es-CO');
-    const step = (t) => {
-      const p = Math.min(1, (t - start) / dur), e = 1 - Math.pow(1 - p, 3);
-      el.textContent = txt.replace(m[0], fmt(target * e));
-      if (p < 1) requestAnimationFrame(step); else el.textContent = txt;
-    };
-    requestAnimationFrame(step);
-  };
+  // 4. Contadores animados: precios de las tarjetas (al verse y al cambiar de plan)
   document.querySelectorAll('.live-price').forEach((el) => {
-    let busy = false;
-    const io2 = new IntersectionObserver((en) => { if (en[0].isIntersecting) { animateNumber(el); io2.disconnect(); } }, { threshold: 0.6 });
+    let finalText = el.textContent;
+    let lastWritten = null;
+    let raf = 0;
+    const write = (t) => { lastWritten = t; el.textContent = t; };
+    const run = () => {
+      cancelAnimationFrame(raf);
+      const txt = finalText;
+      const m = txt.match(/\$([\d.]+)/);
+      if (!m) { write(txt); return; }
+      const target = parseInt(m[1].replace(/\./g, ''), 10);
+      if (!target) { write(txt); return; }
+      const start = performance.now(), dur = 650;
+      const step = (t) => {
+        const p = Math.min(1, (t - start) / dur), e = 1 - Math.pow(1 - p, 3);
+        if (p < 1) { write(txt.replace(m[0], '$' + Math.round(target * e).toLocaleString('es-CO'))); raf = requestAnimationFrame(step); }
+        else write(txt);
+      };
+      raf = requestAnimationFrame(step);
+    };
+    new MutationObserver(() => {
+      const now = el.textContent;
+      if (now === lastWritten) return; // cambio hecho por la animación
+      finalText = now; // valor real puesto por el sitio
+      run();
+    }).observe(el, { childList: true, characterData: true, subtree: true });
+    const io2 = new IntersectionObserver((en) => { if (en[0].isIntersecting) { run(); io2.disconnect(); } }, { threshold: 0.6 });
     io2.observe(el);
-    new MutationObserver(() => { if (busy) return; busy = true; animateNumber(el); setTimeout(() => (busy = false), 700); })
-      .observe(el, { childList: true, characterData: true, subtree: true });
   });
 
   // 5. Desvanecido suave al ir a otra página del sitio

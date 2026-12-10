@@ -3587,3 +3587,4 @@ html.is-leaving body { opacity: 0; transition: opacity .2s ease; }
     background: linear-gradient(90deg, rgba(12, 23, 41, 1) 0%, rgba(12, 23, 41, 0.85) 18%, rgba(12, 23, 41, 0.35) 45%, rgba(12, 23, 41, 0.05) 100%) !important;
   }
 }
+@media (max-width: 820px) { .pricing-model { grid-template-columns: 1fr !important; } }
