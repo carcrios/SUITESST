@@ -40,7 +40,7 @@
     let ticking = false;
     const move = () => {
       const y = Math.min(window.scrollY, 700);
-      heroImg.style.transform = `translate3d(0, ${y * 0.18}px, 0) scale(1.06)`;
+      heroImg.style.transform = `translate3d(0, ${y * 0.12}px, 0)`;
       ticking = false;
     };
     move();

@@ -3577,3 +3577,13 @@ html.is-leaving body { opacity: 0; transition: opacity .2s ease; }
 .hero-clean h1 span { color: #FF8A3D !important; }
 .trust-item .trust-kpi { color: var(--brand-dark) !important; }
 .shop-card:hover, .ask-a-card:hover { border-color: rgba(255, 90, 31, 0.7); }
+
+/* ===== v12: foto del inicio sin estirar ===== */
+.hero-clean .hero-photo-frame img { transform: none; }
+@media (min-width: 1024px) {
+  .hero-clean .hero-photo-frame { left: auto; right: 0; width: min(62vw, 1200px); }
+  .hero-clean .hero-photo-frame img { object-position: 60% 30%; }
+  .hero-clean .hero-photo-frame::after {
+    background: linear-gradient(90deg, rgba(12, 23, 41, 1) 0%, rgba(12, 23, 41, 0.85) 18%, rgba(12, 23, 41, 0.35) 45%, rgba(12, 23, 41, 0.05) 100%) !important;
+  }
+}
