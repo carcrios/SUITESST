@@ -47,36 +47,7 @@
     window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(move); } }, { passive: true });
   }
 
-  // 4. Contadores animados: precios de las tarjetas (al verse y al cambiar de plan)
-  document.querySelectorAll('.live-price').forEach((el) => {
-    let finalText = el.textContent;
-    let lastWritten = null;
-    let raf = 0;
-    const write = (t) => { lastWritten = t; el.textContent = t; };
-    const run = () => {
-      cancelAnimationFrame(raf);
-      const txt = finalText;
-      const m = txt.match(/\$([\d.]+)/);
-      if (!m) { write(txt); return; }
-      const target = parseInt(m[1].replace(/\./g, ''), 10);
-      if (!target) { write(txt); return; }
-      const start = performance.now(), dur = 650;
-      const step = (t) => {
-        const p = Math.min(1, (t - start) / dur), e = 1 - Math.pow(1 - p, 3);
-        if (p < 1) { write(txt.replace(m[0], '$' + Math.round(target * e).toLocaleString('es-CO'))); raf = requestAnimationFrame(step); }
-        else write(txt);
-      };
-      raf = requestAnimationFrame(step);
-    };
-    new MutationObserver(() => {
-      const now = el.textContent;
-      if (now === lastWritten) return; // cambio hecho por la animación
-      finalText = now; // valor real puesto por el sitio
-      run();
-    }).observe(el, { childList: true, characterData: true, subtree: true });
-    const io2 = new IntersectionObserver((en) => { if (en[0].isIntersecting) { run(); io2.disconnect(); } }, { threshold: 0.6 });
-    io2.observe(el);
-  });
+  // 4. (Sin contador de precios: los precios se muestran siempre tal cual los pone el sitio)
 
   // 5. Desvanecido suave al ir a otra página del sitio
   document.addEventListener('click', (ev) => {
