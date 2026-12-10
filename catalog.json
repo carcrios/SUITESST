@@ -39,7 +39,9 @@
     "pricing_model": {
       "implementation": "Pago único: configuración, carga de datos desde Excel, marca, capacitación inicial y piloto de 30 días con reembolso del 100% de la implementación.",
       "maintenance": "Mensualidad: alojamiento, soporte por WhatsApp, actualizaciones normativas y de la app, y respaldo de datos. Sin permanencia."
-    }
+    },
+    "b2b_service_contract_url": "https://carcrios.github.io/contrato-servicio.html",
+    "sla": "Horario hábil L-V 8-5. Primera respuesta: crítica 4 h hábiles (solución o alternativa en 1 día hábil), alta 8 h, normal 2 días. Actualizaciones normativas en 30 días."
   },
   "products": [
     {

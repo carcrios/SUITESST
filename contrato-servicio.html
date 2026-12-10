@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contrato Marco y Orden de Servicio B2B — Carlos Ríos · Soluciones SST</title>
+  <meta name="description" content="Contrato de Licenciamiento de Software, Implementación, Servicios Tecnológicos SST y Anexo de Encargo de Datos (Ley 1581 de 2012) listo para diligenciar e imprimir." />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;" />
+  <link rel="icon" type="image/png" href="assets/logo-cr.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #e2e8f0;
+      color: #1e293b;
+      line-height: 1.5;
+      padding: 20px 14px 56px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .toolbar {
+      max-width: 860px;
+      margin: 0 auto 16px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    .toolbar a, .toolbar button {
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0a0a0a;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .toolbar .primary {
+      background: #0a0a0a;
+      border-color: #0a0a0a;
+      color: #ffffff;
+    }
+    .sheet {
+      max-width: 860px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 14px;
+      border-top: 5px solid #047857;
+      padding: 36px 42px;
+      box-shadow: 0 20px 48px rgba(15, 23, 42, 0.12);
+    }
+    .doc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid #0a0a0a;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .doc-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .doc-brand img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      padding: 3px;
+    }
+    .doc-brand h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.15rem;
+      color: #0a0a0a;
+      line-height: 1.2;
+    }
+    .doc-brand small {
+      display: block;
+      font-size: 0.77rem;
+      color: #475569;
+      margin-top: 2px;
+    }
+    .doc-meta {
+      text-align: right;
+      font-size: 0.79rem;
+      color: #334155;
+    }
+    .edit-field {
+      display: inline-block;
+      min-width: 110px;
+      border-bottom: 1px dashed #94a3b8;
+      padding: 0 4px;
+      color: #0a0a0a;
+      font-weight: 600;
+      background: #f8fafc;
+    }
+    .parties-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .party-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.81rem;
+    }
+    .party-box strong.title {
+      display: block;
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #047857;
+      margin-bottom: 5px;
+    }
+    .party-box p { margin-bottom: 4px; }
+    .clause {
+      margin-bottom: 13px;
+      font-size: 0.83rem;
+      text-align: justify;
+    }
+    .clause h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.86rem;
+      color: #0a0a0a;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .clause p { margin-bottom: 5px; }
+    .clause ul { padding-left: 18px; margin: 4px 0 6px; }
+    .clause li { margin-bottom: 4px; }
+    .anexo-box {
+      margin-top: 18px;
+      padding: 16px 18px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #047857;
+      border-radius: 10px;
+      font-size: 0.81rem;
+    }
+    .anexo-box h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.88rem;
+      color: #065f46;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .sign-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid #cbd5e1;
+      font-size: 0.81rem;
+      break-inside: avoid;
+    }
+    .sign-line {
+      height: 44px;
+      border-bottom: 1px solid #0a0a0a;
+      margin-bottom: 6px;
+    }
+    .helper-bar {
+      max-width: 860px;
+      margin: 0 auto 12px;
+      font-size: 0.8rem;
+      color: #334155;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 10px;
+      padding: 9px 14px;
+    }
+    @media print {
+      @page { size: letter; margin: 12mm; }
+      body { background: #ffffff; padding: 0; }
+      .toolbar, .helper-bar { display: none !important; }
+      .sheet { max-width: none; box-shadow: none; border-radius: 0; padding: 0; border-top: none; }
+      .edit-field { background: transparent; border-bottom: 1px solid #cbd5e1; }
+    }
+    @media (max-width: 640px) {
+      .sheet { padding: 22px 16px; }
+      .parties-grid, .sign-grid { grid-template-columns: 1fr; }
+      .doc-meta { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a href="index.html">← Volver al inicio</a>
+      <a href="legal.html">Ver Política Ley 1581 y Términos</a>
+    </div>
+    <button type="button" id="printContractBtn" class="primary">Guardar / Imprimir Contrato</button>
+  </div>
+
+  <div class="helper-bar">
+    <strong>Tip rápido:</strong> Puedes hacer clic sobre cualquier campo subrayado (Razón Social, NIT, Representante, Solución y Valores) para escribir directamente antes de guardarlo o imprimirlo para firma.
+  </div>
+
+  <article class="sheet">
+    <header class="doc-head">
+      <div class="doc-brand">
+        <img src="assets/logo-cr.png" alt="Logo Carlos Ríos" />
+        <div>
+          <h1>CONTRATO DE LICENCIAMIENTO DE SOFTWARE, IMPLEMENTACIÓN Y SERVICIOS TECNOLÓGICOS SST</h1>
+          <small>Orden de Servicio B2B · República de Colombia (C. de Co. · Ley 527/1999 · Ley 1581/2012)</small>
+        </div>
+      </div>
+      <div class="doc-meta">
+        <div><strong>Consecutivo:</strong> <span class="edit-field" contenteditable="true" id="fConsecutivo">OS-2026-001</span></div>
+        <div><strong>Fecha:</strong> <span class="edit-field" contenteditable="true" id="contractDate">10/12/2026</span></div>
+        <div><strong>Ciudad:</strong> Bogotá D.C., Colombia</div>
+      </div>
+    </header>
+
+    <section class="parties-grid">
+      <div class="party-box">
+        <strong class="title">1. El Proveedor</strong>
+        <p><strong>Carlos Andrés Ríos Castillo</strong></p>
+        <p>NIT: <strong>1018455016-7</strong> (Persona Natural No Responsable de IVA)</p>
+        <p>Especialista en SST · Licencia SST vigente · Bogotá D.C.</p>
+        <p>Correo: carcrios@gmail.com · WhatsApp: +57 323 715 7915</p>
+      </div>
+      <div class="party-box">
+        <strong class="title">2. El Cliente</strong>
+        <p>Razón Social: <span class="edit-field" contenteditable="true" id="fEmpresa">[Razón Social de la Empresa]</span></p>
+        <p>NIT: <span class="edit-field" contenteditable="true" id="fNit">[NIT Cliente]</span> · Ciudad: <span class="edit-field" contenteditable="true">[Ciudad]</span></p>
+        <p>Rep. Legal: <span class="edit-field" contenteditable="true">[Nombre y C.C.]</span></p>
+        <p>Correo / Tel: <span class="edit-field" contenteditable="true" id="fContacto">[correo@empresa.co · teléfono]</span></p>
+      </div>
+    </section>
+
+    <div class="clause">
+      <h2>Primera — Objeto y Alcance Contratado</h2>
+      <p>
+        <strong>EL PROVEEDOR</strong> otorga a <strong>EL CLIENTE</strong> una licencia limitada de uso de software y prestará los servicios de implementación, configuración, soporte o formación virtual correspondientes al alcance seleccionado:
+      </p>
+      <ul>
+        <li><strong>Solución(es) y Plan(es):</strong> <span class="edit-field" contenteditable="true" id="fSolucion">[Ej. Portal SSTA · SG-SST + Obra (11 a 50 trab.) / Control de Jornada / Pausas Activas / Formación SST]</span></li>
+        <li><strong>Límites del plan contratado:</strong> <span class="edit-field" contenteditable="true" id="fLimites">[Ej. 1 sede + 1 obra activa · hasta 50 trabajadores activos]</span></li>
+        <li><strong>Propuesta comercial de referencia anexa:</strong> <span class="edit-field" contenteditable="true" id="fRef">[COT-________]</span> (parte integral de este contrato).</li>
+      </ul>
+    </div>
+
+    <div class="clause">
+      <h2>Segunda — Valor, Régimen Tributario y Forma de Pago</h2>
+      <ul>
+        <li><strong>Implementación inicial / Pago único:</strong> <span class="edit-field" contenteditable="true" id="fUnico">$ [Valor] COP</span> (pagadero 100% anticipado para inicio de despliegue).</li>
+        <li><strong>Mensualidad recurrente (si aplica):</strong> <span class="edit-field" contenteditable="true" id="fMensual">$ [Valor] COP / mes</span> (pagadero por <strong>mes anticipado</strong> dentro de los cinco (5) días calendario siguientes a la Cuenta de Cobro).</li>
+        <li><strong>Régimen tributario (No Responsable de IVA):</strong> Los valores pactados son finales en pesos colombianos (COP) y no causan IVA (art. 437 parágrafo 3 E.T.). EL PROVEEDOR entrega Cuenta de Cobro y Kit de Alta de Proveedor (RUT, Certificación Bancaria, Cédula, Licencia SST y PILA cuando corresponda) para emisión del Documento Soporte DIAN (DSNO — Res. 000167/2021).</li>
+        <li><strong>Superación de límites:</strong> Si EL CLIENTE excede el rango de trabajadores activos, sedes u obras del plan, la tarifa mensual se ajustará automáticamente al escalón tarifario vigente a partir del siguiente corte.</li>
+      </ul>
+    </div>
+
+    <div class="clause">
+      <h2>Tercera — Vigencia sin Permanencia, Mora y Suspensión</h2>
+      <p>
+        Los planes mensuales se renuevan mes a mes sin cláusula de permanencia mínima y pueden darse por terminados con aviso escrito con cinco (5) días calendario de anticipación al siguiente corte. El retraso en el pago superior a cinco (5) días calendario faculta a EL PROVEEDOR para suspender el acceso a la aplicación, licencia y soporte sin indemnización, causando intereses moratorios a la tasa máxima legal comercial (art. 884 C. de Co.). Al terminar la suscripción, EL CLIENTE conserva el 100% de sus datos crudos en su cuenta Google, pero cesa la licencia de uso de la interfaz, scripts y soporte. Las mensualidades podrán reajustarse anualmente en enero hasta en el IPC DANE más margen técnico razonable, con preaviso de 30 días.
+      </p>
+    </div>
+
+    <div class="clause">
+      <h2>Cuarta — Propiedad Intelectual y Prohibición de Clonación o Reventa</h2>
+      <p>
+        EL PROVEEDOR es titular exclusivo de todos los derechos morales y patrimoniales de autor (Ley 23 de 1982, Ley 1915 de 2018 y Decisión Andina 351 de 1993) sobre el código fuente, scripts (Google Apps Script), interfaces, lógica de cálculo, plantillas, simuladores y contenidos. Este contrato <strong>no constituye cesión de derechos ni obra por encargo</strong> (art. 20 Ley 23/1982, mod. art. 28 Ley 1450/2011). La licencia otorgada es <strong>no exclusiva, intransferible, no sublicenciable y restringida exclusivamente al NIT de EL CLIENTE</strong>. Queda estrictamente prohibido copiar, clonar o duplicar hojas/scripts para otras razones sociales o terceros, realizar ingeniería inversa, alterar el código fuente, retirar avisos de autoría o revender total o parcialmente las aplicaciones o cursos.
+      </p>
+    </div>
+
+    <div class="clause">
+      <h2>Quinta — Control de Alcance (Anti-"Scope Creep") y Soporte Técnico</h2>
+      <p>
+        EL CLIENTE entregará sus datos en las <strong>plantillas Excel estándar</strong> suministradas por EL PROVEEDOR y otorgará permisos técnicos en su cuenta Google dentro de los quince (15) días calendario siguientes al pago inicial. Demoras atribuibles a EL CLIENTE desplazan el cronograma sin responsabilidad para EL PROVEEDOR; superados sesenta (60) días calendario sin insumos, el proyecto se entenderá cumplido en la fase alcanzada. <strong>No incluye</strong> (se cotiza mediante Orden de Cambio): digitación de archivos físicos/PDF, desarrollos a medida, integraciones API con ERP/software contable, reportes personalizados nuevos ni visitas presenciales. El soporte incluido cubre fallas del código base en horario hábil (lunes a viernes, 8:00 a.m. a 5:00 p.m.); daños causados por eliminación o modificación manual de columnas, pestañas, fórmulas o scripts por personal de EL CLIENTE se restauran con cotización adicional.
+      </p>
+    </div>
+
+    <div class="clause">
+      <h2>Sexta — Garantía de Piloto de 30 Días y Retracto</h2>
+      <p>
+        En soluciones con cobro de implementación inicial (Portal SSTA y Control de Jornada), si dentro de los treinta (30) días calendario siguientes a la entrega configurada la herramienta no se adapta a la operación real en campo, EL CLIENTE podrá solicitar por escrito a <strong>carcrios@gmail.com</strong> el reembolso del 100% de la implementación inicial, sujeto acumulativamente a: (i) haber entregado insumos y recibido la capacitación inicial; (ii) reportar por escrito la brecha operativa permitiendo un ajuste razonable dentro del alcance; y (iii) permitir la desactivación y eliminación definitiva del código, scripts e interfaz de su cuenta Google (conservando sus datos crudos exportados). El reembolso se gira en máximo quince (15) días hábiles tras verificar la desactivación. Por tratarse de contratación mercantil B2B y servicios personalizados ya iniciados, no aplica el derecho de retracto del art. 47 de la Ley 1480 de 2011.
+      </p>
+    </div>
+
+    <div class="clause">
+      <h2>Séptima — Naturaleza Tecnológica y Exclusión de Responsabilidad SST, Laboral, Formativa y Médica</h2>
+      <ul>
+        <li><strong>Exclusión de Culpa Patronal y no uso de Licencia SST (Art. 216 CST y Dec. 1072/2015):</strong> EL PROVEEDOR no asume ni comparte el rol de Responsable del SG-SST de EL CLIENTE ni autoriza el uso de su Licencia SST para firmar o avalar documentos del SG-SST de EL CLIENTE. La prevención de accidentes, supervisión en obra y cumplimiento material de la Res. 0312/2019 son obligaciones indelegables de EL CLIENTE. EL PROVEEDOR queda exonerado de toda responsabilidad por accidentes laborales, culpa patronal (art. 216 CST) o sanciones de MinTrabajo/ARL, absteniéndose EL CLIENTE de formular llamamiento en garantía. Borradores generados con IA requieren validación técnica obligatoria de EL CLIENTE.</li>
+        <li><strong>Control de Jornada — Verificación Contable Obligatoria (Art. 65 CST, UGPP y DIAN):</strong> Los reportes Excel y desprendibles son una <strong>preliquidación orientativa</strong>; la app <strong>NO</strong> es proveedor tecnológico ni transmite Nómina Electrónica DIAN (Res. 000013/2021). EL CLIENTE asume la obligación indelegable de auditar y aprobar cada liquidación con su Contador Público antes de efectuar pagos o reportar PILA/UGPP/DIAN.</li>
+        <li><strong>Formación SST (Educación Informal — Dec. 1075/2015 art. 2.6.6.8):</strong> Otorga únicamente constancia de asistencia verificable por QR; no sustituye entrenamiento práctico ni certificaciones de centros autorizados (Res. 4272/2021 Alturas, Res. 0491/2020 Confinados, Res. 4927/2016).</li>
+        <li><strong>Pausas Activas SST (No Acto Médico — Dec. 4725/2005):</strong> No constituye diagnóstico médico ni fisioterapia. EL CLIENTE es el único responsable de registrar restricciones médicas, instruir la abstención ante dolor o lesión y gestionar las alertas informativas del SVE DME.</li>
+        <li><strong>Terceros y Fuerza Mayor Tecnológica:</strong> El servicio depende de infraestructura de terceros (Google Workspace/Sheets/Apps Script, GitHub Pages, Wompi y operadores móviles/GPS). EL PROVEEDOR no responde por caídas, límites de cuota, cambios unilaterales de API ni fallas de conectividad en terreno.</li>
+      </ul>
+    </div>
+
+    <div class="clause">
+      <h2>Octava — Limitación de Responsabilidad Pecuniaria (Liability Cap) e Indemnidad</h2>
+      <p>
+        Salvo dolo o culpa grave (art. 1522 C.C.), la responsabilidad pecuniaria total acumulada de EL PROVEEDOR derivada de este contrato <strong>no excederá en ningún caso el valor efectivamente pagado por EL CLIENTE durante los últimos tres (3) meses inmediatamente anteriores al hecho generador</strong> (o el 100% del pago único en soluciones sin mensualidad), excluyendo en todo caso lucro cesante, daño moral, daños indirectos y sanciones de MinTrabajo, UGPP, DIAN, SIC o ARL. EL CLIENTE mantendrá indemne a EL PROVEEDOR frente a reclamaciones derivadas de accidentes laborales, liquidaciones salariales, falta de autorizaciones de Habeas Data o carga indebida de historias clínicas.
+      </p>
+    </div>
+
+    <div class="clause">
+      <h2>Novena — Autonomía, Confidencialidad, Mérito Ejecutivo, Aceptación Electrónica y Jurisdicción</h2>
+      <p>
+        EL PROVEEDOR actúa con plena autonomía sin vínculo laboral ni subordinación (art. 34 CST). Ambas partes guardarán confidencialidad por tres (3) años tras la terminación. Este contrato junto con la Cuenta de Cobro y soporte de entrega presta mérito ejecutivo (art. 422 CGP). Conforme a la <strong>Ley 527 de 1999</strong> (arts. 5, 6, 7, 10 y 14) y arts. 845 y 864 C. de Co., la firma autógrafa, firma electrónica, aprobación por correo/WhatsApp corporativo, Orden de Compra o pago inicial constituye aceptación vinculante. Toda diferencia se tramitará primero por arreglo directo durante quince (15) días hábiles y, en su defecto, ante la jurisdicción ordinaria de <strong>Bogotá D.C., Colombia</strong>.
+      </p>
+    </div>
+
+    <div class="clause">
+      <h2>Décima — Niveles de Servicio (SLA)</h2>
+      <p>
+        EL PROVEEDOR atenderá las solicitudes de soporte por WhatsApp y correo en horario hábil (lunes a viernes, 8:00 a.m. a 5:00 p.m., sin festivos) con estos tiempos máximos de primera respuesta: <strong>Crítica</strong> (la aplicación no abre o no permite registrar permisos o marcaciones): 4 horas hábiles, con solución o alternativa temporal en máximo 1 día hábil. <strong>Alta</strong> (una función principal falla, pero hay forma de seguir operando): 8 horas hábiles. <strong>Normal</strong> (dudas, ajustes menores o reportes): 2 días hábiles. Las actualizaciones normativas se aplican dentro de los 30 días calendario siguientes a la entrada en vigencia de la norma. Si en un mes se incumple el tiempo de respuesta de una solicitud Crítica en dos (2) o más ocasiones, EL CLIENTE tendrá un descuento del 10% en la mensualidad siguiente, sin superar el 30% de esa mensualidad.
+      </p>
+    </div>
+
+    <div class="clause">
+      <h2>Undécima — Continuidad del Servicio y Salida</h2>
+      <p>
+        Las aplicaciones y los datos operan en la cuenta Google de EL CLIENTE, por lo que su información sigue disponible aunque EL PROVEEDOR deje de prestar el servicio. EL PROVEEDOR entregará al inicio un manual técnico de operación y mantendrá una copia actualizada del código desplegado. En caso de incapacidad prolongada, cierre de actividad o terminación del contrato por cualquier causa, EL PROVEEDOR: (i) avisará con al menos treinta (30) días calendario de anticipación, salvo fuerza mayor; (ii) entregará sin costo la exportación completa de los datos en Excel y PDF, el manual y una licencia de uso perpetuo, no exclusiva e intransferible del código desplegado, solo para uso interno de EL CLIENTE; y (iii) transferirá a EL CLIENTE la propiedad de los archivos y scripts alojados en su cuenta. EL PROVEEDOR podrá designar un profesional de respaldo, previamente informado a EL CLIENTE, para cubrir el soporte durante ausencias superiores a cinco (5) días hábiles.
+      </p>
+    </div>
+
+    <section class="anexo-box">
+      <h2>Anexo — Acuerdo de Encargo de Tratamiento de Datos Personales y Sensibles (Art. 25 Dec. 1377/2013)</h2>
+      <p style="margin-bottom:5px;">
+        <strong>1. Roles:</strong> <strong>EL CLIENTE</strong> es el único <strong>Responsable del Tratamiento</strong> de todos los datos laborales, fotográficos, GPS y de salud alojados en su cuenta corporativa de Google. <strong>EL PROVEEDOR</strong> actúa exclusivamente como <strong>Encargado Técnico Temporal</strong> durante la implementación inicial y soporte técnico expresamente solicitado.
+      </p>
+      <p style="margin-bottom:5px;">
+        <strong>2. Datos Sensibles y Prohibición de Historias Clínicas (Ley 1581/2012 y Res. 2346/2007):</strong> EL CLIENTE declara contar con la autorización previa, expresa e informada de todos los titulares y se obliga expresamente a <strong>no almacenar historias clínicas ocupacionales</strong> dentro de las aplicaciones ni compartirlas con EL PROVEEDOR.
+      </p>
+      <p>
+        <strong>3. Obligaciones y Cese del Encargo:</strong> EL PROVEEDOR no accederá a la base fuera de solicitudes de soporte, no copiará ni transferirá datos a terceros, notificará incidentes técnicos atribuibles a su soporte en máximo 48 horas y eliminará cualquier plantilla temporal de carga Excel dentro de los cinco (5) días hábiles posteriores a la entrega. Revocados los permisos por EL CLIENTE en su cuenta Google, cesa automáticamente la calidad de Encargado.
+      </p>
+    </section>
+
+    <section class="sign-grid">
+      <div>
+        <div class="sign-line"></div>
+        <strong>POR EL PROVEEDOR</strong><br/>
+        Carlos Andrés Ríos Castillo<br/>
+        NIT: 1018455016-7 · Licencia SST vigente<br/>
+        Correo: carcrios@gmail.com
+      </div>
+      <div>
+        <div class="sign-line"></div>
+        <strong>POR EL CLIENTE</strong><br/>
+        Nombre: <span class="edit-field" contenteditable="true">[Representante Legal]</span><br/>
+        Empresa / NIT: <span class="edit-field" contenteditable="true" id="fSignEmpresa">[Empresa · NIT]</span><br/>
+        Fecha de aceptación: <span class="edit-field" contenteditable="true" id="fSignFecha">[DD/MM/AAAA]</span>
+      </div>
+    </section>
+  </article>
+
+  <script src="contrato.js" defer></script>
+  <script src="analytics.js?v=8" defer></script>
+</body>
+</html>

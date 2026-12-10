@@ -671,6 +671,23 @@ function validateCustomerFields() {
     showToast('Ingresa tu WhatsApp o correo de contacto');
     return null;
   }
+  const phoneDigits = phone.replace(/\D/g, '').replace(/^57(?=\d{10}$)/, '');
+  if (phone && !/^(3\d{9}|60\d{8})$/.test(phoneDigits)) {
+    phoneEl?.focus();
+    showToast('Revisa el celular: debe tener 10 dígitos (ej. 3001234567)');
+    return null;
+  }
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    emailEl?.focus();
+    showToast('Revisa el correo electrónico');
+    return null;
+  }
+  const nitRaw = (document.getElementById('chkNit')?.value || '').trim();
+  if (nitRaw && !/^\d{6,10}(-?\d)?$/.test(nitRaw.replace(/[.\s]/g, ''))) {
+    document.getElementById('chkNit')?.focus();
+    showToast('Revisa el NIT (ej. 900123456-7)');
+    return null;
+  }
   return {
     company,
     nit: (document.getElementById('chkNit')?.value || '').trim(),

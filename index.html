@@ -2,11 +2,16 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://checkout.wompi.co https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.wompi.co https://*.goatcounter.com; frame-src https://checkout.wompi.co; object-src 'none'; base-uri 'self'; form-action 'self' https://checkout.wompi.co; upgrade-insecure-requests;" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <script src="frame-guard.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Carlos Ríos · SST — Aplicaciones para SG-SST, Control de Jornada y Formación</title>
   <meta name="description" content="Aplicaciones prácticas para obras y plantas en Colombia: Portal SSTA (Res. 0312), Control de Jornada y preliquidación de recargos, Formación SST con simuladores y Pausas Activas firmadas. Funcionan sin señal." />
   <meta name="robots" content="index, follow" />
-  <link rel="icon" type="image/png" href="assets/logo-cr.png" />
+  <link rel="canonical" href="https://carcrios.github.io/" />
+  <!-- Google Search Console: pegue aquí su meta google-site-verification -->
+  <link rel="icon" type="image/png" href="assets/logo-cr-96.png" />
 
   <!-- Open Graph / WhatsApp -->
   <meta property="og:type" content="website" />
@@ -14,9 +19,11 @@
   <meta property="og:title" content="Tu SG-SST, Control de Jornada y Capacitaciones en el celular, sin papel" />
   <meta property="og:description" content="Cuatro aplicaciones para obras y plantas en Colombia: permisos sin señal, control de jornada y recargos, cursos con simuladores y pausas activas con firma." />
   <meta property="og:url" content="https://carcrios.github.io/" />
-  <meta property="og:image" content="https://carcrios.github.io/assets/hero-sst.jpg" />
+  <meta property="og:image" content="https://carcrios.github.io/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://carcrios.github.io/assets/hero-sst.jpg" />
+  <meta name="twitter:image" content="https://carcrios.github.io/assets/og-image.jpg" />
 
   <!-- Descubrimiento para Agentes de IA -->
   <link rel="alternate" type="text/plain" title="Información estructurada para agentes de IA (llms.txt)" href="llms.txt" />
@@ -153,8 +160,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="assets/hero-sst.webp" imagesrcset="assets/hero-sst-640.webp 640w, assets/hero-sst.webp 1200w" imagesizes="(max-width: 768px) 100vw, 50vw" fetchpriority="high" />
+  <link rel="stylesheet" href="styles.css?v=8" />
   <script src="https://checkout.wompi.co/widget.js" defer></script>
 </head>
 <body>
@@ -163,7 +171,7 @@
     <header class="navbar">
       <div class="container navbar-inner">
         <a href="#inicio" class="brand">
-          <img src="assets/logo-cr.png" alt="Logo Carlos Ríos" class="brand-logo" />
+          <img src="assets/logo-cr-96.png" alt="Logo Carlos Ríos" class="brand-logo" width="96" height="96" />
           <span>
             Carlos Ríos · SST
             <small>Soluciones para obra y planta</small>
@@ -199,7 +207,7 @@
         </div>
 
         <div class="hero-photo-frame">
-          <img src="assets/hero-sst.jpg" alt="Especialista SST y supervisor revisando la operación en el celular en planta" loading="eager" />
+          <picture><source type="image/webp" srcset="assets/hero-sst-640.webp 640w, assets/hero-sst.webp 1200w" sizes="(max-width: 768px) 100vw, 50vw" /><img src="assets/hero-sst.jpg" alt="Especialista SST y supervisor revisando la operación en el celular en planta" width="1200" height="675" loading="eager" fetchpriority="high" decoding="async" /></picture>
         </div>
       </div>
     </section>
@@ -312,7 +320,7 @@
           <!-- 1. Portal SSTA -->
           <article id="card-ssta" class="shop-card" data-theme="emerald">
             <div class="shop-photo">
-              <img src="assets/mod-ssta.jpg" alt="Supervisor escaneando código QR con Portal SSTA" loading="lazy" />
+              <picture><source type="image/webp" srcset="assets/mod-ssta.webp" /><img src="assets/mod-ssta.jpg" alt="Supervisor escaneando código QR con Portal SSTA" width="1200" height="675" loading="lazy" decoding="async" /></picture>
               <span class="photo-pill">Opera sin señal · $0 por usuario</span>
             </div>
             <div class="shop-body">
@@ -367,7 +375,7 @@
           <!-- 2. Control de Jornada -->
           <article id="card-jornada" class="shop-card" data-theme="sapphire">
             <div class="shop-photo">
-              <img src="assets/mod-jornada.jpg" alt="Trabajador marcando entrada en su celular con Control de Jornada" loading="lazy" />
+              <picture><source type="image/webp" srcset="assets/mod-jornada.webp" /><img src="assets/mod-jornada.jpg" alt="Trabajador marcando entrada en su celular con Control de Jornada" width="1200" height="675" loading="lazy" decoding="async" /></picture>
               <span class="photo-pill">GPS + Foto · Sin biométricos</span>
             </div>
             <div class="shop-body">
@@ -422,7 +430,7 @@
           <!-- 3. Formación SST (Top 3 interactivo desde $49.000) -->
           <article id="card-formacion" class="shop-card" data-theme="violet">
             <div class="shop-photo">
-              <img src="assets/mod-formacion.jpg" alt="Técnico realizando curso interactivo LOTO en su celular" loading="lazy" />
+              <picture><source type="image/webp" srcset="assets/mod-formacion.webp" /><img src="assets/mod-formacion.jpg" alt="Técnico realizando curso interactivo LOTO en su celular" width="1200" height="675" loading="lazy" decoding="async" /></picture>
               <span class="photo-pill">Top 3 · Desde $49.000 / cupo</span>
             </div>
             <div class="shop-body">
@@ -477,7 +485,7 @@
           <!-- 4. Pausas Activas SST -->
           <article id="card-pausas" class="shop-card" data-theme="amber">
             <div class="shop-photo">
-              <img src="assets/mod-pausas.jpg" alt="Equipo de bodega realizando pausa activa guiada" loading="lazy" />
+              <picture><source type="image/webp" srcset="assets/mod-pausas.webp" /><img src="assets/mod-pausas.jpg" alt="Equipo de bodega realizando pausa activa guiada" width="1200" height="675" loading="lazy" decoding="async" /></picture>
               <span class="photo-pill">Pago único · Sin mensualidad</span>
             </div>
             <div class="shop-body">
@@ -584,7 +592,7 @@
     <footer>
       <div class="container">
         <div class="author-mini">
-          <img src="assets/logo-cr.png" alt="Logo Carlos Ríos" class="author-mini-logo" />
+          <img src="assets/logo-cr-96.png" alt="Logo Carlos Ríos" class="author-mini-logo" width="96" height="96" loading="lazy" />
           <div>
             <strong>Carlos Andrés Ríos Castillo · Especialista en Seguridad y Salud en el Trabajo</strong>
             <p>Licencia SST vigente · NIT 1018455016-7 · Experiencia HSEQ en contratistas de multinacionales en Colombia · Bogotá D.C.</p>
@@ -594,7 +602,8 @@
         <div class="footer-inner">
           <div>
             Dec. 1072 de 2015 · Res. 0312 de 2019 · ISO 45001 ·
-            <a href="legal.html" style="text-decoration:underline;font-weight:600;">Política de Datos (Ley 1581) y Términos</a>
+            <a href="legal.html" style="text-decoration:underline;font-weight:600;">Política de Datos (Ley 1581) y Términos</a> ·
+            <a href="contrato-servicio.html" style="text-decoration:underline;font-weight:600;">Contrato Marco B2B</a>
           </div>
           <div class="footer-contact">
             WhatsApp: <a href="https://wa.me/573237157915">+57 323 715 7915</a> · <a href="mailto:carcrios@gmail.com">carcrios@gmail.com</a>
@@ -669,12 +678,12 @@
 
           <form id="checkoutForm" class="checkout-form" novalidate>
             <h4>Datos para generar la propuesta formal</h4>
-            <input type="text" id="chkCompany" name="organization" autocomplete="organization" enterkeyhint="next" placeholder="Razón social o nombre *" required />
+            <input type="text" id="chkCompany" maxlength="120" name="organization" autocomplete="organization" enterkeyhint="next" placeholder="Razón social o nombre *" required />
             <div class="chk-row">
-              <input type="text" id="chkNit" inputmode="numeric" enterkeyhint="next" placeholder="NIT (recomendado para Compras)" />
-              <input type="tel" id="chkPhone" name="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" placeholder="WhatsApp / Celular *" required />
+              <input type="text" id="chkNit" maxlength="15" inputmode="numeric" enterkeyhint="next" placeholder="NIT (recomendado para Compras)" />
+              <input type="tel" id="chkPhone" maxlength="16" name="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" placeholder="WhatsApp / Celular *" required />
             </div>
-            <input type="email" id="chkEmail" name="email" autocomplete="email" autocapitalize="off" enterkeyhint="done" placeholder="Correo corporativo (opcional)" />
+            <input type="email" id="chkEmail" maxlength="120" name="email" autocomplete="email" autocapitalize="off" enterkeyhint="done" placeholder="Correo corporativo (opcional)" />
 
             <button type="button" id="cartPdfBtn" class="btn btn-gold" style="width:100%;">
               Ver propuesta formal
@@ -683,7 +692,7 @@
               Activar con link Wompi (PSE · Nequi · Tarjeta) →
             </button>
             <small class="form-micro-note">
-              Se genera al instante con NIT y vigencia de 15 días. Al continuar aceptas la <a href="legal.html" target="_blank" rel="noopener" style="text-decoration:underline;">Política de Datos (Ley 1581) y Términos</a>.
+              Se genera al instante con NIT y vigencia de 15 días. Al continuar aceptas la <a href="legal.html" target="_blank" rel="noopener" style="text-decoration:underline;">Política de Datos (Ley 1581) y Términos</a> y el <a href="contrato-servicio.html" target="_blank" rel="noopener" style="text-decoration:underline;">Contrato Marco B2B</a>.
             </small>
           </form>
         </div>
@@ -715,7 +724,8 @@
 
   <div id="cartToast" class="cart-toast" hidden>Agregado</div>
 
-  <script src="app.js"></script>
-  <script src="assistant.js"></script>
+  <script src="analytics.js?v=8" defer></script>
+  <script src="app.js?v=8" defer></script>
+  <script src="assistant.js?v=8" defer></script>
 </body>
 </html>

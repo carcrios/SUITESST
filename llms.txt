@@ -2,6 +2,7 @@
 
 > Ecosistema de 4 aplicaciones web/móviles para Seguridad y Salud en el Trabajo (SST), control de jornada/nómina y capacitación industrial en Colombia. Construidas por un Especialista en SST con licencia vigente para contratistas, obras y plantas. Operan sin señal (modo avión), con firma en pantalla, códigos QR y $0 por usuario adicional en Portal SSTA y Pausas Activas.
 
+- Contrato Marco y Orden de Servicio B2B (SLA, continuidad y Anexo de Encargo Ley 1581): https://carcrios.github.io/contrato-servicio.html
 - Sitio principal y cotizador PDF instantáneo: https://carcrios.github.io/
 - Catálogo estructurado (JSON): https://carcrios.github.io/catalog.json
 - Política de Tratamiento de Datos (Ley 1581 de 2012) y Términos: https://carcrios.github.io/legal.html

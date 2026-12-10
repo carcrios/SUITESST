@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://carcrios.github.io/</loc><priority>1.0</priority></url>
-  <url><loc>https://carcrios.github.io/llms.txt</loc><priority>0.9</priority></url>
-  <url><loc>https://carcrios.github.io/catalog.json</loc><priority>0.9</priority></url>
   <url><loc>https://carcrios.github.io/legal.html</loc><priority>0.7</priority></url>
   <url><loc>https://carcrios.github.io/presentacion.html</loc><priority>0.8</priority></url>
   <url><loc>https://carcrios.github.io/brochures/brochure-suite-maestro.html</loc><priority>0.8</priority></url>
@@ -10,4 +8,5 @@
   <url><loc>https://carcrios.github.io/brochures/brochure-control-jornada.html</loc><priority>0.8</priority></url>
   <url><loc>https://carcrios.github.io/brochures/brochure-formacion-sst.html</loc><priority>0.8</priority></url>
   <url><loc>https://carcrios.github.io/brochures/brochure-pausas-activas.html</loc><priority>0.8</priority></url>
+  <url><loc>https://carcrios.github.io/contrato-servicio.html</loc><priority>0.7</priority></url>
 </urlset>
