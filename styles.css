@@ -13,7 +13,10 @@
   --muted: #667085;
   --border: #e6e8ec;
   --border-strong: #d0d5dd;
-  --accent: #0a7c59;
+  --accent: #C2410C;
+  --brand: #FF5A1F;
+  --brand-dark: #C2410C;
+  --navy: #0C1729;
   --accent-soft: #ecfdf5;
   --warm-soft: #fefce8;
   --warm-ink: #854d0e;
@@ -3465,3 +3468,112 @@ footer {
 body.printing-quote .wa-fab { display: none !important; }
 @media print { .wa-fab { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { .wa-fab { animation: none; } }
+
+/* ===== v9: Hero con foto de fondo a todo el ancho (sin marco) ===== */
+.hero-clean {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  min-height: min(82vh, 680px);
+  display: flex;
+  align-items: center;
+  padding: 88px 0 80px;
+  background: #0c1729;
+  color: #ffffff;
+}
+.hero-clean .hero-grid-app {
+  grid-template-columns: minmax(0, 640px);
+  position: static;
+}
+.hero-clean .hero-grid-app > div:first-child { position: relative; z-index: 2; }
+.hero-clean .btn-gold { background: linear-gradient(135deg, #FF8A3D, #FF5A1F); color: #0c1729; border-color: #FF5A1F; }
+.hero-clean .hero-photo-frame {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  aspect-ratio: auto;
+  background: #0c1729;
+}
+.hero-clean .hero-photo-frame picture,
+.hero-clean .hero-photo-frame img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: 72% 30%;
+}
+.hero-clean .hero-photo-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(8, 17, 32, 0.92) 0%, rgba(8, 17, 32, 0.78) 38%, rgba(8, 17, 32, 0.25) 70%, rgba(8, 17, 32, 0.05) 100%);
+}
+.hero-clean h1 { color: #ffffff; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.25); }
+.hero-clean h1 span { color: #FF8A3D; }
+.hero-clean .hero-lead { color: rgba(255, 255, 255, 0.86); }
+.hero-clean .eyebrow { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.28); color: #ffffff; backdrop-filter: blur(6px); }
+.hero-clean .btn-outline { background: rgba(255, 255, 255, 0.08); color: #ffffff; border-color: rgba(255, 255, 255, 0.55); }
+.hero-clean .btn-outline:hover { background: rgba(255, 255, 255, 0.18); }
+@media (max-width: 768px) {
+  .hero-clean { min-height: 78vh; padding: 64px 0 56px; align-items: flex-end; }
+  .hero-clean .hero-photo-frame img { object-position: 62% 20%; }
+  .hero-clean .hero-photo-frame::after { background: linear-gradient(180deg, rgba(8, 17, 32, 0.25) 0%, rgba(8, 17, 32, 0.7) 45%, rgba(8, 17, 32, 0.95) 100%); }
+}
+
+/* ===== v10: UI premium ===== */
+html { scroll-behavior: smooth; }
+body { animation: pageIn .45s ease both; }
+@keyframes pageIn { from { opacity: 0; } to { opacity: 1; } }
+html.is-leaving body { opacity: 0; transition: opacity .2s ease; }
+
+/* Menú vidrio */
+.navbar { transition: background .3s ease, box-shadow .3s ease, border-color .3s ease; }
+.navbar.is-scrolled { background: rgba(255, 255, 255, 0.72); backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px); box-shadow: 0 8px 30px -12px rgba(15, 23, 42, 0.18); border-bottom-color: rgba(15, 23, 42, 0.06); }
+
+/* Tipografía y espacio */
+.section-header h2 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); line-height: 1.1; letter-spacing: -0.03em; }
+.section-header { margin-bottom: 44px; }
+#problemas, #soluciones, #preguntar { padding-top: 96px; padding-bottom: 96px; }
+@media (max-width: 768px) { #problemas, #soluciones, #preguntar { padding-top: 64px; padding-bottom: 64px; } }
+
+/* Aparición escalonada */
+.ui-js .reveal { opacity: 0; transform: translateY(28px); }
+.ui-js .reveal.is-in { opacity: 1; transform: none; transition: opacity .7s cubic-bezier(.2,.8,.2,1) var(--rd, 0s), transform .7s cubic-bezier(.2,.8,.2,1) var(--rd, 0s); }
+
+/* Parallax: la foto necesita margen para moverse */
+.hero-clean .hero-photo-frame img { will-change: transform; transform: scale(1.06); }
+
+/* Tarjetas que se elevan con borde dorado */
+.shop-card, .problem-card, .ask-a-card, .trust-item { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, border-color .35s ease; }
+.shop-card:hover, .ask-a-card:hover { transform: translateY(-8px); box-shadow: 0 28px 56px -20px rgba(15, 23, 42, 0.28), 0 0 0 1px rgba(255, 90, 31, 0.55); border-color: rgba(255, 90, 31, 0.7); }
+.ui-js .shop-card.is-in:hover, .ui-js .ask-a-card.is-in:hover { transform: translateY(-8px); }
+.problem-card:hover { border-color: rgba(255, 90, 31, 0.6); }
+
+/* Botón dorado con brillo y flecha animada */
+.btn-gold { position: relative; overflow: hidden; }
+.btn-gold::after { content: ""; position: absolute; top: 0; left: -120%; width: 60%; height: 100%; background: linear-gradient(110deg, transparent 0%, rgba(255,255,255,.55) 50%, transparent 100%); transform: skewX(-20deg); animation: btnShine 4.5s ease-in-out 1.2s infinite; pointer-events: none; }
+@keyframes btnShine { 0% { left: -120%; } 22% { left: 140%; } 100% { left: 140%; } }
+.btn-gold:hover::after { animation-duration: 1.4s; }
+.hero-cta .btn-gold::before { content: "→"; order: 2; margin-left: 8px; display: inline-block; transition: transform .25s ease; }
+.hero-cta .btn-gold { display: inline-flex; align-items: center; }
+.hero-cta .btn-gold:hover::before { transform: translateX(5px); }
+
+/* Sin animaciones si el usuario lo pide */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body, .btn-gold::after { animation: none !important; }
+  .ui-js .reveal { opacity: 1 !important; transform: none !important; }
+  .hero-clean .hero-photo-frame img { transform: none !important; }
+  .shop-card, .problem-card, .ask-a-card { transition: none; }
+}
+
+/* ===== v11: Color firma naranja señal ===== */
+.navbar { border-bottom: 3px solid var(--brand) !important; }
+.btn-gold, .hero-clean .btn-gold { background: var(--brand) !important; border-color: var(--brand) !important; color: #ffffff !important; font-weight: 700; }
+.btn-gold:hover { background: #E8480F !important; }
+.hero-clean h1 span { color: #FF8A3D !important; }
+.trust-item .trust-kpi { color: var(--brand-dark) !important; }
+.shop-card:hover, .ask-a-card:hover { border-color: rgba(255, 90, 31, 0.7); }

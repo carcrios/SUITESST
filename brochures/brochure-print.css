@@ -18,6 +18,8 @@
   --border: #e2e8f0;
   --border-strong: #cbd5e1;
 
+  /* Color firma de la marca: naranja señal */
+  --brand: #FF5A1F;
   /* Tema por defecto: Esmeralda Ejecutivo (Portal SSTA / Suite) */
   --accent: #047857;
   --accent-dark: #065f46;
@@ -139,7 +141,7 @@ h1, h2, h3, h4 {
   margin: 0 auto 26px;
   background: var(--page-bg);
   border-radius: 14px;
-  border-top: 5px solid var(--accent);
+  border-top: 5px solid var(--brand);
   overflow: hidden;
   box-shadow: 0 20px 48px rgba(15, 23, 42, 0.12);
   display: flex;
@@ -852,4 +854,12 @@ table.clean-table tr:last-child td {
   .page-footer {
     padding: 9px 32px;
   }
+}
+
+/* Tema de marca (Suite completa): naranja señal */
+body[data-theme="brand"] {
+  --accent: #C2410C;
+  --accent-dark: #9A3412;
+  --accent-soft: #FFF1EA;
+  --accent-border: #FFC4A8;
 }
