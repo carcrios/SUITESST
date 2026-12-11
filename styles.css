@@ -3756,3 +3756,7 @@ body.bm-lock .wa-fab, body.bm-lock .mobile-sticky-bar { display: none !important
 /* v33: botón Cotizar neutro */
 .shop-actions-clean .add-cart-btn[data-mode="quote"] { background: #fff !important; color: #0C1729 !important; border: 1.5px solid #cbd5e1 !important; }
 .shop-actions-clean .add-cart-btn[data-mode="quote"]:hover { border-color: #0C1729 !important; }
+
+/* v34 */
+.cart-more-btn { width: 100%; margin: 4px 0 14px; padding: 12px; border: 1.5px dashed #FF5A1F; background: #fff7f3; color: #C2410C; font: inherit; font-weight: 700; border-radius: 12px; cursor: pointer; }
+.cart-more-btn:hover { background: #ffede4; }
