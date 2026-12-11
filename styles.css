@@ -3721,3 +3721,17 @@ body.bm-lock .wa-fab, body.bm-lock .mobile-sticky-bar { display: none !important
   .qp-go { width: 100%; justify-content: center; }
   .qp-list li { flex-direction: column; gap: 2px; }
 }
+
+/* ===== v30: oferta de entrada ===== */
+.hero-guarantee { margin: 16px 0 0; color: #475569; font-size: .92rem; font-weight: 600; display: flex; gap: 8px; align-items: flex-start; }
+.hero-guarantee span { color: #16a34a; font-weight: 800; }
+.offer-band { padding: 36px 0 8px; }
+.offer-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; background: #0C1729; color: #fff; border-radius: 22px; padding: 28px 32px; }
+.offer-title { display: block; font-size: 1.35rem; margin-bottom: 6px; color: #fff; }
+.offer-inner p { margin: 0; color: rgba(255,255,255,.82); max-width: 640px; line-height: 1.55; }
+.offer-btn { flex-shrink: 0; }
+@media (max-width: 768px) {
+  .offer-inner { flex-direction: column; align-items: stretch; padding: 22px 20px; border-radius: 18px; margin: 0 4px; }
+  .offer-btn { width: 100%; justify-content: center; }
+}
+@media (max-width: 768px) { .offer-band .offer-inner { margin: 0 16px; width: auto; } }
