@@ -213,9 +213,9 @@
       keywords: ['diferencia', 'esencial', 'integral', '3 planes', 'tres planes', 'cual plan', 'comparar'],
       title: 'Diferencia entre los 3 planes de Portal SSTA',
       body:
-        '• **1. SG-SST Esencial ($320.000/mes ref. 11–50 trab.):** Para 1 sede fija (planta, comercio u oficina). Cubre todo el ciclo Res. 0312, matrices, personal habilitado, salud, PVE, ausentismo, comités e indicadores.\n' +
-        '• **2. SG-SST + Obra ($450.000/mes ref. 11–50 trab.):** Suma 1 obra activa y toda la operación crítica en campo sin señal: **5 permisos de alto riesgo firmados en pantalla**, ATS alimentado por la matriz GTC 45, preoperacionales QR y MEDEVAC.\n' +
-        '• **3. Integral HSEQ ($690.000/mes ref. 11–50 trab.):** Amplía a 2 sedes + 2 obras y agrega **PESV (Seguridad Vial), Gestión Ambiental e ISO 9001**.',
+        '• **1. SG-SST Esencial ($420.000/mes ref. 11–50 trab.):** Para 1 sede fija (planta, comercio u oficina). Cubre todo el ciclo Res. 0312, matrices, personal habilitado, salud, PVE, ausentismo, comités e indicadores.\n' +
+        '• **2. SG-SST + Obra ($620.000/mes ref. 11–50 trab.):** Suma 1 obra activa y toda la operación crítica en campo sin señal: **5 permisos de alto riesgo firmados en pantalla**, ATS alimentado por la matriz GTC 45, preoperacionales QR y MEDEVAC.\n' +
+        '• **3. Integral HSEQ ($890.000/mes ref. 11–50 trab.):** Amplía a 2 sedes + 2 obras y agrega **PESV (Seguridad Vial), Gestión Ambiental e ISO 9001**.',
       actions: [
         { label: 'Cotizar SG-SST + Obra →', planIds: ['ssta-obra-50'] },
         { label: 'Probar Demo en vivo ↗', href: 'https://carcrios.github.io/DEMOSSTA/', external: true }

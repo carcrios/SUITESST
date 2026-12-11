@@ -13,8 +13,8 @@ const CATALOG = {
     group: 'ssta',
     name: 'Portal SSTA · Plan Micro 7',
     scope: '1 sede · hasta 10 trabajadores (riesgo I–III)',
-    price: 150000,
-    setupFee: 350000,
+    price: 190000,
+    setupFee: 590000,
     billing: 'monthly',
     planTitle: 'Incluye en Plan Micro 7 (empresas pequeñas, riesgo I a III):',
     includes: [
@@ -29,8 +29,8 @@ const CATALOG = {
     group: 'ssta',
     name: 'Portal SSTA · SG-SST Esencial (hasta 10 trab.)',
     scope: '1 sede · hasta 10 trabajadores (ciclo Res. 0312 completo)',
-    price: 240000,
-    setupFee: 650000,
+    price: 310000,
+    setupFee: 1100000,
     billing: 'monthly',
     unitAnchor: 'Ciclo completo Res. 0312.'
   },
@@ -39,8 +39,8 @@ const CATALOG = {
     group: 'ssta',
     name: 'Portal SSTA · SG-SST Esencial (11 a 50 trab.)',
     scope: '1 sede · 11 a 50 trabajadores (ciclo Res. 0312 completo)',
-    price: 320000,
-    setupFee: 900000,
+    price: 420000,
+    setupFee: 1500000,
     billing: 'monthly',
     planTitle: 'Incluye en SG-SST Esencial (1 sede · planta, comercio u oficina):',
     includes: [
@@ -48,15 +48,15 @@ const CATALOG = {
       'Personas y salud: personal habilitado, restricciones, PVE, ausentismo, reintegro y EPP.',
       'COPASST, Convivencia, emergencias, contratistas e informes gerenciales.'
     ],
-    unitAnchor: 'Tarifa 11–50 trab. (equipos ≤10 trab. desde $150.000/mes).'
+    unitAnchor: 'Tarifa 11–50 trab. (equipos ≤10 trab. desde $190.000/mes).'
   },
   'ssta-esencial-150': {
     id: 'ssta-esencial-150',
     group: 'ssta',
     name: 'Portal SSTA · SG-SST Esencial (51 a 200 trab.)',
     scope: '1 sede · 51 a 200 trabajadores (ciclo Res. 0312 completo)',
-    price: 450000,
-    setupFee: 1300000,
+    price: 590000,
+    setupFee: 2100000,
     billing: 'monthly',
     unitAnchor: 'Desde $3.250/mes por trabajador.'
   },
@@ -65,8 +65,8 @@ const CATALOG = {
     group: 'ssta',
     name: 'Portal SSTA · SG-SST + Obra (hasta 10 trab.)',
     scope: '1 sede + 1 obra activa · hasta 10 trab. (con 5 permisos alto riesgo)',
-    price: 350000,
-    setupFee: 800000,
+    price: 460000,
+    setupFee: 1300000,
     billing: 'monthly',
     unitAnchor: 'Incluye los 5 permisos de alto riesgo y QR.'
   },
@@ -75,8 +75,8 @@ const CATALOG = {
     group: 'ssta',
     name: 'Portal SSTA · SG-SST + Obra (11 a 50 trab.)',
     scope: '1 sede + 1 obra activa · 11 a 50 trab. (con 5 permisos alto riesgo)',
-    price: 450000,
-    setupFee: 1200000,
+    price: 620000,
+    setupFee: 1900000,
     billing: 'monthly',
     planTitle: 'Incluye todo Esencial + Operación de Alto Riesgo en Campo:',
     includes: [
@@ -84,15 +84,15 @@ const CATALOG = {
       'ATS con peligros GTC 45, preoperacionales escaneando QR en equipos y MEDEVAC.',
       'Control diario de personal habilitado en obra y enlace de auditor por cliente.'
     ],
-    unitAnchor: 'Tarifa 11–50 trab. (hasta 10 trab.: $350.000/mes).'
+    unitAnchor: 'Tarifa 11–50 trab. (hasta 10 trab.: $460.000/mes).'
   },
   'ssta-obra-150': {
     id: 'ssta-obra-150',
     group: 'ssta',
     name: 'Portal SSTA · SG-SST + Obra (51 a 200 trab.)',
     scope: '1 sede + 1 obra activa · 51 a 200 trab. (con 5 permisos alto riesgo)',
-    price: 620000,
-    setupFee: 1600000,
+    price: 820000,
+    setupFee: 2600000,
     billing: 'monthly',
     unitAnchor: 'Desde $4.500/mes por trabajador.'
   },
@@ -101,8 +101,8 @@ const CATALOG = {
     group: 'ssta',
     name: 'Portal SSTA · Integral HSEQ (11 a 50 trab.)',
     scope: '2 sedes + 2 obras · 11 a 50 trab. (+ PESV, Ambiental e ISO 9001)',
-    price: 690000,
-    setupFee: 1800000,
+    price: 890000,
+    setupFee: 2600000,
     billing: 'monthly',
     planTitle: 'Incluye todo SG-SST + Obra (2 sedes + 2 obras) + Sistemas HSEQ:',
     includes: [
@@ -117,8 +117,8 @@ const CATALOG = {
     group: 'ssta',
     name: 'Portal SSTA · Integral HSEQ (51 a 200 trab.)',
     scope: '2 sedes + 2 obras · 51 a 200 trab. (+ PESV, Ambiental e ISO 9001)',
-    price: 870000,
-    setupFee: 2300000,
+    price: 1130000,
+    setupFee: 3300000,
     billing: 'monthly',
     unitAnchor: 'HSEQ completo multisede.'
   },
