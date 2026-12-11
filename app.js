@@ -37,7 +37,7 @@ const CATALOG = {
       "Los 7 estándares mínimos de la Res. 0312 listos para auditoría.",
       "Plan anual, matriz de peligros, capacitaciones y evidencias en un solo lugar.",
       "Alertas de lo que se vence y enlace para el auditor.",
-      "Módulo Obra: 5 permisos de alto riesgo firmados en el celular sin señal, ATS y preoperacionales con QR."
+      "Módulo Obra: 5 permisos de alto riesgo firmados en el celular sin señal, análisis de riesgo por tarea e inspección de equipos con QR."
     ],
     "unitAnchor": "Para empresas de hasta 10 trabajadores · riesgo I, II o III."
   },
@@ -54,8 +54,8 @@ const CATALOG = {
       "Los 7 estándares mínimos de la Res. 0312 listos para auditoría.",
       "Plan anual, matriz de peligros, capacitaciones y evidencias en un solo lugar.",
       "Alertas de lo que se vence y enlace para el auditor.",
-      "Módulo Obra: 5 permisos de alto riesgo sin señal, ATS y preoperacionales.",
-      "Módulo HSEQ: Seguridad Vial (PESV), Gestión Ambiental e ISO 9001."
+      "Módulo Obra: 5 permisos de alto riesgo sin señal, análisis de riesgo por tarea e inspección de equipos.",
+      "Módulo HSEQ: Seguridad vial (PESV), Gestión Ambiental e ISO 9001."
     ],
     "unitAnchor": "Para empresas de hasta 10 trabajadores · riesgo I, II o III."
   },
@@ -69,8 +69,8 @@ const CATALOG = {
     "billing": "monthly",
     "planTitle": "Incluye en 21 estándares:",
     "includes": [
-      "Los 21 estándares de la Res. 0312: plan anual, presupuesto, matriz GTC 45, matriz legal e indicadores.",
-      "Personal habilitado, restricciones, PVE, ausentismo, reintegro y EPP.",
+      "Los 21 estándares de la Res. 0312: plan anual, presupuesto, matriz de peligros, matriz legal e indicadores.",
+      "Personal habilitado, restricciones, seguimiento a la salud, ausentismo, reintegro y EPP.",
       "COPASST, Convivencia, emergencias, contratistas e informes gerenciales."
     ],
     "unitAnchor": "Para empresas de 11 a 50 trabajadores · riesgo I, II o III."
@@ -85,10 +85,10 @@ const CATALOG = {
     "billing": "monthly",
     "planTitle": "Incluye en 21 estándares + Módulo Obra:",
     "includes": [
-      "Los 21 estándares de la Res. 0312: plan anual, presupuesto, matriz GTC 45, matriz legal e indicadores.",
-      "Personal habilitado, restricciones, PVE, ausentismo, reintegro y EPP.",
+      "Los 21 estándares de la Res. 0312: plan anual, presupuesto, matriz de peligros, matriz legal e indicadores.",
+      "Personal habilitado, restricciones, seguimiento a la salud, ausentismo, reintegro y EPP.",
       "COPASST, Convivencia, emergencias, contratistas e informes gerenciales.",
-      "Módulo Obra: 5 permisos de alto riesgo firmados en el celular sin señal, ATS y preoperacionales con QR."
+      "Módulo Obra: 5 permisos de alto riesgo firmados en el celular sin señal, análisis de riesgo por tarea e inspección de equipos con QR."
     ],
     "unitAnchor": "Para empresas de 11 a 50 trabajadores · riesgo I, II o III."
   },
@@ -102,11 +102,11 @@ const CATALOG = {
     "billing": "monthly",
     "planTitle": "Incluye en 21 estándares + Obra y HSEQ:",
     "includes": [
-      "Los 21 estándares de la Res. 0312: plan anual, presupuesto, matriz GTC 45, matriz legal e indicadores.",
-      "Personal habilitado, restricciones, PVE, ausentismo, reintegro y EPP.",
+      "Los 21 estándares de la Res. 0312: plan anual, presupuesto, matriz de peligros, matriz legal e indicadores.",
+      "Personal habilitado, restricciones, seguimiento a la salud, ausentismo, reintegro y EPP.",
       "COPASST, Convivencia, emergencias, contratistas e informes gerenciales.",
-      "Módulo Obra: 5 permisos de alto riesgo sin señal, ATS y preoperacionales.",
-      "Módulo HSEQ: Seguridad Vial (PESV), Gestión Ambiental e ISO 9001."
+      "Módulo Obra: 5 permisos de alto riesgo sin señal, análisis de riesgo por tarea e inspección de equipos.",
+      "Módulo HSEQ: Seguridad vial (PESV), Gestión Ambiental e ISO 9001."
     ],
     "unitAnchor": "Para empresas de 11 a 50 trabajadores · riesgo I, II o III."
   },
@@ -121,7 +121,7 @@ const CATALOG = {
     "planTitle": "Incluye en 60 estándares:",
     "includes": [
       "Los 60 estándares de la Res. 0312 completos, con indicadores y auditoría interna.",
-      "Programas de vigilancia, personal habilitado por tarea crítica y control de contratistas.",
+      "Seguimiento a la salud, personal habilitado por tarea crítica y control de contratistas.",
       "COPASST, emergencias, investigación de incidentes e informes gerenciales."
     ],
     "unitAnchor": "Para empresas de más de 50 trabajadores o riesgo IV y V (obras, alturas, químicos)."
@@ -137,9 +137,9 @@ const CATALOG = {
     "planTitle": "Incluye en 60 estándares + Módulo Obra:",
     "includes": [
       "Los 60 estándares de la Res. 0312 completos, con indicadores y auditoría interna.",
-      "Programas de vigilancia, personal habilitado por tarea crítica y control de contratistas.",
+      "Seguimiento a la salud, personal habilitado por tarea crítica y control de contratistas.",
       "COPASST, emergencias, investigación de incidentes e informes gerenciales.",
-      "Módulo Obra: 5 permisos de alto riesgo firmados en el celular sin señal, ATS y preoperacionales con QR."
+      "Módulo Obra: 5 permisos de alto riesgo firmados en el celular sin señal, análisis de riesgo por tarea e inspección de equipos con QR."
     ],
     "unitAnchor": "Para empresas de más de 50 trabajadores o riesgo IV y V (obras, alturas, químicos)."
   },
@@ -154,10 +154,10 @@ const CATALOG = {
     "planTitle": "Incluye en 60 estándares + Obra y HSEQ:",
     "includes": [
       "Los 60 estándares de la Res. 0312 completos, con indicadores y auditoría interna.",
-      "Programas de vigilancia, personal habilitado por tarea crítica y control de contratistas.",
+      "Seguimiento a la salud, personal habilitado por tarea crítica y control de contratistas.",
       "COPASST, emergencias, investigación de incidentes e informes gerenciales.",
-      "Módulo Obra: 5 permisos de alto riesgo sin señal, ATS y preoperacionales.",
-      "Módulo HSEQ: Seguridad Vial (PESV), Gestión Ambiental e ISO 9001."
+      "Módulo Obra: 5 permisos de alto riesgo sin señal, análisis de riesgo por tarea e inspección de equipos.",
+      "Módulo HSEQ: Seguridad vial (PESV), Gestión Ambiental e ISO 9001."
     ],
     "unitAnchor": "Para empresas de más de 50 trabajadores o riesgo IV y V (obras, alturas, químicos)."
   },
@@ -402,12 +402,12 @@ function updateLiveCardPrices(onlyId = null) {
       badge.textContent = item.priceLabel
         ? item.priceLabel
         : item.billing === 'monthly'
-          ? `${formatCOP(item.price)} / mes mantenimiento`
+          ? `${formatCOP(item.price)} / mes`
           : `${formatCOP(item.price)} · pago único`;
       const setupEl = badge.parentElement && badge.parentElement.querySelector('.setup-tag');
       if (setupEl) {
         setupEl.textContent = item.billing === 'monthly'
-          ? (item.setupFee > 0 ? `+ Implementación única ${formatCOP(item.setupFee)}` : 'Sin costo de implementación')
+          ? (item.setupFee > 0 ? `+ ${formatCOP(item.setupFee)} una sola vez para dejarlo funcionando` : 'Sin costo de arranque')
           : (item.group === 'formacion' ? 'Sin costo de implementación' : 'Incluye implementación');
       }
       const anchorEl = document.querySelector(`[data-anchor-for="${selId}"]`);

@@ -161,7 +161,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=28" />
+  <link rel="stylesheet" href="styles.css?v=30" />
   <script src="https://checkout.wompi.co/widget.js" defer></script>
 </head>
 <body>
@@ -202,8 +202,20 @@
             <a href="#problemas" class="btn btn-gold cta-down">Cómo te ayudo</a>
             <a href="#soluciones" class="btn btn-outline">Ver planes y precios</a>
           </div>
+          <p class="hero-guarantee"><span aria-hidden="true">✓</span> Prueba 30 días: si no se adapta a tu operación, te devolvemos la implementación.</p>
         </div>
 
+      </div>
+    </section>
+
+    <!-- Paso a paso -->
+    <section class="steps-strip" aria-label="Cómo funciona">
+      <div class="container">
+        <ol class="steps-list">
+          <li><span class="step-n">1</span><div><strong>Cuéntanos tu empresa</strong><p>Cuántas personas tienes y a qué se dedican.</p></div></li>
+          <li><span class="step-n">2</span><div><strong>Te decimos tu plan</strong><p>Con el precio exacto, sin letra pequeña.</p></div></li>
+          <li><span class="step-n">3</span><div><strong>Lo dejamos funcionando</strong><p>En días, con tu información y tu equipo capacitado.</p></div></li>
+        </ol>
       </div>
     </section>
 
@@ -304,6 +316,45 @@
     </section>
 
     <!-- Las 4 Soluciones: Beneficios -> Selector de tamaño -> Precio resultante y micro-anclaje -->
+        <!-- Selector rápido -->
+    <section id="mi-plan" class="quick-pick">
+      <div class="container">
+        <div class="qp-card">
+          <span class="section-tag">Encuentra tu plan en 10 segundos</span>
+          <h2>¿Qué plan te sirve?</h2>
+          <div class="qp-q">
+            <span class="qp-label">¿Cuántas personas trabajan en tu empresa?</span>
+            <div class="qp-opts" data-q="size">
+              <button type="button" class="qp-opt" data-v="10">1 a 10</button>
+              <button type="button" class="qp-opt active" data-v="50">11 a 50</button>
+              <button type="button" class="qp-opt" data-v="200">51 a 200</button>
+              <button type="button" class="qp-opt" data-v="999">Más de 200</button>
+            </div>
+          </div>
+          <div class="qp-q">
+            <span class="qp-label">¿Dónde trabaja tu gente?</span>
+            <div class="qp-opts" data-q="risk">
+              <button type="button" class="qp-opt active" data-v="low">Oficina, comercio o planta de bajo riesgo</button>
+              <button type="button" class="qp-opt" data-v="high">Obra, alturas, químicos o alto riesgo</button>
+            </div>
+          </div>
+          <label class="qp-check"><input type="checkbox" id="qpJornada" /> También quiero controlar la asistencia y los recargos</label>
+          <div class="qp-result" id="qpResult" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+        <!-- Oferta de entrada -->
+    <section class="offer-band" aria-label="Oferta de entrada">
+      <div class="container offer-inner">
+        <div>
+          <strong class="offer-title">Empieza sin riesgo</strong>
+          <p>Pruébala 30 días en tu operación. Si no se adapta, te devolvemos lo que pagaste por la implementación.</p>
+        </div>
+        <a class="btn btn-gold offer-btn" href="https://wa.me/573237157915?text=Hola%20Carlos%2C%20quiero%20empezar%20la%20prueba%20de%2030%20d%C3%ADas." target="_blank" rel="noopener">Quiero empezar</a>
+      </div>
+    </section>
+
     <section id="soluciones">
       <div class="container">
         <div class="section-header">
@@ -338,29 +389,29 @@
             </div>
             <div class="shop-body">
               <div>
-                <span class="solution-badge">SG-SST · Alto Riesgo · Res. 0312</span>
+                <span class="solution-badge">Tu SG-SST completo en el celular</span>
                 <h3>Portal SSTA</h3>
-                <p class="shop-desc">Elimina permisos en papel sin cerrar, personal en obra con documentos vencidos y carreras de última hora antes de una auditoría.</p>
+                <p class="shop-desc">Todo tu sistema de seguridad y salud en un solo lugar, siempre listo para la auditoría.</p>
                 <ul class="feature-list">
-                  <li><strong>Planear y dirigir:</strong> Plan anual, presupuesto, matriz GTC 45, matriz legal e indicadores gerenciales.</li>
-                  <li><strong>Personas y salud:</strong> Personal habilitado (cursos, aptitud y seguridad social por vencer), PVE, ausentismo y reintegro.</li>
-                  <li><strong>En campo (+ Obra e Integral):</strong> 5 permisos de alto riesgo firmados en pantalla, ATS, preoperacionales QR y MEDEVAC.</li>
+                  <li>Plan anual, matriz de peligros e indicadores al día.</li>
+                  <li>Alertas de cursos, exámenes y documentos por vencer.</li>
+                  <li>Con el Módulo Obra: permisos de alto riesgo firmados en el celular, sin señal.</li>
                 </ul>
               </div>
 
               <div class="plan-configurator">
-                <span class="plan-config-label">Toca un plan para ver qué incluye:</span>
+                <span class="plan-config-label">1. Elige según el tamaño y el riesgo de tu empresa:</span>
                 <input type="hidden" id="plan-ssta" value="ssta-60" />
                 <div class="plan-tabs" role="tablist" aria-label="Nivel de estándares">
                   <button type="button" class="plan-tab ssta-level" data-level="7"><strong>7 estándares</strong><small>≤10 trab. · riesgo I–III</small></button>
                   <button type="button" class="plan-tab ssta-level" data-level="21"><strong>21 estándares</strong><small>11–50 · riesgo I–III</small></button>
                   <button type="button" class="plan-tab ssta-level active" data-level="60"><strong>60 estándares</strong><small>&gt;50 o riesgo IV–V</small></button>
                 </div>
-                <span class="plan-config-label" style="margin-top:12px;display:block;">Complementos:</span>
+                <span class="plan-config-label" style="margin-top:12px;display:block;">2. ¿Tienes obras o trabajos de alto riesgo?</span>
                 <div class="plan-tabs" role="tablist" aria-label="Complementos">
-                  <button type="button" class="plan-tab ssta-addon active" data-addon=""><strong>Ninguno</strong><small>Solo SG-SST</small></button>
-                  <button type="button" class="plan-tab ssta-addon" data-addon="obra"><strong>+ Obra</strong><small>+$200.000/mes</small></button>
-                  <button type="button" class="plan-tab ssta-addon" data-addon="hseq"><strong>+ Obra y HSEQ</strong><small>+$470.000/mes</small></button>
+                  <button type="button" class="plan-tab ssta-addon active" data-addon=""><strong>No</strong><small>Solo SG-SST</small></button>
+                  <button type="button" class="plan-tab ssta-addon" data-addon="obra"><strong>Sí, obras</strong><small>+$200.000/mes</small></button>
+                  <button type="button" class="plan-tab ssta-addon" data-addon="hseq"><strong>Sí + Vial e ISO</strong><small>+$470.000/mes</small></button>
                 </div>
 
                 <div class="plan-includes-box" data-includes-for="plan-ssta"></div>
@@ -389,13 +440,13 @@
             </div>
             <div class="shop-body">
               <div>
-                <span class="solution-badge">Asistencia GPS · Preliquidación y Recargos</span>
+                <span class="solution-badge">Asistencia y recargos sin planillas</span>
                 <h3>Control de Jornada</h3>
-                <p class="shop-desc">Acaba con planillas de asistencia alterables, discusiones cada quincena y errores manuales al calcular horas extra y recargos.</p>
+                <p class="shop-desc">Sabes quién llegó, a qué obra y a qué hora, y las horas extra se calculan solas.</p>
                 <ul class="feature-list">
-                  <li>Marcación con GPS, hora del servidor y foto como soporte laboral (incluso sin señal).</li>
-                  <li>Cálculo exacto de recargo nocturno, dominical, festivo y horas extra de ley.</li>
-                  <li>Preliquidación en Excel para contabilidad y desprendibles en app (no es Nómina Electrónica DIAN).</li>
+                  <li>Marcación desde el celular con ubicación y foto.</li>
+                  <li>Recargos nocturnos, dominicales, festivos y extras calculados por ley.</li>
+                  <li>Reporte en Excel listo para nómina.</li>
                 </ul>
               </div>
 
@@ -443,13 +494,13 @@
             </div>
             <div class="shop-body">
               <div>
-                <span class="solution-badge">19 Cursos Interactivos · Constancia con QR</span>
+                <span class="solution-badge">Cursos cortos en el celular</span>
                 <h3>Formación SST</h3>
-                <p class="shop-desc">Resuelve el atraso del Plan Anual de Capacitación entrenando con simuladores reales en el celular, sin detener turnos de producción.</p>
+                <p class="shop-desc">Tu equipo se capacita sin parar turnos y tú ves quién está al día.</p>
                 <ul class="feature-list">
-                  <li>Simuladores prácticos en el celular (bloqueo LOTO, caliente, RETIE, SGA, izaje, brigada y comités).</li>
-                  <li>Evaluación calificada y constancia firmada por especialista SST con validación pública por QR.</li>
-                  <li>Acceso durante 12 meses y panel corporativo con carga masiva desde Excel.</li>
+                  <li>19 cursos de tareas críticas con práctica y audio.</li>
+                  <li>Evaluación y constancia firmada por especialista SST.</li>
+                  <li>Panel para ver el avance de cada persona.</li>
                 </ul>
               </div>
 
@@ -497,13 +548,13 @@
             </div>
             <div class="shop-body">
               <div>
-                <span class="solution-badge">Evidencia Firmada · SVE Músculo-Esquelético</span>
+                <span class="solution-badge">Pausas activas con evidencia real</span>
                 <h3>Pausas Activas SST</h3>
-                <p class="shop-desc">Elimina las hojas firmadas "por cumplir" y detecta dolores repetitivos en espalda, hombros o manos antes de que sean incapacidad.</p>
+                <p class="shop-desc">Rutinas guiadas que tu gente sí hace, con firma y reporte automático.</p>
                 <ul class="feature-list">
-                  <li>24 ejercicios con foto real, guía por voz en español y rotación automática por grupo muscular.</li>
-                  <li>Firma con el dedo al terminar la rutina: acta firmada y planilla mensual automáticas.</li>
-                  <li>Alertas de molestias corporales al 3er reporte para tu SVE DME y aviso discreto de adaptación de ejercicios.</li>
+                  <li>24 ejercicios con foto y guía por voz.</li>
+                  <li>Cada persona firma con el dedo al terminar.</li>
+                  <li>Aviso temprano cuando alguien reporta dolor repetido.</li>
                 </ul>
               </div>
 
@@ -732,9 +783,9 @@
 
   <div id="cartToast" class="cart-toast" hidden>Agregado</div>
 
-  <script src="analytics.js?v=28" defer></script>
-  <script src="app.js?v=28" defer></script>
-  <script src="assistant.js?v=28" defer></script>
-  <script src="ui-premium.js?v=28" defer></script>
+  <script src="analytics.js?v=30" defer></script>
+  <script src="app.js?v=30" defer></script>
+  <script src="assistant.js?v=30" defer></script>
+  <script src="ui-premium.js?v=30" defer></script>
 </body>
 </html>
