@@ -224,3 +224,11 @@
   obra.addEventListener('change', render);
   render();
 })();
+
+/* ===== v34: seguir agregando apps desde el carrito ===== */
+document.addEventListener('click', function (e) {
+  if (!e.target.closest || !e.target.closest('#cartMoreBtn')) return;
+  if (typeof closeCart === 'function') closeCart();
+  var sol = document.getElementById('soluciones');
+  if (sol) setTimeout(function () { sol.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 250);
+});

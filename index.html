@@ -141,7 +141,7 @@
             "name": "¿Cobran licencia por usuario adicional o tienen cláusula de permanencia?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No hay cláusulas de permanencia. En Portal SSTA y Pausas Activas el costo por usuario adicional es $0 (ingresan todos los supervisores, contratistas y trabajadores). Cuentan con garantía de piloto de 30 días sobre el valor de la implementación."
+              "text": "No hay cláusulas de permanencia. En Portal SSTA y Pausas Activas el costo por usuario adicional es $0 (ingresan todos los supervisores, contratistas y trabajadores). Cuentan con garantía de devolución de 30 días sobre el valor de la implementación."
             }
           },
           {
@@ -161,7 +161,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=32" />
+  <link rel="stylesheet" href="styles.css?v=34" />
   <script src="https://checkout.wompi.co/widget.js" defer></script>
 </head>
 <body>
@@ -182,7 +182,7 @@
         </nav>
         <div class="nav-actions">
           <button type="button" id="openCartBtn" class="btn btn-outline btn-sm cart-trigger" aria-label="Abrir cotización o activación">
-            <span>Cotizar / Activar</span>
+            <span>Cotizar / Comprar</span>
             <span id="cartCount" class="cart-badge">0</span>
           </button>
         </div>
@@ -225,7 +225,7 @@
             <span class="pm-num">1</span>
             <div>
               <strong>Implementación · pago único</strong>
-              <p>Configuración con tu marca, carga de trabajadores y matrices desde Excel, capacitación inicial y piloto de 30 días con reembolso del 100% si no se adapta.</p>
+              <p>Configuración con tu marca, carga de trabajadores y matrices desde Excel, capacitación inicial y garantía de devolución de 30 días con reembolso del 100% si no se adapta.</p>
             </div>
           </div>
           <span class="pm-plus" aria-hidden="true">+</span>
@@ -282,7 +282,8 @@
                 </div>
 
                 <div class="shop-actions-clean" style="border-top:none;padding-top:2px;">
-                  <button type="button" class="btn btn-gold btn-sm add-cart-btn" data-select="plan-ssta">Cotizar o Activar →</button>
+                  <button type="button" class="btn btn-gold btn-sm add-cart-btn buy-btn" data-select="plan-ssta" data-mode="buy">Comprar</button>
+                  <button type="button" class="btn btn-outline btn-sm add-cart-btn" data-select="plan-ssta" data-mode="quote">Cotizar</button>
                   <a href="https://carcrios.github.io/DEMOSSTA/" target="_blank" rel="noopener" class="btn btn-outline btn-sm demo-link-btn" data-demo-select="plan-ssta" data-demo-name="Portal SSTA">Probar demo ↗</a>
                   <a href="brochures/brochure-portal-ssta.html" class="btn btn-outline btn-sm js-brochure">Ver brochure</a>
                 </div>
@@ -336,7 +337,8 @@
                 </div>
 
                 <div class="shop-actions-clean" style="border-top:none;padding-top:2px;">
-                  <button type="button" class="btn btn-gold btn-sm add-cart-btn" data-select="plan-jornada">Cotizar o Activar →</button>
+                  <button type="button" class="btn btn-gold btn-sm add-cart-btn buy-btn" data-select="plan-jornada" data-mode="buy">Comprar</button>
+                  <button type="button" class="btn btn-outline btn-sm add-cart-btn" data-select="plan-jornada" data-mode="quote">Cotizar</button>
                   <a href="https://carcrios.github.io/DEMOJORNADA/" target="_blank" rel="noopener" class="btn btn-outline btn-sm demo-link-btn" data-demo-select="plan-jornada" data-demo-name="Control de Jornada">Probar demo ↗</a>
                   <a href="brochures/brochure-control-jornada.html" class="btn btn-outline btn-sm js-brochure">Ver brochure</a>
                 </div>
@@ -390,7 +392,8 @@
                 </div>
 
                 <div class="shop-actions-clean" style="border-top:none;padding-top:2px;">
-                  <button type="button" class="btn btn-gold btn-sm add-cart-btn" data-select="plan-formacion">Cotizar o Activar →</button>
+                  <button type="button" class="btn btn-gold btn-sm add-cart-btn buy-btn" data-select="plan-formacion" data-mode="buy">Comprar</button>
+                  <button type="button" class="btn btn-outline btn-sm add-cart-btn" data-select="plan-formacion" data-mode="quote">Cotizar</button>
                   <a href="https://carcrios.github.io/Plataformasst/" target="_blank" rel="noopener" class="btn btn-outline btn-sm demo-link-btn" data-demo-select="plan-formacion" data-demo-name="Formación SST">Explorar 19 cursos ↗</a>
                   <a href="brochures/brochure-formacion-sst.html" class="btn btn-outline btn-sm js-brochure">Ver brochure</a>
                 </div>
@@ -444,7 +447,8 @@
                 </div>
 
                 <div class="shop-actions-clean" style="border-top:none;padding-top:2px;">
-                  <button type="button" class="btn btn-gold btn-sm add-cart-btn" data-select="plan-pausas">Cotizar o Activar →</button>
+                  <button type="button" class="btn btn-gold btn-sm add-cart-btn buy-btn" data-select="plan-pausas" data-mode="buy">Comprar</button>
+                  <button type="button" class="btn btn-outline btn-sm add-cart-btn" data-select="plan-pausas" data-mode="quote">Cotizar</button>
                   <a href="https://carcrios.github.io/DEMO-PAUSAS-ACTIVAS/" target="_blank" rel="noopener" class="btn btn-outline btn-sm demo-link-btn" data-demo-select="plan-pausas" data-demo-name="Pausas Activas SST">Probar demo ↗</a>
                   <a href="brochures/brochure-pausas-activas.html" class="btn btn-outline btn-sm js-brochure">Ver brochure</a>
                 </div>
@@ -536,7 +540,7 @@
   <!-- Barra fija inferior para pulgar en celular (<=768px) -->
   <div class="mobile-sticky-bar" aria-label="Acciones rápidas en celular">
     <button type="button" id="mobileCartBtn" class="btn btn-gold mobile-bar-primary">
-      Cotizar / Activar
+      Cotizar / Comprar
     </button>
   </div>
 
@@ -545,8 +549,8 @@
     <aside class="cart-drawer" role="dialog" aria-modal="true" aria-label="Cotización y activación">
       <div class="cart-header">
         <div>
-          <h3>Propuesta y Activación</h3>
-          <small>Cotización formal lista para Compras o pago Wompi</small>
+          <h3>Propuesta y Compra</h3>
+          <small>Cotización formal lista para Compras o pago en línea</small>
         </div>
         <button type="button" id="closeCartBtn" class="cart-close" aria-label="Cerrar panel">✕</button>
       </div>
@@ -584,12 +588,13 @@
 
         <div id="cartItems" class="cart-items"></div>
 
-        <div id="cartTotals" class="cart-totals" hidden>
+        <button type="button" id="cartMoreBtn" class="cart-more-btn">+ Seguir agregando apps</button>
+          <div id="cartTotals" class="cart-totals" hidden>
           <div id="cartTotalsDual" class="cart-dual-totals"></div>
           <small id="cartSubNote" class="cart-sub-note"></small>
 
           <div class="drawer-trust-note">
-            ✓ Sin permanencia · Garantía piloto 30 días · Sin IVA adicional (incluye RUT, cert. bancaria y soporte DIAN).
+            ✓ Sin permanencia · Garantía de devolución 30 días · Sin IVA adicional (incluye RUT, cert. bancaria y soporte DIAN).
           </div>
 
           <form id="checkoutForm" class="checkout-form" novalidate>
@@ -605,7 +610,7 @@
               Ver propuesta formal
             </button>
             <button type="submit" id="cartPayBtn" class="btn btn-outline" style="width:100%;">
-              Activar con link Wompi (PSE · Nequi · Tarjeta) →
+              Comprar con link de pago (PSE · Nequi · Tarjeta) →
             </button>
             <small class="form-micro-note">
               Se genera al instante con NIT y vigencia de 15 días. Al continuar aceptas la <a href="legal.html" target="_blank" rel="noopener" style="text-decoration:underline;">Política de Datos (Ley 1581) y Términos</a> y el <a href="contrato-servicio.html" target="_blank" rel="noopener" style="text-decoration:underline;">Contrato Marco B2B</a>.
@@ -640,9 +645,9 @@
 
   <div id="cartToast" class="cart-toast" hidden>Agregado</div>
 
-  <script src="analytics.js?v=32" defer></script>
-  <script src="app.js?v=32" defer></script>
-  <script src="assistant.js?v=32" defer></script>
-  <script src="ui-premium.js?v=32" defer></script>
+  <script src="analytics.js?v=34" defer></script>
+  <script src="app.js?v=34" defer></script>
+  <script src="assistant.js?v=34" defer></script>
+  <script src="ui-premium.js?v=34" defer></script>
 </body>
 </html>
