@@ -3677,3 +3677,10 @@ body.bm-lock .wa-fab, body.bm-lock .mobile-sticky-bar { display: none !important
   .bm-actions { width: 100%; justify-content: space-between; }
   .bm-print { display: none; }
 }
+
+/* ===== v28: preguntas rápidas en una fila deslizable en celular ===== */
+@media (max-width: 768px) {
+  .ask-chips { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 8px; padding-bottom: 6px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin-right: -20px; padding-right: 20px; }
+  .ask-chips::-webkit-scrollbar { display: none; }
+  .ask-chip { flex: 0 0 auto; white-space: nowrap; scroll-snap-align: start; }
+}

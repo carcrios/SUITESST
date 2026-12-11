@@ -155,3 +155,23 @@
   });
   setTimeout(sync, 0);
 })();
+
+/* ===== v28: al tocar una pregunta, mostrar la respuesta ===== */
+(function () {
+  var thread = document.getElementById('askThread');
+  if (!thread || !window.MutationObserver) return;
+  var pending = false;
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('.ask-chip, #askForm button')) pending = true;
+  }, true);
+  document.addEventListener('submit', function (e) { if (e.target.id === 'askForm') pending = true; }, true);
+  new MutationObserver(function () {
+    if (!pending) return;
+    pending = false;
+    setTimeout(function () {
+      var last = thread.lastElementChild || thread;
+      var top = last.getBoundingClientRect().top + window.scrollY - 90;
+      window.scrollTo({ top: top, behavior: 'smooth' });
+    }, 60);
+  }).observe(thread, { childList: true, subtree: true });
+})();
