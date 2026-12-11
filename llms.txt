@@ -29,21 +29,22 @@
   - **Sistemas adicionales (incluidos en plan Integral HSEQ):** Seguridad vial (PESV), Gestión Ambiental y Calidad ISO 9001.
 - Implementación: 1 a 2 semanas (carga masiva desde Excel, marca, formatos y 6 horas de capacitación).
 - Tarifas mensuales fijas (COP, sin IVA adicional):
-  - Micro 7 (1 sede · hasta 10 trab. riesgo I–III): $220.000/mes (implementación única: $600.000).
-  - SG-SST Esencial (1 sede): Hasta 10: $350.000 | 11–50: $480.000 | 51–200: $650.000 | >200: $850.000/mes de mantenimiento (implementación única: $1.200.000 | $1.800.000 | $2.500.000 | $3.000.000).
-  - SG-SST + Obra (1 sede + 1 obra activa): Hasta 10: $520.000 | 11–50: $680.000 | 51–200: $900.000 | >200: $1.150.000/mes de mantenimiento (implementación única: $1.500.000 | $2.200.000 | $3.000.000 | $3.500.000).
-  - Integral HSEQ (2 sedes + 2 obras activas): Hasta 10: $800.000 | 11–50: $980.000 | 51–200: $1.250.000 | >200: $1.600.000/mes de mantenimiento (implementación única: $2.500.000 | $3.200.000 | $4.000.000 | $4.500.000).
+  - Planes por nivel de estándares de la Res. 0312 (mensualidad + implementación única):
+  - 7 estándares (hasta 10 trab., riesgo I–III): $190.000/mes + $590.000.
+  - 21 estándares (11 a 50 trab., riesgo I–III): $420.000/mes + $1.500.000.
+  - 60 estándares (más de 50 trab. o riesgo IV–V): $620.000/mes + $1.900.000.
+  - Complementos: Módulo Obra +$200.000/mes (+$400.000); Módulo Obra y HSEQ (PESV, Ambiental, ISO 9001) +$470.000/mes (+$1.100.000). Más de 200 trab.: cotización.
   - Adicionales: Obra adicional $100.000/mes | Sede adicional $120.000/mes.
 
 ## 2. Control de Jornada (Asistencia GPS y Preliquidación Laboral Colombiana)
 - Demo sin registro: https://carcrios.github.io/DEMOJORNADA/
 - Brochure PDF/HTML: https://carcrios.github.io/brochures/brochure-control-jornada.html
 - Qué incluye: Marcación con GPS, foto y hora del servidor sin relojes biométricos (funciona sin señal); permisos en línea; preliquidación automática de recargos nocturnos, dominicales, festivos, horas extra, pagos del periodo, desprendibles en celular, prima e intereses en Excel para contabilidad (nota legal: es herramienta de asistencia y preliquidación, no reemplaza la transmisión de Nómina Electrónica ante la DIAN).
-- Implementación acompañada: 2 a 3 días hábiles ($350.000 pago único).
+- Implementación acompañada: 2 a 3 días hábiles ($200.000 pago único).
 - Tarifas mensuales fijas (COP, sin IVA adicional):
-  - Básico (hasta 25 trab.): $190.000/mes.
-  - Profesional (hasta 60 trab.): $420.000/mes.
-  - Empresarial (hasta 150 trab.): $850.000/mes (>150: $5.000 por trabajador adicional).
+  - Básico (hasta 25 trab.): $120.000/mes.
+  - Profesional (hasta 60 trab.): $290.000/mes.
+  - Empresarial (hasta 150 trab.): $590.000/mes (>150: $5.000 por trabajador adicional).
 
 ## 3. Formación SST (19 Cursos Virtuales Interactivos con QR)
 - Plataforma: https://carcrios.github.io/Plataformasst/

@@ -863,3 +863,10 @@ body[data-theme="brand"] {
   --accent-soft: #FFF1EA;
   --accent-border: #FFC4A8;
 }
+
+/* v26: encabezado legible en celular */
+@media (max-width: 640px) {
+  .doc-topbar { flex-direction: column; align-items: flex-start !important; gap: 12px; }
+  .doc-topbar > * { max-width: 100%; }
+  .doc-topbar [class*="badge"], .doc-topbar .pill, .doc-topbar span:last-child { white-space: normal; }
+}

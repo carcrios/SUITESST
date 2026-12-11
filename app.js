@@ -7,124 +7,169 @@ const WOMPI_PUBLIC_KEY = '';
 const WA_NUMBER = '573237157915';
 
 const CATALOG = {
-  // Portal SSTA (Mensualidad + implementación inicial según brochure)
-  'ssta-micro': {
-    id: 'ssta-micro',
-    group: 'ssta',
-    name: 'Portal SSTA · Plan Micro 7',
-    scope: '1 sede · hasta 10 trabajadores (riesgo I–III)',
-    price: 220000,
-    setupFee: 600000,
-    billing: 'monthly',
-    unitAnchor: 'Desde $22.000/mes por trabajador.'
-  },
-  'ssta-esencial-10': {
-    id: 'ssta-esencial-10',
-    group: 'ssta',
-    name: 'Portal SSTA · SG-SST Esencial (hasta 10 trab.)',
-    scope: '1 sede · hasta 10 trabajadores (ciclo Res. 0312 completo)',
-    price: 350000,
-    setupFee: 1200000,
-    billing: 'monthly',
-    unitAnchor: 'Ciclo completo Res. 0312.'
-  },
-  'ssta-esencial-50': {
-    id: 'ssta-esencial-50',
-    group: 'ssta',
-    name: 'Portal SSTA · SG-SST Esencial (11 a 50 trab.)',
-    scope: '1 sede · 11 a 50 trabajadores (ciclo Res. 0312 completo)',
-    price: 480000,
-    setupFee: 1800000,
-    billing: 'monthly',
-    planTitle: 'Incluye en SG-SST Esencial (1 sede · planta, comercio u oficina):',
-    includes: [
-      'Ciclo Res. 0312 completo: plan anual, presupuesto, matriz GTC 45, matriz legal e indicadores.',
-      'Personas y salud: personal habilitado, restricciones, PVE, ausentismo, reintegro y EPP.',
-      'COPASST, Convivencia, emergencias, contratistas e informes gerenciales.'
+  // Portal SSTA por nivel de estándares (Res. 0312) + complementos
+  'ssta-7': {
+    "id": "ssta-7",
+    "group": "ssta",
+    "name": "Portal SSTA · 7 estándares",
+    "scope": "Hasta 10 trabajadores · riesgo I, II o III",
+    "price": 190000,
+    "setupFee": 590000,
+    "billing": "monthly",
+    "planTitle": "Incluye en 7 estándares:",
+    "includes": [
+      "Los 7 estándares mínimos de la Res. 0312 listos para auditoría.",
+      "Plan anual, matriz de peligros, capacitaciones y evidencias en un solo lugar.",
+      "Alertas de lo que se vence y enlace para el auditor."
     ],
-    unitAnchor: 'Tarifa 11–50 trab. (equipos ≤10 trab. desde $220.000/mes).'
+    "unitAnchor": "Para empresas de hasta 10 trabajadores · riesgo I, II o III."
   },
-  'ssta-esencial-150': {
-    id: 'ssta-esencial-150',
-    group: 'ssta',
-    name: 'Portal SSTA · SG-SST Esencial (51 a 200 trab.)',
-    scope: '1 sede · 51 a 200 trabajadores (ciclo Res. 0312 completo)',
-    price: 650000,
-    setupFee: 2500000,
-    billing: 'monthly',
-    unitAnchor: 'Desde $3.250/mes por trabajador.'
-  },
-  'ssta-obra-10': {
-    id: 'ssta-obra-10',
-    group: 'ssta',
-    name: 'Portal SSTA · SG-SST + Obra (hasta 10 trab.)',
-    scope: '1 sede + 1 obra activa · hasta 10 trab. (con 5 permisos alto riesgo)',
-    price: 520000,
-    setupFee: 1500000,
-    billing: 'monthly',
-    unitAnchor: 'Incluye los 5 permisos de alto riesgo y QR.'
-  },
-  'ssta-obra-50': {
-    id: 'ssta-obra-50',
-    group: 'ssta',
-    name: 'Portal SSTA · SG-SST + Obra (11 a 50 trab.)',
-    scope: '1 sede + 1 obra activa · 11 a 50 trab. (con 5 permisos alto riesgo)',
-    price: 680000,
-    setupFee: 2200000,
-    billing: 'monthly',
-    planTitle: 'Incluye todo Esencial + Operación de Alto Riesgo en Campo:',
-    includes: [
-      'Los 5 permisos en pantalla sin señal: alturas, caliente, confinados, izaje y eléctrico.',
-      'ATS con peligros GTC 45, preoperacionales escaneando QR en equipos y MEDEVAC.',
-      'Control diario de personal habilitado en obra y enlace de auditor por cliente.'
+  'ssta-7-obra': {
+    "id": "ssta-7-obra",
+    "group": "ssta",
+    "name": "Portal SSTA · 7 estándares + Módulo Obra",
+    "scope": "Hasta 10 trabajadores · riesgo I, II o III",
+    "price": 390000,
+    "setupFee": 990000,
+    "billing": "monthly",
+    "planTitle": "Incluye en 7 estándares + Módulo Obra:",
+    "includes": [
+      "Los 7 estándares mínimos de la Res. 0312 listos para auditoría.",
+      "Plan anual, matriz de peligros, capacitaciones y evidencias en un solo lugar.",
+      "Alertas de lo que se vence y enlace para el auditor.",
+      "Módulo Obra: 5 permisos de alto riesgo firmados en el celular sin señal, ATS y preoperacionales con QR."
     ],
-    unitAnchor: 'Tarifa 11–50 trab. (hasta 10 trab.: $520.000/mes).'
+    "unitAnchor": "Para empresas de hasta 10 trabajadores · riesgo I, II o III."
   },
-  'ssta-obra-150': {
-    id: 'ssta-obra-150',
-    group: 'ssta',
-    name: 'Portal SSTA · SG-SST + Obra (51 a 200 trab.)',
-    scope: '1 sede + 1 obra activa · 51 a 200 trab. (con 5 permisos alto riesgo)',
-    price: 900000,
-    setupFee: 3000000,
-    billing: 'monthly',
-    unitAnchor: 'Desde $4.500/mes por trabajador.'
-  },
-  'ssta-integral-50': {
-    id: 'ssta-integral-50',
-    group: 'ssta',
-    name: 'Portal SSTA · Integral HSEQ (11 a 50 trab.)',
-    scope: '2 sedes + 2 obras · 11 a 50 trab. (+ PESV, Ambiental e ISO 9001)',
-    price: 980000,
-    setupFee: 3200000,
-    billing: 'monthly',
-    planTitle: 'Incluye todo SG-SST + Obra (2 sedes + 2 obras) + Sistemas HSEQ:',
-    includes: [
-      'Seguridad Vial (PESV): flota, conductores, preoperacional vehicular y siniestros.',
-      'Gestión Ambiental: matriz de aspectos, control de residuos y consumos.',
-      'Calidad ISO 9001: salidas no conformes, PQRS, satisfacción y mejora continua.'
+  'ssta-7-hseq': {
+    "id": "ssta-7-hseq",
+    "group": "ssta",
+    "name": "Portal SSTA · 7 estándares + Obra y HSEQ",
+    "scope": "Hasta 10 trabajadores · riesgo I, II o III",
+    "price": 660000,
+    "setupFee": 1690000,
+    "billing": "monthly",
+    "planTitle": "Incluye en 7 estándares + Obra y HSEQ:",
+    "includes": [
+      "Los 7 estándares mínimos de la Res. 0312 listos para auditoría.",
+      "Plan anual, matriz de peligros, capacitaciones y evidencias en un solo lugar.",
+      "Alertas de lo que se vence y enlace para el auditor.",
+      "Módulo Obra: 5 permisos de alto riesgo sin señal, ATS y preoperacionales.",
+      "Módulo HSEQ: Seguridad Vial (PESV), Gestión Ambiental e ISO 9001."
     ],
-    unitAnchor: '2 sedes + 2 obras activas incluidas.'
+    "unitAnchor": "Para empresas de hasta 10 trabajadores · riesgo I, II o III."
   },
-  'ssta-integral-150': {
-    id: 'ssta-integral-150',
-    group: 'ssta',
-    name: 'Portal SSTA · Integral HSEQ (51 a 200 trab.)',
-    scope: '2 sedes + 2 obras · 51 a 200 trab. (+ PESV, Ambiental e ISO 9001)',
-    price: 1250000,
-    setupFee: 4000000,
-    billing: 'monthly',
-    unitAnchor: 'HSEQ completo multisede.'
+  'ssta-21': {
+    "id": "ssta-21",
+    "group": "ssta",
+    "name": "Portal SSTA · 21 estándares",
+    "scope": "11 a 50 trabajadores · riesgo I, II o III",
+    "price": 420000,
+    "setupFee": 1500000,
+    "billing": "monthly",
+    "planTitle": "Incluye en 21 estándares:",
+    "includes": [
+      "Los 21 estándares de la Res. 0312: plan anual, presupuesto, matriz GTC 45, matriz legal e indicadores.",
+      "Personal habilitado, restricciones, PVE, ausentismo, reintegro y EPP.",
+      "COPASST, Convivencia, emergencias, contratistas e informes gerenciales."
+    ],
+    "unitAnchor": "Para empresas de 11 a 50 trabajadores · riesgo I, II o III."
+  },
+  'ssta-21-obra': {
+    "id": "ssta-21-obra",
+    "group": "ssta",
+    "name": "Portal SSTA · 21 estándares + Módulo Obra",
+    "scope": "11 a 50 trabajadores · riesgo I, II o III",
+    "price": 620000,
+    "setupFee": 1900000,
+    "billing": "monthly",
+    "planTitle": "Incluye en 21 estándares + Módulo Obra:",
+    "includes": [
+      "Los 21 estándares de la Res. 0312: plan anual, presupuesto, matriz GTC 45, matriz legal e indicadores.",
+      "Personal habilitado, restricciones, PVE, ausentismo, reintegro y EPP.",
+      "COPASST, Convivencia, emergencias, contratistas e informes gerenciales.",
+      "Módulo Obra: 5 permisos de alto riesgo firmados en el celular sin señal, ATS y preoperacionales con QR."
+    ],
+    "unitAnchor": "Para empresas de 11 a 50 trabajadores · riesgo I, II o III."
+  },
+  'ssta-21-hseq': {
+    "id": "ssta-21-hseq",
+    "group": "ssta",
+    "name": "Portal SSTA · 21 estándares + Obra y HSEQ",
+    "scope": "11 a 50 trabajadores · riesgo I, II o III",
+    "price": 890000,
+    "setupFee": 2600000,
+    "billing": "monthly",
+    "planTitle": "Incluye en 21 estándares + Obra y HSEQ:",
+    "includes": [
+      "Los 21 estándares de la Res. 0312: plan anual, presupuesto, matriz GTC 45, matriz legal e indicadores.",
+      "Personal habilitado, restricciones, PVE, ausentismo, reintegro y EPP.",
+      "COPASST, Convivencia, emergencias, contratistas e informes gerenciales.",
+      "Módulo Obra: 5 permisos de alto riesgo sin señal, ATS y preoperacionales.",
+      "Módulo HSEQ: Seguridad Vial (PESV), Gestión Ambiental e ISO 9001."
+    ],
+    "unitAnchor": "Para empresas de 11 a 50 trabajadores · riesgo I, II o III."
+  },
+  'ssta-60': {
+    "id": "ssta-60",
+    "group": "ssta",
+    "name": "Portal SSTA · 60 estándares",
+    "scope": "Más de 50 trabajadores o riesgo IV y V (obras, alturas, químicos)",
+    "price": 620000,
+    "setupFee": 1900000,
+    "billing": "monthly",
+    "planTitle": "Incluye en 60 estándares:",
+    "includes": [
+      "Los 60 estándares de la Res. 0312 completos, con indicadores y auditoría interna.",
+      "Programas de vigilancia, personal habilitado por tarea crítica y control de contratistas.",
+      "COPASST, emergencias, investigación de incidentes e informes gerenciales."
+    ],
+    "unitAnchor": "Para empresas de más de 50 trabajadores o riesgo IV y V (obras, alturas, químicos)."
+  },
+  'ssta-60-obra': {
+    "id": "ssta-60-obra",
+    "group": "ssta",
+    "name": "Portal SSTA · 60 estándares + Módulo Obra",
+    "scope": "Más de 50 trabajadores o riesgo IV y V (obras, alturas, químicos)",
+    "price": 820000,
+    "setupFee": 2300000,
+    "billing": "monthly",
+    "planTitle": "Incluye en 60 estándares + Módulo Obra:",
+    "includes": [
+      "Los 60 estándares de la Res. 0312 completos, con indicadores y auditoría interna.",
+      "Programas de vigilancia, personal habilitado por tarea crítica y control de contratistas.",
+      "COPASST, emergencias, investigación de incidentes e informes gerenciales.",
+      "Módulo Obra: 5 permisos de alto riesgo firmados en el celular sin señal, ATS y preoperacionales con QR."
+    ],
+    "unitAnchor": "Para empresas de más de 50 trabajadores o riesgo IV y V (obras, alturas, químicos)."
+  },
+  'ssta-60-hseq': {
+    "id": "ssta-60-hseq",
+    "group": "ssta",
+    "name": "Portal SSTA · 60 estándares + Obra y HSEQ",
+    "scope": "Más de 50 trabajadores o riesgo IV y V (obras, alturas, químicos)",
+    "price": 1090000,
+    "setupFee": 3000000,
+    "billing": "monthly",
+    "planTitle": "Incluye en 60 estándares + Obra y HSEQ:",
+    "includes": [
+      "Los 60 estándares de la Res. 0312 completos, con indicadores y auditoría interna.",
+      "Programas de vigilancia, personal habilitado por tarea crítica y control de contratistas.",
+      "COPASST, emergencias, investigación de incidentes e informes gerenciales.",
+      "Módulo Obra: 5 permisos de alto riesgo sin señal, ATS y preoperacionales.",
+      "Módulo HSEQ: Seguridad Vial (PESV), Gestión Ambiental e ISO 9001."
+    ],
+    "unitAnchor": "Para empresas de más de 50 trabajadores o riesgo IV y V (obras, alturas, químicos)."
   },
 
-  // Control de Jornada (Mensualidad + implementación acompañada $350.000)
+  // Control de Jornada (Mensualidad + implementación acompañada $200.000)
   'jornada-basico': {
     id: 'jornada-basico',
     group: 'jornada',
     name: 'Control de Jornada · Plan Básico',
     scope: 'Hasta 25 trabajadores (marcación GPS/foto, turnos y Excel)',
-    price: 190000,
-    setupFee: 350000,
+    price: 120000,
+    setupFee: 200000,
     billing: 'monthly',
     planTitle: 'Incluye en Plan Básico (hasta 25 trabajadores):',
     includes: [
@@ -139,8 +184,8 @@ const CATALOG = {
     group: 'jornada',
     name: 'Control de Jornada · Plan Profesional',
     scope: 'Hasta 60 trabajadores (+ recargos, horas extra, preliquidación y prima — insumo contable, no Nómina Electrónica DIAN)',
-    price: 420000,
-    setupFee: 350000,
+    price: 290000,
+    setupFee: 200000,
     billing: 'monthly',
     planTitle: 'Incluye todo Básico + Recargos y Preliquidación (hasta 60 trab.):',
     includes: [
@@ -155,8 +200,8 @@ const CATALOG = {
     group: 'jornada',
     name: 'Control de Jornada · Plan Empresarial',
     scope: 'Hasta 150 trabajadores (+ cierre de preliquidación acompañado — insumo contable, no Nómina Electrónica DIAN)',
-    price: 850000,
-    setupFee: 350000,
+    price: 590000,
+    setupFee: 200000,
     billing: 'monthly',
     planTitle: 'Incluye todo Profesional + Operación por grupos de trabajo (hasta 150 trab.):',
     includes: [

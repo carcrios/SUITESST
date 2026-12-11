@@ -44,37 +44,18 @@
     let pausasPlan = '';
     let pausasPrice = 0;
 
-    if (n <= 10) {
-      sstaId = isObra ? 'ssta-obra-10' : 'ssta-micro';
-      sstaPlan = isObra ? 'Portal SSTA (SG-SST + Obra · hasta 10 trab.)' : 'Portal SSTA (Micro 7 · hasta 10 trab.)';
-      sstaPrice = isObra ? 520000 : 220000;
-      jornadaId = 'jornada-basico';
-      jornadaPlan = 'Control de Jornada Básico (hasta 25 trab.)';
-      jornadaPrice = 190000;
-      pausasId = 'pausas-basico';
-      pausasPlan = 'Pausas Activas Básico (hasta 30 pers.)';
-      pausasPrice = 190000;
-    } else if (n <= 50) {
-      sstaId = isObra ? 'ssta-obra-50' : 'ssta-esencial-50';
-      sstaPlan = isObra ? 'Portal SSTA (SG-SST + Obra · 11 a 50 trab.)' : 'Portal SSTA (SG-SST Esencial · 11 a 50 trab.)';
-      sstaPrice = isObra ? 680000 : 480000;
-      jornadaId = n <= 25 ? 'jornada-basico' : 'jornada-pro';
-      jornadaPlan = n <= 25 ? 'Control de Jornada Básico (hasta 25 trab.)' : 'Control de Jornada Profesional (hasta 60 trab.)';
-      jornadaPrice = n <= 25 ? 190000 : 420000;
-      pausasId = n <= 30 ? 'pausas-basico' : 'pausas-planta';
-      pausasPlan = n <= 30 ? 'Pausas Activas Básico (hasta 30 pers.)' : 'Pausas Activas Planta (hasta 150 pers.)';
-      pausasPrice = n <= 30 ? 190000 : 390000;
-    } else {
-      sstaId = isObra ? 'ssta-obra-150' : 'ssta-esencial-150';
-      sstaPlan = isObra ? 'Portal SSTA (SG-SST + Obra · 51 a 200 trab.)' : 'Portal SSTA (SG-SST Esencial · 51 a 200 trab.)';
-      sstaPrice = isObra ? 900000 : 650000;
-      jornadaId = n <= 60 ? 'jornada-pro' : 'jornada-emp';
-      jornadaPlan = n <= 60 ? 'Control de Jornada Profesional (hasta 60 trab.)' : 'Control de Jornada Empresarial (hasta 150 trab.)';
-      jornadaPrice = n <= 60 ? 420000 : 850000;
-      pausasId = n <= 150 ? 'pausas-planta' : 'pausas-multi';
-      pausasPlan = n <= 150 ? 'Pausas Activas Planta (hasta 150 pers.)' : 'Pausas Activas Multisede';
-      pausasPrice = n <= 150 ? 390000 : 790000;
-    }
+    const C = (typeof CATALOG !== 'undefined') ? CATALOG : {};
+    const priceOf = (id, fb) => (C[id] && C[id].price) || fb;
+    const level = isObra ? '60' : (n <= 10 ? '7' : n <= 50 ? '21' : '60');
+    sstaId = 'ssta-' + level + (isObra ? '-obra' : '');
+    sstaPlan = 'Portal SSTA (' + level + ' estándares' + (isObra ? ' + Módulo Obra' : '') + ')';
+    sstaPrice = priceOf(sstaId, 0);
+    jornadaId = n <= 25 ? 'jornada-basico' : n <= 60 ? 'jornada-pro' : 'jornada-emp';
+    jornadaPlan = n <= 25 ? 'Control de Jornada Básico (hasta 25 trab.)' : n <= 60 ? 'Control de Jornada Profesional (hasta 60 trab.)' : 'Control de Jornada Empresarial (hasta 150 trab.)';
+    jornadaPrice = priceOf(jornadaId, 0);
+    pausasId = n <= 30 ? 'pausas-basico' : n <= 150 ? 'pausas-planta' : 'pausas-multi';
+    pausasPlan = n <= 30 ? 'Pausas Activas Básico (hasta 30 pers.)' : n <= 150 ? 'Pausas Activas Planta (hasta 150 pers.)' : 'Pausas Activas Multisede';
+    pausasPrice = priceOf(pausasId, 0);
 
     const lines = [`Para **${n} trabajadores**, estas son las tarifas fijas vigentes (precios finales en COP sin IVA adicional, y **$0 por usuario extra** en Portal SSTA y Pausas):`];
     let recommendedIds = [sstaId];
@@ -87,7 +68,7 @@
       lines.push(`• **${sstaPlan}:** ${cop(sstaPrice)}/mes.`);
       recommendedIds = [jornadaId];
     } else {
-      lines.push(`• **${sstaPlan}:** ${cop(sstaPrice)}/mes *(la versión + Obra incluye los 5 permisos de alto riesgo en campo)*.`);
+      lines.push(`• **${sstaPlan}:** ${cop(sstaPrice)}/mes *(por obra o riesgo IV–V aplica el plan de 60 estándares; el Módulo Obra suma los 5 permisos de alto riesgo)*.`);
       lines.push(`• **${jornadaPlan}:** ${cop(jornadaPrice)}/mes.`);
       lines.push(`• **${pausasPlan}:** ${cop(pausasPrice)} pago único.`);
       recommendedIds = wantsJornada ? [sstaId, jornadaId] : [sstaId];
@@ -114,7 +95,7 @@
         '• Apenas vuelve la señal, todo se sincroniza automáticamente con fecha y hora real del servidor.',
       actions: [
         { label: 'Probar Demo Portal SSTA ↗', href: 'https://carcrios.github.io/DEMOSSTA/', external: true },
-        { label: 'Cotizar Portal SSTA →', planIds: ['ssta-obra-50'] }
+        { label: 'Cotizar Portal SSTA →', planIds: ['ssta-60-obra'] }
       ]
     },
     {
@@ -125,7 +106,7 @@
         '• **Valores finales sin IVA adicional:** Régimen no responsable de IVA (NIT **1018455016-7**). Entregamos propuesta formal con NIT, **RUT actualizado** y soporte contable completo para legalizar el pago en tu empresa.\n' +
         '• **Sin cláusulas de permanencia** y con **garantía de piloto de 30 días** sobre la instalación.',
       actions: [
-        { label: 'Ver propuesta formal →', planIds: ['ssta-obra-50'] },
+        { label: 'Ver propuesta formal →', planIds: ['ssta-60-obra'] },
         { label: 'Consultar con Carlos por WhatsApp', wa: 'Hola Carlos, necesito cotización formal y RUT para el área de compras.' }
       ]
     },
@@ -150,7 +131,7 @@
         '• **Portal SSTA:** 1 a 2 semanas (carga masiva desde Excel, tu marca, formatos y 6 horas de capacitación).\n' +
         '• **Garantía de piloto de 30 días:** Si en el primer mes no se adapta a tu operación en campo, devolvemos el valor de la instalación.',
       actions: [
-        { label: 'Generar propuesta →', planIds: ['ssta-obra-50'] }
+        { label: 'Generar propuesta →', planIds: ['ssta-60-obra'] }
       ]
     },
     {
@@ -162,7 +143,7 @@
         '• Genera carpeta de evidencias por estándar mínimo, paquete del mes por cliente/obra en PDF y Excel, y **enlace de auditor con fecha de vencimiento**.\n' +
         '• Nota honesta: te deja toda la evidencia organizada, pero el resultado de una inspección depende siempre de que la empresa ejecute su plan de trabajo.',
       actions: [
-        { label: 'Cotizar Portal SSTA →', planIds: ['ssta-obra-50'] },
+        { label: 'Cotizar Portal SSTA →', planIds: ['ssta-60-obra'] },
         { label: 'Ver brochure ↗', href: 'brochures/brochure-portal-ssta.html', external: true }
       ]
     },
@@ -189,7 +170,7 @@
         '• **Personas y salud:** Personal habilitado (cursos, aptitud y seguridad social por vencer), ficha del trabajador, restricciones, PVE, ausentismo y reintegro.\n' +
         '• **Indicadores y gerencia:** Frecuencia, severidad, informes PDF, contratistas, PESV, Ambiental e ISO 9001.',
       actions: [
-        { label: 'Cotizar Portal SSTA →', planIds: ['ssta-obra-50'] },
+        { label: 'Cotizar Portal SSTA →', planIds: ['ssta-60-obra'] },
         { label: 'Probar Demo en vivo ↗', href: 'https://carcrios.github.io/DEMOSSTA/', external: true }
       ]
     },
@@ -202,7 +183,7 @@
         '• Marcación con GPS, hora del servidor y foto (funciona sin señal).\n' +
         '• **Preliquidación automática:** Calcula recargo nocturno, dominical, festivo, horas extra, pagos del periodo, desprendibles en app, prima e intereses según la ley colombiana.\n' +
         '• **Alcance contable claro:** Entrega el reporte en Excel listo para tu contador o software contable; **no es proveedor de Nómina Electrónica DIAN**.\n' +
-        '• **3 planes claros:** Básico **$190.000/mes** (≤25 trab.) · Profesional **$420.000/mes** (≤60 trab.) · Empresarial **$850.000/mes** (≤150 trab.).',
+        '• **3 planes claros:** Básico **$120.000/mes** (≤25 trab.) · Profesional **$290.000/mes** (≤60 trab.) · Empresarial **$590.000/mes** (≤150 trab.).',
       actions: [
         { label: 'Cotizar Control de Jornada →', planIds: ['jornada-pro'] },
         { label: 'Probar Demo Jornada ↗', href: 'https://carcrios.github.io/DEMOJORNADA/', external: true }
@@ -213,11 +194,10 @@
       keywords: ['diferencia', 'esencial', 'integral', '3 planes', 'tres planes', 'cual plan', 'comparar'],
       title: 'Diferencia entre los 3 planes de Portal SSTA',
       body:
-        '• **1. SG-SST Esencial ($480.000/mes ref. 11–50 trab.):** Para 1 sede fija (planta, comercio u oficina). Cubre todo el ciclo Res. 0312, matrices, personal habilitado, salud, PVE, ausentismo, comités e indicadores.\n' +
-        '• **2. SG-SST + Obra ($680.000/mes ref. 11–50 trab.):** Suma 1 obra activa y toda la operación crítica en campo sin señal: **5 permisos de alto riesgo firmados en pantalla**, ATS alimentado por la matriz GTC 45, preoperacionales QR y MEDEVAC.\n' +
-        '• **3. Integral HSEQ ($980.000/mes ref. 11–50 trab.):** Amplía a 2 sedes + 2 obras y agrega **PESV (Seguridad Vial), Gestión Ambiental e ISO 9001**.',
+        '• **Planes por nivel de la Res. 0312:** 7 estándares **$190.000/mes** (≤10 trab., riesgo I–III) · 21 estándares **$420.000/mes** (11–50 trab., riesgo I–III) · 60 estándares **$620.000/mes** (>50 trab. o riesgo IV–V).\n' +
+        '• **Complementos:** Módulo Obra **+$200.000/mes** (5 permisos de alto riesgo sin señal, ATS, preoperacionales) · Módulo Obra y HSEQ **+$470.000/mes** (suma PESV, Ambiental e ISO 9001).',
       actions: [
-        { label: 'Cotizar SG-SST + Obra →', planIds: ['ssta-obra-50'] },
+        { label: 'Cotizar SG-SST + Obra →', planIds: ['ssta-60-obra'] },
         { label: 'Probar Demo en vivo ↗', href: 'https://carcrios.github.io/DEMOSSTA/', external: true }
       ]
     },

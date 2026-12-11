@@ -10,6 +10,16 @@
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
+  // Barra fija de celular y WhatsApp: se muestran al pasar el encabezado
+  const hero = document.getElementById('inicio');
+  if (hero && 'IntersectionObserver' in window) {
+    new IntersectionObserver((en) => {
+      document.body.classList.toggle('past-hero', !en[0].isIntersecting);
+    }, { threshold: 0.15 }).observe(hero);
+  } else {
+    document.body.classList.add('past-hero');
+  }
+
   if (reduce) { root.classList.add('ui-reduced'); return; }
 
   // 2. Aparición escalonada al hacer scroll
@@ -60,4 +70,108 @@
     setTimeout(() => { window.location.href = href; }, 220);
   });
   window.addEventListener('pageshow', () => root.classList.remove('is-leaving'));
+})();
+
+/* ===== v26: brochure dentro de la página ===== */
+(function () {
+  var modal;
+  function build() {
+    modal = document.createElement('div');
+    modal.className = 'brochure-modal';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Brochure');
+    modal.innerHTML =
+      '<div class="bm-panel">' +
+        '<div class="bm-bar">' +
+          '<strong class="bm-title">Brochure</strong>' +
+          '<div class="bm-actions">' +
+            '<button type="button" class="btn btn-outline btn-sm bm-print">Descargar PDF</button>' +
+            '<button type="button" class="btn btn-gold btn-sm bm-quote">Cotizar</button>' +
+            '<button type="button" class="bm-close" aria-label="Cerrar">✕</button>' +
+          '</div>' +
+        '</div>' +
+        '<iframe class="bm-frame" title="Brochure" loading="lazy"></iframe>' +
+      '</div>';
+    document.body.appendChild(modal);
+    modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+    modal.querySelector('.bm-close').addEventListener('click', close);
+    modal.querySelector('.bm-print').addEventListener('click', function () {
+      try { modal.querySelector('.bm-frame').contentWindow.print(); } catch (e) { window.open(modal.dataset.href, '_blank', 'noopener'); }
+    });
+    modal.querySelector('.bm-quote').addEventListener('click', function () {
+      var target = document.querySelector(modal.dataset.card || '#soluciones');
+      close();
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) close(); });
+  }
+  function open(href, title, card) {
+    if (!modal) build();
+    modal.dataset.href = href;
+    modal.dataset.card = card || '';
+    modal.querySelector('.bm-title').textContent = title || 'Brochure';
+    var fr = modal.querySelector('.bm-frame');
+    fr.onload = function () {
+      try { var st = fr.contentDocument.createElement('style'); st.textContent = '.print-toolbar{display:none!important}'; fr.contentDocument.head.appendChild(st); } catch (e) {}
+    };
+    fr.src = href;
+    modal.classList.add('open');
+    document.body.classList.add('bm-lock');
+  }
+  function close() {
+    modal.classList.remove('open');
+    document.body.classList.remove('bm-lock');
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.js-brochure');
+    if (!a) return;
+    e.preventDefault();
+    var card = a.closest('.shop-card');
+    var h = card && card.querySelector('h3');
+    open(a.getAttribute('href'), h ? 'Brochure · ' + h.textContent.trim() : 'Brochure', card && card.id ? '#' + card.id : '');
+  }, true);
+})();
+
+/* ===== v27: Portal por nivel de estándares + complementos ===== */
+(function () {
+  var input = document.getElementById('plan-ssta');
+  if (!input) return;
+  var card = input.closest('.shop-card') || document;
+  function sync() {
+    var lv = card.querySelector('.ssta-level.active');
+    var ad = card.querySelector('.ssta-addon.active');
+    var id = 'ssta-' + (lv ? lv.dataset.level : '60') + (ad && ad.dataset.addon ? '-' + ad.dataset.addon : '');
+    input.value = id;
+    if (typeof updateLiveCardPrices === 'function') updateLiveCardPrices('plan-ssta');
+  }
+  card.addEventListener('click', function (e) {
+    var t = e.target.closest('.ssta-level, .ssta-addon');
+    if (!t) return;
+    var cls = t.classList.contains('ssta-level') ? '.ssta-level' : '.ssta-addon';
+    card.querySelectorAll(cls).forEach(function (b) { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+    t.classList.add('active'); t.setAttribute('aria-selected', 'true');
+    sync();
+  });
+  setTimeout(sync, 0);
+})();
+
+/* ===== v28: al tocar una pregunta, mostrar la respuesta ===== */
+(function () {
+  var thread = document.getElementById('askThread');
+  if (!thread || !window.MutationObserver) return;
+  var pending = false;
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('.ask-chip, #askForm button')) pending = true;
+  }, true);
+  document.addEventListener('submit', function (e) { if (e.target.id === 'askForm') pending = true; }, true);
+  new MutationObserver(function () {
+    if (!pending) return;
+    pending = false;
+    setTimeout(function () {
+      var last = thread.lastElementChild || thread;
+      var top = last.getBoundingClientRect().top + window.scrollY - 90;
+      window.scrollTo({ top: top, behavior: 'smooth' });
+    }, 60);
+  }).observe(thread, { childList: true, subtree: true });
 })();

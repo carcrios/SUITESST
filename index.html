@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://checkout.wompi.co https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.wompi.co https://*.goatcounter.com; frame-src https://checkout.wompi.co; object-src 'none'; base-uri 'self'; form-action 'self' https://checkout.wompi.co; upgrade-insecure-requests;" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://checkout.wompi.co https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.wompi.co https://*.goatcounter.com; frame-src 'self' https://checkout.wompi.co; object-src 'none'; base-uri 'self'; form-action 'self' https://checkout.wompi.co; upgrade-insecure-requests;" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <script src="frame-guard.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -42,7 +42,7 @@
         "email": "carcrios@gmail.com",
         "telephone": "+57-323-715-7915",
         "taxID": "1018455016-7",
-        "priceRange": "$49.000 - $1.600.000 COP (sin IVA adicional)",
+        "priceRange": "$49.000 - $1.090.000 COP (sin IVA adicional)",
         "areaServed": { "@type": "Country", "name": "Colombia" },
         "address": { "@type": "PostalAddress", "addressLocality": "Bogotá D.C.", "addressCountry": "CO" },
         "founder": {
@@ -71,7 +71,7 @@
           "lowPrice": "220000",
           "highPrice": "1600000",
           "offerCount": "13",
-          "description": "Mensualidad fija desde $220.000/mes (Micro 7), $350.000-$850.000/mes (SG-SST Esencial), $520.000-$1.150.000/mes (SG-SST + Obra) y $800.000-$1.600.000/mes (Integral HSEQ). Implementación única desde $600.000 cubierta por garantía de 30 días. Sin IVA adicional ni cláusula de permanencia."
+          "description": "Planes por nivel de estándares de la Res. 0312: 7 estándares $190.000/mes, 21 estándares $420.000/mes, 60 estándares $620.000/mes, más implementación única desde $590.000. Complementos Obra (+$200.000/mes) y Obra y HSEQ (+$470.000/mes). Sin IVA adicional."
         }
       },
       {
@@ -88,7 +88,7 @@
           "lowPrice": "190000",
           "highPrice": "850000",
           "offerCount": "3",
-          "description": "Básico hasta 25 trab. ($190.000/mes), Profesional hasta 60 trab. ($420.000/mes), Empresarial hasta 150 trab. ($850.000/mes). Implementación acompañada única $350.000. Sin IVA adicional."
+          "description": "Básico hasta 25 trab. ($120.000/mes), Profesional hasta 60 trab. ($290.000/mes), Empresarial hasta 150 trab. ($590.000/mes). Implementación acompañada única $200.000. Sin IVA adicional."
         }
       },
       {
@@ -161,8 +161,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="preload" as="image" href="assets/hero-sst.webp" imagesrcset="assets/hero-sst-640.webp 640w, assets/hero-sst.webp 1200w" imagesizes="(min-width: 1024px) 62vw, 100vw" fetchpriority="high" />
-  <link rel="stylesheet" href="styles.css?v=16" />
+  <link rel="stylesheet" href="styles.css?v=28" />
   <script src="https://checkout.wompi.co/widget.js" defer></script>
 </head>
 <body>
@@ -195,26 +194,25 @@
     <section id="inicio" class="hero hero-clean">
       <div class="container hero-grid-app">
         <div>
-          <div class="eyebrow">Especialista SST con licencia vigente · Colombia</div>
           <h1>Tu SG-SST, el <span>control de jornada</span> y tus capacitaciones en el celular, sin papel.</h1>
           <p class="hero-lead">
             Reemplaza carpetas, planillas a mano y paradas de operación por herramientas ligeras que tu equipo usa en segundos desde cualquier celular, incluso donde no hay internet.
           </p>
           <div class="hero-cta">
-            <a href="#soluciones" class="btn btn-gold">Ver soluciones y cotizar</a>
-            <a href="#preguntar" class="btn btn-outline">Hacer una consulta</a>
+            <a href="#problemas" class="btn btn-gold cta-down">Cómo te ayudo</a>
+            <a href="#soluciones" class="btn btn-outline">Ver planes y precios</a>
           </div>
         </div>
 
-        <div class="hero-photo-frame">
-          <picture><source type="image/webp" srcset="assets/hero-sst-640.webp 640w, assets/hero-sst.webp 1200w" sizes="(min-width: 1024px) 62vw, 100vw" /><img src="assets/hero-sst.jpg" alt="Especialista SST y supervisor revisando la operación en el celular en planta" width="1200" height="675" loading="eager" fetchpriority="high" decoding="async" /></picture>
-        </div>
       </div>
     </section>
 
     <!-- 4 pilares diferenciales -->
     <div class="trust-strip">
       <div class="container">
+        <div class="section-header hl-head">
+          <span class="section-tag">Cuatro apps, un solo aliado</span>
+        </div>
         <div class="trust-grid app-highlights">
           <a class="trust-item hl" href="#card-ssta" style="--hl:#047857">
             <span class="hl-app">Portal SSTA</span>
@@ -223,13 +221,13 @@
           </a>
           <a class="trust-item hl" href="#card-jornada" style="--hl:#1D4ED8">
             <span class="hl-app">Control de Jornada</span>
-            <div class="trust-kpi">Recargos automáticos</div>
-            <div class="trust-label">Marcación con GPS y foto, sin relojes biométricos; calcula extras, nocturnos y festivos.</div>
+            <div class="trust-kpi">Sabe quién está y dónde</div>
+            <div class="trust-label">Ve en tiempo real quién llegó, a qué obra y en qué turno, y organiza tu personal sin planillas. Marcación con GPS y foto; extras, nocturnos y festivos se calculan solos.</div>
           </a>
           <a class="trust-item hl" href="#card-formacion" style="--hl:#6D28D9">
             <span class="hl-app">Formación SST</span>
-            <div class="trust-kpi">Capacitación que se aplica</div>
-            <div class="trust-label">19 cursos de tareas críticas (LOTO, caliente, izaje, brigada) con simuladores y audio. Se hacen desde el celular sin parar turnos y cada persona recibe su constancia.</div>
+            <div class="trust-kpi">Personal capacitado y al día</div>
+            <div class="trust-label">19 cursos cortos de tareas críticas (bloqueo LOTO, trabajo en caliente, izaje, brigada) con práctica y audio. Tu equipo los hace en el celular, sin parar turnos, y tú ves quién está al día.</div>
           </a>
           <a class="trust-item hl" href="#card-pausas" style="--hl:#B45309">
             <span class="hl-app">Pausas Activas</span>
@@ -245,20 +243,20 @@
       <div class="container">
         <div class="section-header">
           <span class="section-tag">El día a día en obra y planta</span>
-          <h2>Los cuatro problemas que más desgaste, sobrecostos y riesgo legal generan hoy.</h2>
-          <p>Construimos cada aplicación para cortar de raíz los cuellos de botella que el papel, WhatsApp y los softwares de oficina no logran resolver en terreno.</p>
+          <h2>Cuatro problemas que hoy te cuestan tiempo, plata y sanciones.</h2>
+          <p>Papeles que se pierden, horas mal pagadas, cursos sin constancia y personal que se lesiona. Cada app resuelve uno de estos problemas directamente en la obra o la planta.</p>
         </div>
 
         <div class="problems-grid">
           <article class="problem-card" data-theme="emerald">
-            <div class="problem-tag">Problema 1 · Riesgo en obra y auditorías</div>
-            <h3>“Hay auditoría del cliente o la ARL y faltan firmas, permisos cerrados o hay exámenes vencidos.”</h3>
+            <div class="problem-tag">Problema 1 · Tu SG-SST en carpetas y Excel</div>
+            <h3>“Viene la auditoría de la ARL o del cliente y toca correr a armar carpetas, buscar firmas y actualizar matrices.”</h3>
             <p class="problem-pain">
-              Formatos de alturas o caliente que se pierden en campo, subcontratistas que ingresan con seguridad social o aptitud vencida sin que el residente lo note y semanas enteras armando carpetas a última hora.
+              El plan anual, las matrices de peligros, los indicadores y las evidencias viven en carpetas, Excel y correos. Nadie sabe qué está vencido hasta que llega la auditoría, y el sistema depende de una sola persona.
             </p>
             <button type="button" class="problem-toggle" aria-expanded="false">Ver cómo se resuelve <span aria-hidden="true">→</span></button>
             <div class="problem-fix">
-              <strong>Cómo lo resuelve Portal SSTA:</strong> Bloquea brechas validando en terreno quién está habilitado, captura los 5 permisos con firma en pantalla aun sin señal y organiza sola la carpeta de evidencias con enlace para el auditor.
+              <strong>Cómo lo resuelve Portal SSTA:</strong> Tu SG-SST queda 100% digital en un solo lugar. Plan anual, matrices, indicadores, personal y evidencias siempre al día, con alertas de lo que se vence. Cuando llegue la auditoría, compartes un enlace y listo.
               <a href="#card-ssta" class="problem-jump">Ver Portal SSTA ↓</a>
             </div>
           </article>
@@ -277,14 +275,14 @@
           </article>
 
           <article class="problem-card" data-theme="violet">
-            <div class="problem-tag">Problema 3 · Capacitaciones que frenan turnos</div>
-            <h3>“El Plan Anual de Capacitación se atrasa porque sacar a las personas a charla detiene la operación.”</h3>
+            <div class="problem-tag">Problema 3 · Personal sin capacitar</div>
+            <h3>“Capacitar a todo el personal sin detener la operación es casi imposible.”</h3>
             <p class="problem-pain">
-              Reunir turnos rotativos cuesta horas productivas, las charlas con diapositivas no garantizan que el operario sepa aplicar un bloqueo LOTO real y en auditoría cuesta verificar certificados sueltos.
+              Los turnos rotativos hacen difícil reunir a todos, el plan de capacitación se atrasa y al final cuesta saber quién ya está preparado para cada tarea crítica.
             </p>
             <button type="button" class="problem-toggle" aria-expanded="false">Ver cómo se resuelve <span aria-hidden="true">→</span></button>
             <div class="problem-fix">
-              <strong>Cómo lo resuelve Formación SST:</strong> 19 cursos prácticos con audio y simuladores táctiles en el celular que el trabajador realiza sin parar la planta, generando constancia firmada verificable en 2 segundos por código QR.
+              <strong>Cómo lo resuelve Formación SST:</strong> 19 cursos cortos y prácticos, con audio y ejercicios, que cada persona hace en el celular sin parar turnos. Tú ves quién está al día en cada tarea crítica y cada uno recibe su constancia.
               <a href="#card-formacion" class="problem-jump">Ver Formación SST ↓</a>
             </div>
           </article>
@@ -309,7 +307,7 @@
     <section id="soluciones">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag">Soluciones modulares</span>
+          <span class="section-tag">Arma tu solución</span>
           <h2>Elige la aplicación que necesitas, pruébala en vivo.</h2>
           <p>Sin cláusulas de permanencia. Elige el alcance en cada tarjeta para ver la tarifa exacta y generar al instante la propuesta formal con NIT para Gerencia o Compras.</p>
         </div>
@@ -337,7 +335,6 @@
           <article id="card-ssta" class="shop-card" data-theme="emerald">
             <div class="shop-photo">
               <picture><source type="image/webp" srcset="assets/mod-ssta.webp" /><img src="assets/mod-ssta.jpg" alt="Supervisor escaneando código QR con Portal SSTA" width="1200" height="675" loading="lazy" decoding="async" /></picture>
-              <span class="photo-pill">Opera sin señal · $0 por usuario</span>
             </div>
             <div class="shop-body">
               <div>
@@ -353,27 +350,24 @@
 
               <div class="plan-configurator">
                 <span class="plan-config-label">Toca un plan para ver qué incluye:</span>
-                <input type="hidden" id="plan-ssta" value="ssta-obra-50" />
-                <div class="plan-tabs" role="tablist" aria-label="Planes Portal SSTA">
-                  <button type="button" class="plan-tab" role="tab" aria-selected="false" data-plan-target="plan-ssta" data-plan-value="ssta-esencial-50">
-                    <strong>Esencial</strong>
-                    <small>1 sede · Planta</small>
-                  </button>
-                  <button type="button" class="plan-tab active" role="tab" aria-selected="true" data-plan-target="plan-ssta" data-plan-value="ssta-obra-50">
-                    <strong>+ Obra ★</strong>
-                    <small>5 permisos + QR</small>
-                  </button>
-                  <button type="button" class="plan-tab" role="tab" aria-selected="false" data-plan-target="plan-ssta" data-plan-value="ssta-integral-50">
-                    <strong>Integral</strong>
-                    <small>+ PESV / ISO</small>
-                  </button>
+                <input type="hidden" id="plan-ssta" value="ssta-60" />
+                <div class="plan-tabs" role="tablist" aria-label="Nivel de estándares">
+                  <button type="button" class="plan-tab ssta-level" data-level="7"><strong>7 estándares</strong><small>≤10 trab. · riesgo I–III</small></button>
+                  <button type="button" class="plan-tab ssta-level" data-level="21"><strong>21 estándares</strong><small>11–50 · riesgo I–III</small></button>
+                  <button type="button" class="plan-tab ssta-level active" data-level="60"><strong>60 estándares</strong><small>&gt;50 o riesgo IV–V</small></button>
+                </div>
+                <span class="plan-config-label" style="margin-top:12px;display:block;">Complementos:</span>
+                <div class="plan-tabs" role="tablist" aria-label="Complementos">
+                  <button type="button" class="plan-tab ssta-addon active" data-addon=""><strong>Ninguno</strong><small>Solo SG-SST</small></button>
+                  <button type="button" class="plan-tab ssta-addon" data-addon="obra"><strong>+ Obra</strong><small>+$200.000/mes</small></button>
+                  <button type="button" class="plan-tab ssta-addon" data-addon="hseq"><strong>+ Obra y HSEQ</strong><small>+$470.000/mes</small></button>
                 </div>
 
                 <div class="plan-includes-box" data-includes-for="plan-ssta"></div>
 
                 <div class="live-price-block">
                   <div class="live-price-row">
-                    <strong class="live-price" data-price-for="plan-ssta">$680.000 / mes</strong>
+                    <strong class="live-price" data-price-for="plan-ssta">$620.000 / mes</strong>
                     <span class="setup-tag">Montaje: 1 a 2 semanas</span>
                   </div>
                   <small class="unit-anchor" data-anchor-for="plan-ssta"></small>
@@ -382,7 +376,7 @@
                 <div class="shop-actions-clean" style="border-top:none;padding-top:2px;">
                   <button type="button" class="btn btn-gold btn-sm add-cart-btn" data-select="plan-ssta">Cotizar o Activar →</button>
                   <a href="https://carcrios.github.io/DEMOSSTA/" target="_blank" rel="noopener" class="btn btn-outline btn-sm demo-link-btn" data-demo-select="plan-ssta" data-demo-name="Portal SSTA">Probar demo ↗</a>
-                  <a href="brochures/brochure-portal-ssta.html" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Brochure ↗</a>
+                  <a href="brochures/brochure-portal-ssta.html" class="btn btn-outline btn-sm js-brochure">Ver brochure</a>
                 </div>
               </div>
             </div>
@@ -392,7 +386,6 @@
           <article id="card-jornada" class="shop-card" data-theme="sapphire">
             <div class="shop-photo">
               <picture><source type="image/webp" srcset="assets/mod-jornada.webp" /><img src="assets/mod-jornada.jpg" alt="Trabajador marcando entrada en su celular con Control de Jornada" width="1200" height="675" loading="lazy" decoding="async" /></picture>
-              <span class="photo-pill">GPS + Foto · Sin biométricos</span>
             </div>
             <div class="shop-body">
               <div>
@@ -428,7 +421,7 @@
 
                 <div class="live-price-block">
                   <div class="live-price-row">
-                    <strong class="live-price" data-price-for="plan-jornada">$420.000 / mes</strong>
+                    <strong class="live-price" data-price-for="plan-jornada">$290.000 / mes</strong>
                     <span class="setup-tag">Montaje: 2 a 3 días hábiles</span>
                   </div>
                   <small class="unit-anchor" data-anchor-for="plan-jornada"></small>
@@ -437,7 +430,7 @@
                 <div class="shop-actions-clean" style="border-top:none;padding-top:2px;">
                   <button type="button" class="btn btn-gold btn-sm add-cart-btn" data-select="plan-jornada">Cotizar o Activar →</button>
                   <a href="https://carcrios.github.io/DEMOJORNADA/" target="_blank" rel="noopener" class="btn btn-outline btn-sm demo-link-btn" data-demo-select="plan-jornada" data-demo-name="Control de Jornada">Probar demo ↗</a>
-                  <a href="brochures/brochure-control-jornada.html" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Brochure ↗</a>
+                  <a href="brochures/brochure-control-jornada.html" class="btn btn-outline btn-sm js-brochure">Ver brochure</a>
                 </div>
               </div>
             </div>
@@ -447,7 +440,6 @@
           <article id="card-formacion" class="shop-card" data-theme="violet">
             <div class="shop-photo">
               <picture><source type="image/webp" srcset="assets/mod-formacion.webp" /><img src="assets/mod-formacion.jpg" alt="Técnico realizando curso interactivo LOTO en su celular" width="1200" height="675" loading="lazy" decoding="async" /></picture>
-              <span class="photo-pill">Top 3 · Desde $49.000 / cupo</span>
             </div>
             <div class="shop-body">
               <div>
@@ -492,7 +484,7 @@
                 <div class="shop-actions-clean" style="border-top:none;padding-top:2px;">
                   <button type="button" class="btn btn-gold btn-sm add-cart-btn" data-select="plan-formacion">Cotizar o Activar →</button>
                   <a href="https://carcrios.github.io/Plataformasst/" target="_blank" rel="noopener" class="btn btn-outline btn-sm demo-link-btn" data-demo-select="plan-formacion" data-demo-name="Formación SST">Explorar 19 cursos ↗</a>
-                  <a href="brochures/brochure-formacion-sst.html" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Brochure ↗</a>
+                  <a href="brochures/brochure-formacion-sst.html" class="btn btn-outline btn-sm js-brochure">Ver brochure</a>
                 </div>
               </div>
             </div>
@@ -502,7 +494,6 @@
           <article id="card-pausas" class="shop-card" data-theme="amber">
             <div class="shop-photo">
               <picture><source type="image/webp" srcset="assets/mod-pausas.webp" /><img src="assets/mod-pausas.jpg" alt="Equipo de bodega realizando pausa activa guiada" width="1200" height="675" loading="lazy" decoding="async" /></picture>
-              <span class="photo-pill">Pago único · Sin mensualidad</span>
             </div>
             <div class="shop-body">
               <div>
@@ -547,7 +538,7 @@
                 <div class="shop-actions-clean" style="border-top:none;padding-top:2px;">
                   <button type="button" class="btn btn-gold btn-sm add-cart-btn" data-select="plan-pausas">Cotizar o Activar →</button>
                   <a href="https://carcrios.github.io/DEMO-PAUSAS-ACTIVAS/" target="_blank" rel="noopener" class="btn btn-outline btn-sm demo-link-btn" data-demo-select="plan-pausas" data-demo-name="Pausas Activas SST">Probar demo ↗</a>
-                  <a href="brochures/brochure-pausas-activas.html" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Brochure ↗</a>
+                  <a href="brochures/brochure-pausas-activas.html" class="btn btn-outline btn-sm js-brochure">Ver brochure</a>
                 </div>
               </div>
             </div>
@@ -578,7 +569,7 @@
 
           <div class="ask-chips">
             <button type="button" class="ask-chip" data-q="Somos 45 trabajadores en obra, ¿qué plan nos sirve?">Somos 45 en obra, ¿qué plan elegir?</button>
-            <button type="button" class="ask-chip" data-topic="diferencia-planes" data-q="¿Qué diferencia hay entre Esencial, + Obra e Integral en Portal SSTA?">Diferencia entre los 3 planes SSTA</button>
+            <button type="button" class="ask-chip" data-topic="diferencia-planes" data-q="¿Qué plan de estándares del Portal SSTA me corresponde?">¿Qué plan SSTA me toca?</button>
             <button type="button" class="ask-chip" data-topic="offline" data-q="¿Cómo funcionan las aplicaciones cuando no hay señal en obra o planta?">¿Cómo funciona sin señal?</button>
             <button type="button" class="ask-chip" data-topic="usuarios" data-q="¿Cobran licencia por cada usuario, supervisor o contratista que ingrese?">¿Cobran por usuario adicional?</button>
             <button type="button" class="ask-chip" data-topic="jornada" data-q="¿Control de Jornada reemplaza la Nómina Electrónica de la DIAN?">Control de Jornada vs. Nómina DIAN</button>
@@ -658,14 +649,15 @@
           <div class="drawer-picker-row" style="margin-top:10px;">
             <select id="drawerPlanSelect" class="shop-select">
               <optgroup label="Portal SSTA (Mensual)">
-                <option value="ssta-esencial-50">Portal SSTA · SG-SST Esencial (1 sede) — $480.000/mes</option>
-                <option value="ssta-obra-50">Portal SSTA · SG-SST + Obra (con 5 permisos) — $680.000/mes</option>
-                <option value="ssta-integral-50">Portal SSTA · Integral HSEQ (+ PESV/ISO) — $980.000/mes</option>
+                <option value="ssta-7">Portal SSTA · 7 estándares (≤10 trab., riesgo I–III) — $190.000/mes</option>
+                <option value="ssta-21">Portal SSTA · 21 estándares (11–50 trab., riesgo I–III) — $420.000/mes</option>
+                <option value="ssta-60">Portal SSTA · 60 estándares (&gt;50 trab. o riesgo IV–V) — $620.000/mes</option>
+                <option value="ssta-60-obra">Portal SSTA · 60 estándares + Módulo Obra — $820.000/mes</option>
               </optgroup>
               <optgroup label="Control de Jornada (Mensual)">
-                <option value="jornada-basico">Control de Jornada · Básico (≤25 trab.) — $190.000/mes</option>
-                <option value="jornada-pro">Control de Jornada · Profesional (≤60 trab.) — $420.000/mes</option>
-                <option value="jornada-emp">Control de Jornada · Empresarial (≤150 trab.) — $850.000/mes</option>
+                <option value="jornada-basico">Control de Jornada · Básico (≤25 trab.) — $120.000/mes</option>
+                <option value="jornada-pro">Control de Jornada · Profesional (≤60 trab.) — $290.000/mes</option>
+                <option value="jornada-emp">Control de Jornada · Empresarial (≤150 trab.) — $590.000/mes</option>
               </optgroup>
               <optgroup label="Formación SST (Pago único)">
                 <option value="form-1h">Formación SST · Top 1: Curso Operativo Individual — desde $49.000</option>
@@ -740,9 +732,9 @@
 
   <div id="cartToast" class="cart-toast" hidden>Agregado</div>
 
-  <script src="analytics.js?v=16" defer></script>
-  <script src="app.js?v=16" defer></script>
-  <script src="assistant.js?v=16" defer></script>
-  <script src="ui-premium.js?v=16" defer></script>
+  <script src="analytics.js?v=28" defer></script>
+  <script src="app.js?v=28" defer></script>
+  <script src="assistant.js?v=28" defer></script>
+  <script src="ui-premium.js?v=28" defer></script>
 </body>
 </html>
