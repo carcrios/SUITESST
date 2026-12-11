@@ -71,3 +71,64 @@
   });
   window.addEventListener('pageshow', () => root.classList.remove('is-leaving'));
 })();
+
+/* ===== v26: brochure dentro de la página ===== */
+(function () {
+  var modal;
+  function build() {
+    modal = document.createElement('div');
+    modal.className = 'brochure-modal';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Brochure');
+    modal.innerHTML =
+      '<div class="bm-panel">' +
+        '<div class="bm-bar">' +
+          '<strong class="bm-title">Brochure</strong>' +
+          '<div class="bm-actions">' +
+            '<button type="button" class="btn btn-outline btn-sm bm-print">Descargar PDF</button>' +
+            '<button type="button" class="btn btn-gold btn-sm bm-quote">Cotizar</button>' +
+            '<button type="button" class="bm-close" aria-label="Cerrar">✕</button>' +
+          '</div>' +
+        '</div>' +
+        '<iframe class="bm-frame" title="Brochure" loading="lazy"></iframe>' +
+      '</div>';
+    document.body.appendChild(modal);
+    modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+    modal.querySelector('.bm-close').addEventListener('click', close);
+    modal.querySelector('.bm-print').addEventListener('click', function () {
+      try { modal.querySelector('.bm-frame').contentWindow.print(); } catch (e) { window.open(modal.dataset.href, '_blank', 'noopener'); }
+    });
+    modal.querySelector('.bm-quote').addEventListener('click', function () {
+      var target = document.querySelector(modal.dataset.card || '#soluciones');
+      close();
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) close(); });
+  }
+  function open(href, title, card) {
+    if (!modal) build();
+    modal.dataset.href = href;
+    modal.dataset.card = card || '';
+    modal.querySelector('.bm-title').textContent = title || 'Brochure';
+    var fr = modal.querySelector('.bm-frame');
+    fr.onload = function () {
+      try { var st = fr.contentDocument.createElement('style'); st.textContent = '.print-toolbar{display:none!important}'; fr.contentDocument.head.appendChild(st); } catch (e) {}
+    };
+    fr.src = href;
+    modal.classList.add('open');
+    document.body.classList.add('bm-lock');
+  }
+  function close() {
+    modal.classList.remove('open');
+    document.body.classList.remove('bm-lock');
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.js-brochure');
+    if (!a) return;
+    e.preventDefault();
+    var card = a.closest('.shop-card');
+    var h = card && card.querySelector('h3');
+    open(a.getAttribute('href'), h ? 'Brochure · ' + h.textContent.trim() : 'Brochure', card && card.id ? '#' + card.id : '');
+  }, true);
+})();
