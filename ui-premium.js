@@ -132,3 +132,26 @@
     open(a.getAttribute('href'), h ? 'Brochure · ' + h.textContent.trim() : 'Brochure', card && card.id ? '#' + card.id : '');
   }, true);
 })();
+
+/* ===== v27: Portal por nivel de estándares + complementos ===== */
+(function () {
+  var input = document.getElementById('plan-ssta');
+  if (!input) return;
+  var card = input.closest('.shop-card') || document;
+  function sync() {
+    var lv = card.querySelector('.ssta-level.active');
+    var ad = card.querySelector('.ssta-addon.active');
+    var id = 'ssta-' + (lv ? lv.dataset.level : '60') + (ad && ad.dataset.addon ? '-' + ad.dataset.addon : '');
+    input.value = id;
+    if (typeof updateLiveCardPrices === 'function') updateLiveCardPrices('plan-ssta');
+  }
+  card.addEventListener('click', function (e) {
+    var t = e.target.closest('.ssta-level, .ssta-addon');
+    if (!t) return;
+    var cls = t.classList.contains('ssta-level') ? '.ssta-level' : '.ssta-addon';
+    card.querySelectorAll(cls).forEach(function (b) { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+    t.classList.add('active'); t.setAttribute('aria-selected', 'true');
+    sync();
+  });
+  setTimeout(sync, 0);
+})();

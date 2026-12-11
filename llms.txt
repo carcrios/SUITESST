@@ -29,10 +29,11 @@
   - **Sistemas adicionales (incluidos en plan Integral HSEQ):** Seguridad vial (PESV), Gestión Ambiental y Calidad ISO 9001.
 - Implementación: 1 a 2 semanas (carga masiva desde Excel, marca, formatos y 6 horas de capacitación).
 - Tarifas mensuales fijas (COP, sin IVA adicional):
-  - Micro 7 (1 sede · hasta 10 trab. riesgo I–III): $190.000/mes (implementación única: $590.000).
-  - SG-SST Esencial (1 sede): Hasta 10: $310.000 | 11–50: $420.000 | 51–200: $590.000 | >200: $770.000/mes de mantenimiento (implementación única: $1.100.000 | $1.500.000 | $2.100.000 | $2.600.000).
-  - SG-SST + Obra (1 sede + 1 obra activa): Hasta 10: $460.000 | 11–50: $620.000 | 51–200: $820.000 | >200: $1.040.000/mes de mantenimiento (implementación única: $1.300.000 | $1.900.000 | $2.600.000 | $3.000.000).
-  - Integral HSEQ (2 sedes + 2 obras activas): Hasta 10: $730.000 | 11–50: $890.000 | 51–200: $1.130.000 | >200: $1.430.000/mes de mantenimiento (implementación única: $2.100.000 | $2.600.000 | $3.300.000 | $3.600.000).
+  - Planes por nivel de estándares de la Res. 0312 (mensualidad + implementación única):
+  - 7 estándares (hasta 10 trab., riesgo I–III): $190.000/mes + $590.000.
+  - 21 estándares (11 a 50 trab., riesgo I–III): $420.000/mes + $1.500.000.
+  - 60 estándares (más de 50 trab. o riesgo IV–V): $620.000/mes + $1.900.000.
+  - Complementos: Módulo Obra +$200.000/mes (+$400.000); Módulo Obra y HSEQ (PESV, Ambiental, ISO 9001) +$470.000/mes (+$1.100.000). Más de 200 trab.: cotización.
   - Adicionales: Obra adicional $100.000/mes | Sede adicional $120.000/mes.
 
 ## 2. Control de Jornada (Asistencia GPS y Preliquidación Laboral Colombiana)

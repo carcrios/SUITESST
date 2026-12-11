@@ -45,7 +45,7 @@
     let pausasPrice = 0;
 
     if (n <= 10) {
-      sstaId = isObra ? 'ssta-obra-10' : 'ssta-micro';
+      sstaId = isObra ? 'ssta-60-obra' : 'ssta-7';
       sstaPlan = isObra ? 'Portal SSTA (SG-SST + Obra · hasta 10 trab.)' : 'Portal SSTA (Micro 7 · hasta 10 trab.)';
       sstaPrice = isObra ? 520000 : 220000;
       jornadaId = 'jornada-basico';
@@ -213,9 +213,8 @@
       keywords: ['diferencia', 'esencial', 'integral', '3 planes', 'tres planes', 'cual plan', 'comparar'],
       title: 'Diferencia entre los 3 planes de Portal SSTA',
       body:
-        '• **1. SG-SST Esencial ($420.000/mes ref. 11–50 trab.):** Para 1 sede fija (planta, comercio u oficina). Cubre todo el ciclo Res. 0312, matrices, personal habilitado, salud, PVE, ausentismo, comités e indicadores.\n' +
-        '• **2. SG-SST + Obra ($620.000/mes ref. 11–50 trab.):** Suma 1 obra activa y toda la operación crítica en campo sin señal: **5 permisos de alto riesgo firmados en pantalla**, ATS alimentado por la matriz GTC 45, preoperacionales QR y MEDEVAC.\n' +
-        '• **3. Integral HSEQ ($890.000/mes ref. 11–50 trab.):** Amplía a 2 sedes + 2 obras y agrega **PESV (Seguridad Vial), Gestión Ambiental e ISO 9001**.',
+        '• **Planes por nivel de la Res. 0312:** 7 estándares **$190.000/mes** (≤10 trab., riesgo I–III) · 21 estándares **$420.000/mes** (11–50 trab., riesgo I–III) · 60 estándares **$620.000/mes** (>50 trab. o riesgo IV–V).\n' +
+        '• **Complementos:** Módulo Obra **+$200.000/mes** (5 permisos de alto riesgo sin señal, ATS, preoperacionales) · Módulo Obra y HSEQ **+$470.000/mes** (suma PESV, Ambiental e ISO 9001).',
       actions: [
         { label: 'Cotizar SG-SST + Obra →', planIds: ['ssta-obra-50'] },
         { label: 'Probar Demo en vivo ↗', href: 'https://carcrios.github.io/DEMOSSTA/', external: true }

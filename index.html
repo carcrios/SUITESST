@@ -42,7 +42,7 @@
         "email": "carcrios@gmail.com",
         "telephone": "+57-323-715-7915",
         "taxID": "1018455016-7",
-        "priceRange": "$49.000 - $1.430.000 COP (sin IVA adicional)",
+        "priceRange": "$49.000 - $1.090.000 COP (sin IVA adicional)",
         "areaServed": { "@type": "Country", "name": "Colombia" },
         "address": { "@type": "PostalAddress", "addressLocality": "Bogotá D.C.", "addressCountry": "CO" },
         "founder": {
@@ -71,7 +71,7 @@
           "lowPrice": "220000",
           "highPrice": "1600000",
           "offerCount": "13",
-          "description": "Mensualidad fija desde $190.000/mes (Micro 7), $310.000-$770.000/mes (SG-SST Esencial), $460.000-$1.040.000/mes (SG-SST + Obra) y $730.000-$1.430.000/mes (Integral HSEQ). Implementación única desde $590.000 cubierta por garantía de 30 días. Sin IVA adicional ni cláusula de permanencia."
+          "description": "Planes por nivel de estándares de la Res. 0312: 7 estándares $190.000/mes, 21 estándares $420.000/mes, 60 estándares $620.000/mes, más implementación única desde $590.000. Complementos Obra (+$200.000/mes) y Obra y HSEQ (+$470.000/mes). Sin IVA adicional."
         }
       },
       {
@@ -161,7 +161,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=26" />
+  <link rel="stylesheet" href="styles.css?v=27" />
   <script src="https://checkout.wompi.co/widget.js" defer></script>
 </head>
 <body>
@@ -351,24 +351,17 @@
 
               <div class="plan-configurator">
                 <span class="plan-config-label">Toca un plan para ver qué incluye:</span>
-                <input type="hidden" id="plan-ssta" value="ssta-obra-50" />
-                <div class="plan-tabs plan-tabs-4" role="tablist" aria-label="Planes Portal SSTA">
-                  <button type="button" class="plan-tab" role="tab" aria-selected="false" data-plan-target="plan-ssta" data-plan-value="ssta-micro">
-                    <strong>Micro 7</strong>
-                    <small>Hasta 10 trab.</small>
-                  </button>
-                  <button type="button" class="plan-tab" role="tab" aria-selected="false" data-plan-target="plan-ssta" data-plan-value="ssta-esencial-50">
-                    <strong>Esencial</strong>
-                    <small>1 sede · Planta</small>
-                  </button>
-                  <button type="button" class="plan-tab active" role="tab" aria-selected="true" data-plan-target="plan-ssta" data-plan-value="ssta-obra-50">
-                    <strong>+ Obra ★</strong>
-                    <small>5 permisos + QR</small>
-                  </button>
-                  <button type="button" class="plan-tab" role="tab" aria-selected="false" data-plan-target="plan-ssta" data-plan-value="ssta-integral-50">
-                    <strong>Integral</strong>
-                    <small>+ PESV / ISO</small>
-                  </button>
+                <input type="hidden" id="plan-ssta" value="ssta-60" />
+                <div class="plan-tabs" role="tablist" aria-label="Nivel de estándares">
+                  <button type="button" class="plan-tab ssta-level" data-level="7"><strong>7 estándares</strong><small>≤10 trab. · riesgo I–III</small></button>
+                  <button type="button" class="plan-tab ssta-level" data-level="21"><strong>21 estándares</strong><small>11–50 · riesgo I–III</small></button>
+                  <button type="button" class="plan-tab ssta-level active" data-level="60"><strong>60 estándares</strong><small>&gt;50 o riesgo IV–V</small></button>
+                </div>
+                <span class="plan-config-label" style="margin-top:12px;display:block;">Complementos:</span>
+                <div class="plan-tabs" role="tablist" aria-label="Complementos">
+                  <button type="button" class="plan-tab ssta-addon active" data-addon=""><strong>Ninguno</strong><small>Solo SG-SST</small></button>
+                  <button type="button" class="plan-tab ssta-addon" data-addon="obra"><strong>+ Obra</strong><small>+$200.000/mes</small></button>
+                  <button type="button" class="plan-tab ssta-addon" data-addon="hseq"><strong>+ Obra y HSEQ</strong><small>+$470.000/mes</small></button>
                 </div>
 
                 <div class="plan-includes-box" data-includes-for="plan-ssta"></div>
@@ -660,9 +653,10 @@
           <div class="drawer-picker-row" style="margin-top:10px;">
             <select id="drawerPlanSelect" class="shop-select">
               <optgroup label="Portal SSTA (Mensual)">
-                <option value="ssta-esencial-50">Portal SSTA · SG-SST Esencial (1 sede) — $420.000/mes</option>
-                <option value="ssta-obra-50">Portal SSTA · SG-SST + Obra (con 5 permisos) — $620.000/mes</option>
-                <option value="ssta-integral-50">Portal SSTA · Integral HSEQ (+ PESV/ISO) — $890.000/mes</option>
+                <option value="ssta-7">Portal SSTA · 7 estándares (≤10 trab., riesgo I–III) — $190.000/mes</option>
+                <option value="ssta-21">Portal SSTA · 21 estándares (11–50 trab., riesgo I–III) — $420.000/mes</option>
+                <option value="ssta-60">Portal SSTA · 60 estándares (&gt;50 trab. o riesgo IV–V) — $620.000/mes</option>
+                <option value="ssta-60-obra">Portal SSTA · 60 estándares + Módulo Obra — $820.000/mes</option>
               </optgroup>
               <optgroup label="Control de Jornada (Mensual)">
                 <option value="jornada-basico">Control de Jornada · Básico (≤25 trab.) — $120.000/mes</option>
@@ -742,9 +736,9 @@
 
   <div id="cartToast" class="cart-toast" hidden>Agregado</div>
 
-  <script src="analytics.js?v=26" defer></script>
-  <script src="app.js?v=26" defer></script>
-  <script src="assistant.js?v=26" defer></script>
-  <script src="ui-premium.js?v=26" defer></script>
+  <script src="analytics.js?v=27" defer></script>
+  <script src="app.js?v=27" defer></script>
+  <script src="assistant.js?v=27" defer></script>
+  <script src="ui-premium.js?v=27" defer></script>
 </body>
 </html>
