@@ -104,7 +104,7 @@
       title: 'Soporte para Compras y Contabilidad (sin permanencia)',
       body:
         '• **Valores finales sin IVA adicional:** Régimen no responsable de IVA (NIT **1018455016-7**). Entregamos propuesta formal con NIT, **RUT actualizado** y soporte contable completo para legalizar el pago en tu empresa.\n' +
-        '• **Sin cláusulas de permanencia** y con **garantía de piloto de 30 días** sobre la instalación.',
+        '• **Sin cláusulas de permanencia** y con **garantía de devolución de 30 días** sobre la instalación.',
       actions: [
         { label: 'Ver propuesta formal →', planIds: ['ssta-60-obra'] },
         { label: 'Consultar con Carlos por WhatsApp', wa: 'Hola Carlos, necesito cotización formal y RUT para el área de compras.' }
@@ -129,7 +129,7 @@
         '• **Pausas Activas SST:** 1 a 2 días hábiles (logo, personal y código QR en planta).\n' +
         '• **Control de Jornada:** 2 a 3 días hábiles (obras/sedes, horarios y personal).\n' +
         '• **Portal SSTA:** 1 a 2 semanas (carga masiva desde Excel, tu marca, formatos y 6 horas de capacitación).\n' +
-        '• **Garantía de piloto de 30 días:** Si en el primer mes no se adapta a tu operación en campo, devolvemos el valor de la instalación.',
+        '• **Garantía de devolución de 30 días:** Si en el primer mes no se adapta a tu operación en campo, devolvemos el valor de la instalación.',
       actions: [
         { label: 'Generar propuesta →', planIds: ['ssta-60-obra'] }
       ]

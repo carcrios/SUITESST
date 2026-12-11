@@ -14,7 +14,7 @@
 - **Funciona sin señal (offline / modo avión):** Portal SSTA, Control de Jornada y Pausas Activas guardan permisos, fotos, firmas y marcaciones en el celular y sincronizan automáticamente al recuperar conexión con hora real del servidor.
 - **$0 por usuario adicional y sin cláusula de permanencia:** En Portal SSTA y Pausas Activas ingresan todos los supervisores, contratistas y trabajadores sin cobro por licencia individual y sin amarres contractuales.
 - **Propiedad de los datos (Ley 1581 de 2012):** La información queda alojada en la cuenta de Google de la empresa cliente, exportable en Excel y PDF en cualquier momento.
-- **Garantía de piloto de 30 días:** Si durante los primeros 30 días el sistema no se adapta a la operación real en campo, se reembolsa el 100% del valor de la implementación inicial.
+- **Garantía de devolución de 30 días:** Si durante los primeros 30 días el sistema no se adapta a la operación real en campo, se reembolsa el 100% del valor de la implementación inicial.
 - **Soporte contable y tributario en Colombia:** Persona Natural No Responsable de IVA (NIT 1018455016-7, Bogotá D.C.). Valores finales en COP sin IVA adicional. Se entrega cotización formal en PDF con NIT, Cuenta de Cobro para Documento Soporte DIAN (DSNO — Res. 000167 de 2021) y Kit de Alta de Proveedor (RUT actualizado, certificación bancaria, copia de cédula, licencia SST vigente y planilla PILA cuando aplique). Pagos vía transferencia bancaria ACH o Wompi (PSE, Tarjeta, Nequi).
 
 ## 1. Portal SSTA (SG-SST, HSEQ y Alto Riesgo)
