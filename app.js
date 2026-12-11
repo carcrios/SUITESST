@@ -535,7 +535,7 @@ function updateMobileStickyBar(totalQty, calc) {
       const mainVal = calc.monthlyTotal > 0 ? `${formatCOP(calc.monthlyTotal)}/mes` : formatCOP(calc.totalOneTime);
       mBtn.textContent = `Ver propuesta (${totalQty}) · ${mainVal}`;
     } else {
-      mBtn.textContent = 'Cotizar / Activar';
+      mBtn.textContent = 'Cotizar / Comprar';
     }
   }
   if (mWa) {
@@ -927,7 +927,7 @@ function openQuoteModal() {
         <li><strong>Kit de Alta de Proveedor incluido:</strong> Para creación en su sistema de compras se entrega RUT actualizado, Certificación Bancaria, copia de Cédula, Licencia SST vigente y planilla PILA de Seguridad Social como independiente cuando aplique.</li>
         <li><strong>Medios de pago aceptados:</strong> Transferencia bancaria empresarial ACH contra Orden de Compra o pago en línea vía Wompi (PSE, Tarjeta corporativa o Nequi).</li>
         <li><strong>Alcance, datos y términos legales:</strong> $0 por usuario adicional en Portal SSTA y Pausas Activas. Sin cláusulas de permanencia. Información alojada en la cuenta Google del cliente (Ley 1581 de 2012). Control de Jornada entrega preliquidación laboral e insumo Excel (no reemplaza Nómina Electrónica DIAN). Política de datos y términos completos en <em>carcrios.github.io/legal.html</em>.</li>
-        <li><strong>Garantía de piloto de 30 días:</strong> Si durante los primeros 30 días calendario el sistema no se adapta a su operación real en campo, se reembolsa el 100% del valor pagado por implementación inicial.</li>
+        <li><strong>Garantía de devolución de 30 días:</strong> Si durante los primeros 30 días calendario el sistema no se adapta a su operación real en campo, se reembolsa el 100% del valor pagado por implementación inicial.</li>
       </ul>
     </div>
 
@@ -1070,6 +1070,19 @@ document.addEventListener('DOMContentLoaded', () => {
       const sel = selId ? document.getElementById(selId) : null;
       if (sel && sel.value) {
         addItemToCart(sel.value, true);
+        const pdfB = document.getElementById('cartPdfBtn'), payB = document.getElementById('cartPayBtn');
+        const buy = btn.dataset.mode === 'buy';
+        if (pdfB && payB) {
+          pdfB.classList.toggle('btn-gold', !buy); pdfB.classList.toggle('btn-outline', buy);
+          payB.classList.toggle('btn-gold', buy); payB.classList.toggle('btn-outline', !buy);
+          if (buy) payB.parentNode.insertBefore(payB, pdfB); else pdfB.parentNode.insertBefore(pdfB, payB);
+        }
+        if (buy) {
+          setTimeout(() => {
+            const f = document.getElementById('chkCompany') || document.querySelector('#cartDrawer input');
+            if (f) { f.scrollIntoView({ behavior: 'smooth', block: 'center' }); f.focus({ preventScroll: true }); }
+          }, 350);
+        }
       }
     });
   });
