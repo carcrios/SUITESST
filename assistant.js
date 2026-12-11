@@ -202,7 +202,7 @@
         '• Marcación con GPS, hora del servidor y foto (funciona sin señal).\n' +
         '• **Preliquidación automática:** Calcula recargo nocturno, dominical, festivo, horas extra, pagos del periodo, desprendibles en app, prima e intereses según la ley colombiana.\n' +
         '• **Alcance contable claro:** Entrega el reporte en Excel listo para tu contador o software contable; **no es proveedor de Nómina Electrónica DIAN**.\n' +
-        '• **3 planes claros:** Básico **$190.000/mes** (≤25 trab.) · Profesional **$420.000/mes** (≤60 trab.) · Empresarial **$850.000/mes** (≤150 trab.).',
+        '• **3 planes claros:** Básico **$120.000/mes** (≤25 trab.) · Profesional **$290.000/mes** (≤60 trab.) · Empresarial **$590.000/mes** (≤150 trab.).',
       actions: [
         { label: 'Cotizar Control de Jornada →', planIds: ['jornada-pro'] },
         { label: 'Probar Demo Jornada ↗', href: 'https://carcrios.github.io/DEMOJORNADA/', external: true }
@@ -213,9 +213,9 @@
       keywords: ['diferencia', 'esencial', 'integral', '3 planes', 'tres planes', 'cual plan', 'comparar'],
       title: 'Diferencia entre los 3 planes de Portal SSTA',
       body:
-        '• **1. SG-SST Esencial ($480.000/mes ref. 11–50 trab.):** Para 1 sede fija (planta, comercio u oficina). Cubre todo el ciclo Res. 0312, matrices, personal habilitado, salud, PVE, ausentismo, comités e indicadores.\n' +
-        '• **2. SG-SST + Obra ($680.000/mes ref. 11–50 trab.):** Suma 1 obra activa y toda la operación crítica en campo sin señal: **5 permisos de alto riesgo firmados en pantalla**, ATS alimentado por la matriz GTC 45, preoperacionales QR y MEDEVAC.\n' +
-        '• **3. Integral HSEQ ($980.000/mes ref. 11–50 trab.):** Amplía a 2 sedes + 2 obras y agrega **PESV (Seguridad Vial), Gestión Ambiental e ISO 9001**.',
+        '• **1. SG-SST Esencial ($320.000/mes ref. 11–50 trab.):** Para 1 sede fija (planta, comercio u oficina). Cubre todo el ciclo Res. 0312, matrices, personal habilitado, salud, PVE, ausentismo, comités e indicadores.\n' +
+        '• **2. SG-SST + Obra ($450.000/mes ref. 11–50 trab.):** Suma 1 obra activa y toda la operación crítica en campo sin señal: **5 permisos de alto riesgo firmados en pantalla**, ATS alimentado por la matriz GTC 45, preoperacionales QR y MEDEVAC.\n' +
+        '• **3. Integral HSEQ ($690.000/mes ref. 11–50 trab.):** Amplía a 2 sedes + 2 obras y agrega **PESV (Seguridad Vial), Gestión Ambiental e ISO 9001**.',
       actions: [
         { label: 'Cotizar SG-SST + Obra →', planIds: ['ssta-obra-50'] },
         { label: 'Probar Demo en vivo ↗', href: 'https://carcrios.github.io/DEMOSSTA/', external: true }

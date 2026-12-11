@@ -12,18 +12,18 @@ Esta guía acompaña el **Hub Central** (`index.html`), la **Presentación Ejecu
 
 | Portal SSTA · implementación | ≤10 trab. | 11–50 | 51–200 | >200 |
 | :--- | :--- | :--- | :--- | :--- |
-| Micro 7 | \$600.000 | – | – | – |
-| SG-SST Esencial | \$1.200.000 | \$1.800.000 | \$2.500.000 | \$3.000.000 |
-| SG-SST + Obra | \$1.500.000 | \$2.200.000 | \$3.000.000 | \$3.500.000 |
-| Integral HSEQ | \$2.500.000 | \$3.200.000 | \$4.000.000 | \$4.500.000 |
+| Micro 7 | \$350.000 | – | – | – |
+| SG-SST Esencial | \$650.000 | \$900.000 | \$1.300.000 | \$1.600.000 |
+| SG-SST + Obra | \$800.000 | \$1.200.000 | \$1.600.000 | \$1.900.000 |
+| Integral HSEQ | \$1.300.000 | \$1.800.000 | \$2.300.000 | \$2.500.000 |
 
-Control de Jornada: \$350.000 de implementación. Pausas Activas: el pago único es la implementación (mantenimiento opcional \$60.000/mes en Planta). Formación SST: por cupo, sin implementación.
+Control de Jornada: \$200.000 de implementación. Pausas Activas: el pago único es la implementación (mantenimiento opcional \$60.000/mes en Planta). Formación SST: por cupo, sin implementación.
 
 | Combo | Qué incluye | Precio sugerido | Por qué vende bien |
 | :--- | :--- | :--- | :--- |
 | **Arranque Rápido** | Pausas Activas Básico (\$190.000) + 10 cupos Formación SST 2h | **\$690.000 pago único** | Cero mensualidad. Muy fácil de aprobar por un coordinador SST o gerente; sirve como puerta de entrada para luego vender Portal SSTA. |
-| **Obra Segura** | Portal SSTA (*SG-SST + Obra*, 11–50 trab. \$680k) + Control de Jornada (*Profesional* \$420k) | **\$2.200.000 implementación única + \$1.000.000/mes de mantenimiento** *(ahorro de \$100k/mes + implementación de Jornada incluida)* | Resuelve los dos dolores más costosos de constructoras y contratistas: permisos de alto riesgo y liquidación de recargos/nómina. |
-| **Planta Cumplida** | Portal SSTA (*Esencial*, 11–50 trab. \$480k/mes) + Pausas Activas Planta (20% dto.: \$312k único) + 20% dto. en paquetes de cursos | **\$480.000/mes + complementos con 20% dto.** | Cubre auditoría Res. 0312, SVE de desórdenes músculo-esqueléticos y capacitación sin parar turnos. |
+| **Obra Segura** | Portal SSTA (*SG-SST + Obra*, 11–50 trab. \$450k) + Control de Jornada (*Profesional* \$290k) | **\$1.200.000 implementación única + \$690.000/mes de mantenimiento** *(ahorro de \$50k/mes + implementación de Jornada incluida)* | Resuelve los dos dolores más costosos de constructoras y contratistas: permisos de alto riesgo y liquidación de recargos/nómina. |
+| **Planta Cumplida** | Portal SSTA (*Esencial*, 11–50 trab. \$320k/mes) + Pausas Activas Planta (20% dto.: \$312k único) + 20% dto. en paquetes de cursos | **\$320.000/mes + complementos con 20% dto.** | Cubre auditoría Res. 0312, SVE de desórdenes músculo-esqueléticos y capacitación sin parar turnos. |
 
 > **Nota importante sobre el IVA:** Revisa tu régimen tributario actual. En los brochures nuevos dejé *"Precios en pesos colombianos (COP). Cotización formal según régimen tributario vigente"* (y en Formación SST dejé *"sin IVA adicional (no responsable de IVA)"*). Si facturas todo como persona natural no responsable de IVA, unifica todos los brochures diciendo *"Precios finales sin IVA adicional"*.
 
@@ -140,7 +140,7 @@ Si enviaste cotización o hiciste demo y el prospecto se enfrió, aplica esta se
 3. *"Podemos empezar por lo más rápido de aprobar: Pausas Activas en $190.000 pago único (se monta en 1 día) y así tu equipo coge confianza con la herramienta antes de pasar al Portal SSTA. ¿Te envío los datos para arrancarlo hoy?"*
 
 ### B. Para pasar de la demo o piloto al pago inmediato (cierre directo)
-4. *"Entre el plan **Obra Segura ($1.000.000/mes)** que te ahorra $100.000 mensuales con la instalación de Jornada incluida, y el plan **Planta Cumplida ($480.000/mes)**, ¿cuál calza mejor con lo que necesitan resolver este mes?"*
+4. *"Entre el plan **Obra Segura ($690.000/mes)** que te ahorra $50.000 mensuales con la instalación de Jornada incluida, y el plan **Planta Cumplida ($320.000/mes)**, ¿cuál calza mejor con lo que necesitan resolver este mes?"*
 5. *"Si lo dejamos activo antes del viernes, la próxima quincena ya sale liquidada sin reprocesos y con evidencia firmada desde el celular. ¿Emitimos la cuenta de cobro / cotización formal a nombre de la empresa o de qué NIT?"*
 6. *"Si prefieren optimizar presupuesto anual, pagando 10 meses les entregamos 12 completos. ¿Te queda mejor arrancar mensual o aprovechamos el plan anual de una vez?"*
 
