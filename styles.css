@@ -3654,3 +3654,6 @@ html.is-leaving body { opacity: 0; transition: opacity .2s ease; }
 .hero-clean .btn-outline:hover { background: #f8fafc !important; border-color: #0C1729 !important; }
 .hl-head { text-align: center; margin: 0 auto 28px; max-width: 720px; }
 .hl-head h2 { margin-top: 8px; }
+
+.plan-tabs.plan-tabs-4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 480px) { .plan-tabs.plan-tabs-4 { grid-template-columns: repeat(2, 1fr); } }

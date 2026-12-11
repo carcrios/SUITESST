@@ -16,6 +16,12 @@ const CATALOG = {
     price: 220000,
     setupFee: 600000,
     billing: 'monthly',
+    planTitle: 'Incluye en Plan Micro 7 (empresas pequeñas, riesgo I a III):',
+    includes: [
+      'Los 7 estándares mínimos para empresas de hasta 10 trabajadores, listos para auditoría.',
+      'Plan anual, matriz de peligros, capacitaciones y evidencias en un solo lugar.',
+      'Ideal para empezar a cumplir sin pagar un sistema completo.'
+    ],
     unitAnchor: 'Desde $22.000/mes por trabajador.'
   },
   'ssta-esencial-10': {

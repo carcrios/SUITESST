@@ -161,7 +161,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=22" />
+  <link rel="stylesheet" href="styles.css?v=23" />
   <script src="https://checkout.wompi.co/widget.js" defer></script>
 </head>
 <body>
@@ -352,7 +352,11 @@
               <div class="plan-configurator">
                 <span class="plan-config-label">Toca un plan para ver qué incluye:</span>
                 <input type="hidden" id="plan-ssta" value="ssta-obra-50" />
-                <div class="plan-tabs" role="tablist" aria-label="Planes Portal SSTA">
+                <div class="plan-tabs plan-tabs-4" role="tablist" aria-label="Planes Portal SSTA">
+                  <button type="button" class="plan-tab" role="tab" aria-selected="false" data-plan-target="plan-ssta" data-plan-value="ssta-micro">
+                    <strong>Micro 7</strong>
+                    <small>Hasta 10 trab.</small>
+                  </button>
                   <button type="button" class="plan-tab" role="tab" aria-selected="false" data-plan-target="plan-ssta" data-plan-value="ssta-esencial-50">
                     <strong>Esencial</strong>
                     <small>1 sede · Planta</small>
@@ -738,9 +742,9 @@
 
   <div id="cartToast" class="cart-toast" hidden>Agregado</div>
 
-  <script src="analytics.js?v=22" defer></script>
-  <script src="app.js?v=22" defer></script>
-  <script src="assistant.js?v=22" defer></script>
-  <script src="ui-premium.js?v=22" defer></script>
+  <script src="analytics.js?v=23" defer></script>
+  <script src="app.js?v=23" defer></script>
+  <script src="assistant.js?v=23" defer></script>
+  <script src="ui-premium.js?v=23" defer></script>
 </body>
 </html>
