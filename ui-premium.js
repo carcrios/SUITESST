@@ -10,6 +10,16 @@
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
+  // Barra fija de celular y WhatsApp: se muestran al pasar el encabezado
+  const hero = document.getElementById('inicio');
+  if (hero && 'IntersectionObserver' in window) {
+    new IntersectionObserver((en) => {
+      document.body.classList.toggle('past-hero', !en[0].isIntersecting);
+    }, { threshold: 0.15 }).observe(hero);
+  } else {
+    document.body.classList.add('past-hero');
+  }
+
   if (reduce) { root.classList.add('ui-reduced'); return; }
 
   // 2. Aparición escalonada al hacer scroll

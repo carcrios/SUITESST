@@ -3611,3 +3611,24 @@ html.is-leaving body { opacity: 0; transition: opacity .2s ease; }
 .app-highlights .trust-label { color: var(--muted); font-size: .88rem; line-height: 1.5; }
 @media (max-width: 980px) { .trust-grid.app-highlights { grid-template-columns: repeat(2, 1fr) !important; } .app-highlights .hl:nth-child(3) { border-left: 0; } }
 @media (max-width: 560px) { .trust-grid.app-highlights { grid-template-columns: 1fr !important; } .app-highlights .hl { border-left: 0; } }
+
+/* ===== v20: inicio en celular ===== */
+.hero-cta .btn-gold.cta-down::before { content: "↓"; }
+.hero-cta .btn-gold.cta-down:hover::before { transform: translateY(3px); }
+
+/* La barra fija y WhatsApp aparecen al pasar el encabezado */
+@media (max-width: 768px) {
+  .hero-clean { min-height: auto; padding: 48px 0 40px; align-items: flex-end; }
+  .hero-clean .hero-grid-app { padding-top: 120px; }
+  .hero-clean h1 { font-size: clamp(2rem, 8.6vw, 2.5rem); line-height: 1.08; margin-bottom: 14px; }
+  .hero-clean .hero-lead { font-size: 1rem; line-height: 1.55; margin-bottom: 22px; }
+  .hero-cta { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .hero-cta .btn { width: 100%; justify-content: center; min-height: 50px; }
+
+  .mobile-sticky-bar { transform: translateY(110%); transition: transform .3s ease; }
+  body.past-hero .mobile-sticky-bar { transform: none; }
+  .wa-fab { bottom: calc(18px + env(safe-area-inset-bottom)) !important; transition: bottom .3s ease, transform .2s ease; }
+  body.past-hero .wa-fab { bottom: calc(84px + env(safe-area-inset-bottom)) !important; }
+
+  .navbar .cart-trigger { padding: 8px 12px; font-size: .82rem; }
+}
