@@ -161,7 +161,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=30" />
+  <link rel="stylesheet" href="styles.css?v=31" />
   <script src="https://checkout.wompi.co/widget.js" defer></script>
 </head>
 <body>
@@ -202,7 +202,7 @@
             <a href="#problemas" class="btn btn-gold cta-down">Cómo te ayudo</a>
             <a href="#soluciones" class="btn btn-outline">Ver planes y precios</a>
           </div>
-          <p class="hero-guarantee"><span aria-hidden="true">✓</span> Prueba 30 días: si no se adapta a tu operación, te devolvemos la implementación.</p>
+          <p class="hero-guarantee"><span aria-hidden="true">✓</span> Garantía de 30 días: si no se adapta a tu operación, te devolvemos el dinero de la implementación.</p>
         </div>
 
       </div>
@@ -332,12 +332,17 @@
             </div>
           </div>
           <div class="qp-q">
-            <span class="qp-label">¿Dónde trabaja tu gente?</span>
-            <div class="qp-opts" data-q="risk">
-              <button type="button" class="qp-opt active" data-v="low">Oficina, comercio o planta de bajo riesgo</button>
-              <button type="button" class="qp-opt" data-v="high">Obra, alturas, químicos o alto riesgo</button>
+            <span class="qp-label">¿Cuál es el nivel de riesgo de tu empresa ante la ARL?</span>
+            <small class="qp-hint">Aparece en tu certificado de afiliación a la ARL. Si tienes varios, elige el más alto.</small>
+            <div class="qp-opts qp-risk" data-q="risk">
+              <button type="button" class="qp-opt active" data-v="1"><strong>Riesgo I</strong><span>Oficinas y trabajo administrativo</span></button>
+              <button type="button" class="qp-opt" data-v="2"><strong>Riesgo II</strong><span>Comercio, bodegas y algunos procesos</span></button>
+              <button type="button" class="qp-opt" data-v="3"><strong>Riesgo III</strong><span>Plantas, talleres y manufactura</span></button>
+              <button type="button" class="qp-opt" data-v="4"><strong>Riesgo IV</strong><span>Transporte, químicos y conducción</span></button>
+              <button type="button" class="qp-opt" data-v="5"><strong>Riesgo V</strong><span>Construcción, alturas, minería y electricidad</span></button>
             </div>
           </div>
+          <label class="qp-check"><input type="checkbox" id="qpObra" /> Hacemos trabajos en alturas, en caliente, espacios confinados o con energías peligrosas</label>
           <label class="qp-check"><input type="checkbox" id="qpJornada" /> También quiero controlar la asistencia y los recargos</label>
           <div class="qp-result" id="qpResult" aria-live="polite"></div>
         </div>
@@ -348,10 +353,10 @@
     <section class="offer-band" aria-label="Oferta de entrada">
       <div class="container offer-inner">
         <div>
-          <strong class="offer-title">Empieza sin riesgo</strong>
-          <p>Pruébala 30 días en tu operación. Si no se adapta, te devolvemos lo que pagaste por la implementación.</p>
+          <strong class="offer-title">Garantía de devolución de 30 días</strong>
+          <p>Contratas, la dejamos funcionando y la usas con tu equipo. Si en los primeros 30 días no se adapta a tu operación, te devolvemos el dinero de la implementación.</p>
         </div>
-        <a class="btn btn-gold offer-btn" href="https://wa.me/573237157915?text=Hola%20Carlos%2C%20quiero%20empezar%20la%20prueba%20de%2030%20d%C3%ADas." target="_blank" rel="noopener">Quiero empezar</a>
+        <a class="btn btn-gold offer-btn" href="https://wa.me/573237157915?text=Hola%20Carlos%2C%20quiero%20contratar%20y%20tengo%20preguntas%20sobre%20la%20garant%C3%ADa." target="_blank" rel="noopener">Hablar con Carlos</a>
       </div>
     </section>
 
@@ -783,9 +788,9 @@
 
   <div id="cartToast" class="cart-toast" hidden>Agregado</div>
 
-  <script src="analytics.js?v=30" defer></script>
-  <script src="app.js?v=30" defer></script>
-  <script src="assistant.js?v=30" defer></script>
-  <script src="ui-premium.js?v=30" defer></script>
+  <script src="analytics.js?v=31" defer></script>
+  <script src="app.js?v=31" defer></script>
+  <script src="assistant.js?v=31" defer></script>
+  <script src="ui-premium.js?v=31" defer></script>
 </body>
 </html>

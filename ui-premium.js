@@ -176,23 +176,25 @@
   }).observe(thread, { childList: true, subtree: true });
 })();
 
-/* ===== v29: selector rápido de plan ===== */
+/* ===== v31: selector rápido de plan (tamaño + riesgo ARL) ===== */
 (function () {
   var box = document.getElementById('mi-plan');
   if (!box || typeof CATALOG === 'undefined') return;
   var out = document.getElementById('qpResult');
   var jor = document.getElementById('qpJornada');
+  var obra = document.getElementById('qpObra');
   function val(q) { var b = box.querySelector('[data-q="' + q + '"] .qp-opt.active'); return b ? b.dataset.v : ''; }
   function cop(n) { return '$' + Math.round(n).toLocaleString('es-CO'); }
+  var R = ['', 'I', 'II', 'III', 'IV', 'V'];
   function render() {
-    var size = +val('size'), high = val('risk') === 'high';
+    var size = +val('size'), risk = +val('risk') || 1;
     if (size > 200) {
       out.innerHTML = '<p class="qp-plan"><strong>Para más de 200 personas armamos una propuesta a tu medida.</strong></p>' +
         '<a class="btn btn-gold" href="https://wa.me/' + (typeof WA_NUMBER !== 'undefined' ? WA_NUMBER : '') + '?text=' + encodeURIComponent('Hola Carlos, somos más de 200 trabajadores y quiero una propuesta SST.') + '" target="_blank" rel="noopener">Pedir propuesta por WhatsApp</a>';
       return;
     }
-    var level = high || size > 50 ? '60' : size > 10 ? '21' : '7';
-    var ids = ['ssta-' + level + (high ? '-obra' : '')];
+    var level = (risk >= 4 || size > 50) ? '60' : size > 10 ? '21' : '7';
+    var ids = ['ssta-' + level + (obra.checked ? '-obra' : '')];
     if (jor.checked) ids.push(size <= 25 ? 'jornada-basico' : size <= 60 ? 'jornada-pro' : 'jornada-emp');
     var month = 0, once = 0, rows = '';
     ids.forEach(function (id) {
@@ -200,10 +202,16 @@
       month += p.price; once += p.setupFee || 0;
       rows += '<li><strong>' + p.name + '</strong><span>' + cop(p.price) + '/mes</span></li>';
     });
-    out.innerHTML = '<span class="qp-label">Tu plan recomendado</span><ul class="qp-list">' + rows + '</ul>' +
+    var sizeTxt = size <= 10 ? 'hasta 10 personas' : size <= 50 ? 'de 11 a 50 personas' : 'más de 50 personas';
+    var why = 'Tu empresa: <strong>' + sizeTxt + '</strong> y <strong>riesgo ' + R[risk] + '</strong>. ';
+    why += level === '60'
+      ? (risk >= 4 ? 'Con riesgo IV o V la Resolución 0312 te exige los <strong>60 estándares</strong>, sin importar cuántas personas tengas.' : 'Con más de 50 personas la Resolución 0312 te exige los <strong>60 estándares</strong>.')
+      : level === '21' ? 'De 11 a 50 personas con riesgo I, II o III, la Resolución 0312 te exige <strong>21 estándares</strong>.'
+      : 'Hasta 10 personas con riesgo I, II o III, la Resolución 0312 te exige <strong>7 estándares</strong>.';
+    if (obra.checked) why += ' Sumamos el <strong>Módulo Obra</strong> para tus permisos de alto riesgo.';
+    out.innerHTML = '<p class="qp-why">' + why + '</p><span class="qp-label">Tu plan recomendado</span><ul class="qp-list">' + rows + '</ul>' +
       '<div class="qp-total"><span class="qp-big">' + cop(month) + ' <small>/ mes</small></span>' +
       (once ? '<span class="qp-once">+ ' + cop(once) + ' una sola vez para dejarlo funcionando</span>' : '') + '</div>' +
-      '<p class="qp-why">' + (level === '60' ? (high ? 'Por trabajar en obra o alto riesgo, la ley (Res. 0312) te pide los 60 estándares.' : 'Con más de 50 personas, la ley (Res. 0312) te pide los 60 estándares.') : level === '21' ? 'De 11 a 50 personas en riesgo bajo, la ley te pide 21 estándares.' : 'Hasta 10 personas en riesgo bajo, la ley te pide 7 estándares.') + '</p>' +
       '<button type="button" class="btn btn-gold qp-go">Agregar a mi propuesta →</button>';
     out.querySelector('.qp-go').onclick = function () { if (typeof loadPlansIntoCart === 'function') loadPlansIntoCart(ids); };
   }
@@ -213,5 +221,6 @@
     b.classList.add('active'); render();
   });
   jor.addEventListener('change', render);
+  obra.addEventListener('change', render);
   render();
 })();
