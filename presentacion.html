@@ -30,7 +30,7 @@
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: #070e18;
+      background: #0C1729;
       color: var(--white);
       height: 100vh;
       overflow: hidden;
@@ -666,20 +666,26 @@
         print-color-adjust: exact;
       }
     }
-  </style>
+      .deck-title { font-weight: inherit; }
+    @media (max-width: 700px) {
+      .deck-title, .deck-controls .lbl, .deck-controls .hide-cel { display: none; }
+      .deck-controls { gap: 6px; }
+      .deck-controls .ctrl-btn { padding: 8px 12px; }
+    }
+</style>
 </head>
 <body>
   <header class="deck-bar">
     <div class="deck-brand">
       <span>CR</span>
-      Presentación Ejecutiva · Suite Digital SST
+      <b class="deck-title">Presentación Ejecutiva · Suite Digital SST</b>
     </div>
     <div class="deck-controls">
-      <a href="index.html" class="ctrl-btn">← Hub Central</a>
-      <button class="ctrl-btn" id="prevBtn">← Anterior</button>
+      <a href="index.html" class="ctrl-btn">Inicio</a>
+      <button class="ctrl-btn" id="prevBtn" aria-label="Anterior">←<span class="lbl"> Anterior</span></button>
       <span id="counter" style="font-size:0.84rem;color:#cbd5e1;min-width:54px;text-align:center;font-weight:600;">1 / 9</span>
-      <button class="ctrl-btn" id="nextBtn">Siguiente →</button>
-      <button class="ctrl-btn" onclick="toggleFull()">Pantalla completa</button>
+      <button class="ctrl-btn" id="nextBtn" aria-label="Siguiente"><span class="lbl">Siguiente </span>→</button>
+      <button class="ctrl-btn hide-cel" onclick="toggleFull()">Pantalla completa</button>
       <button class="ctrl-btn gold" onclick="window.print()">Exportar PDF</button>
     </div>
   </header>
@@ -694,8 +700,8 @@
             <h1 style="font-size:clamp(1.95rem, 3.3vw, 2.75rem);margin-bottom:14px;">Su SG-SST de campo al día y <span class="accent-gold">recargos sin reprocesos</span></h1>
             <p class="lead" style="margin-bottom:18px;font-size:0.98rem;">4 apps diseñadas por un Especialista en SST para constructoras, contratistas y plantas. Evidencia organizada desde el celular para auditorías de clientes, ARL y MinTrabajo.</p>
             <div class="pill-row">
-              <span class="pill-badge">Opera sin señal</span>
-              <span class="pill-badge">Firma y QR verificable</span>
+              <span class="pill-badge">Funciona sin señal</span>
+              <span class="pill-badge">Firma en el celular</span>
               <span class="pill-badge">$0 por usuario</span>
             </div>
             <div class="kpi-strip" style="margin-top:22px;padding-top:18px;">

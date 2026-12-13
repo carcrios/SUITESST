@@ -870,3 +870,11 @@ body[data-theme="brand"] {
   .doc-topbar > * { max-width: 100%; }
   .doc-topbar [class*="badge"], .doc-topbar .pill, .doc-topbar span:last-child { white-space: normal; }
 }
+
+/* ===== Marca unificada con el sitio (premium) ===== */
+:root { --ink: #0C1729; --bg-canvas: #f4f5f7; --border: #eceef2; }
+body { background: var(--bg-canvas); }
+.tb-print { background: #FF5A1F !important; border-color: #FF5A1F !important; color: #fff !important; box-shadow: 0 8px 20px rgba(255,90,31,.25); }
+.tb-print:hover { background: #e94e15 !important; border-color: #e94e15 !important; }
+h1, h2, h3 { color: #0C1729; letter-spacing: -0.02em; }
+@media print { body { background: #fff; } }
