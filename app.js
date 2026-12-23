@@ -3,7 +3,10 @@
    Sincronizado con Compras/Contabilidad DIAN, Móvil y Asistente
    ============================================================ */
 
-const WOMPI_PUBLIC_KEY = '';
+const WOMPI_PUBLIC_KEY = 'pub_prod_QXNHD8ubCaewH0KbXqE7rzPNAgbJuIgv';
+// Dirección /exec del Apps Script que firma cada pago (el secreto de integridad vive allá, nunca aquí).
+// Mientras esté vacía, "Comprar" envía el pedido por WhatsApp.
+const WOMPI_SIGN_URL = '';
 const WA_NUMBER = '573237157915';
 
 const CATALOG = {
@@ -177,7 +180,7 @@ const CATALOG = {
       'Programación de horarios, turnos y alertas de llegadas tarde o ausencias.',
       'Solicitud y aprobación de permisos en un toque + reporte de horas en Excel.'
     ],
-    unitAnchor: 'Equivale a $7.600/mes por trabajador.'
+    unitAnchor: 'Equivale a $4.800/mes por trabajador.'
   },
   'jornada-pro': {
     id: 'jornada-pro',
@@ -193,7 +196,7 @@ const CATALOG = {
       'Preliquidación del periodo en Excel para tu contador + desprendible en el celular.',
       'Cálculo de prima de servicios, intereses a cesantías y supervisores por obra.'
     ],
-    unitAnchor: 'Equivale a $7.000/mes por trabajador.'
+    unitAnchor: 'Equivale a $4.830/mes por trabajador.'
   },
   'jornada-emp': {
     id: 'jornada-emp',
@@ -209,7 +212,7 @@ const CATALOG = {
       'Soporte prioritario con respuesta el mismo día y capacitación a supervisores.',
       'Revisión mensual de alertas e indicadores de ausentismo y horas extra.'
     ],
-    unitAnchor: 'Equivale a $5.660/mes por trabajador.'
+    unitAnchor: 'Equivale a $3.930/mes por trabajador.'
   },
 
   // Formación SST (Pago único, sin cobro de instalación)
@@ -217,7 +220,7 @@ const CATALOG = {
     id: 'form-1h',
     group: 'formacion',
     name: 'Formación SST · Top 1: Curso Operativo Individual',
-    scope: 'LOTO Operarios (1h) o Manipulación BPM (2h) · acceso 12 meses + constancia QR',
+    scope: 'Manipulación de Alimentos BPM (2h) · acceso 12 meses + constancia QR',
     price: 49000,
     priceLabel: 'Desde $49.000 / cupo',
     setupFee: 0,
@@ -225,7 +228,7 @@ const CATALOG = {
     allowQty: true,
     planTitle: 'Top 1 · Curso individual a elección (acceso 12 meses):',
     includes: [
-      'Entrada ($49.000): LOTO Operarios (1h) o Manipulación de Alimentos BPM (2h).',
+      'Entrada ($49.000): Manipulación de Alimentos BPM (2h).',
       'Técnicos 2h ($69.000–$89.000): SGA, RETIE, Izaje, Andamios, Brigada o COPASST.',
       'Especializados 4h ($119.000): LOTO Completo, Trabajo en Caliente o Vigía + constancia QR.'
     ],
@@ -251,13 +254,13 @@ const CATALOG = {
     setupFee: 0,
     billing: 'once',
     allowQty: true,
-    unitAnchor: 'Otros cursos entre $49.000 (1h) y $119.000 (4h) en el catálogo del brochure.'
+    unitAnchor: 'Otros cursos entre $49.000 (BPM) y $119.000 (4h) en el catálogo del brochure.'
   },
   'form-riesgo': {
     id: 'form-riesgo',
     group: 'formacion',
     name: 'Formación SST · Cupo Alto Riesgo / Brigada 2h',
-    scope: 'Izaje, Andamios, Amoniaco, Energías Avanzado, Primeros Auxilios o Brigada',
+    scope: 'Izaje, Andamios, Amoniaco, Primeros Auxilios o Brigada',
     price: 89000,
     setupFee: 0,
     billing: 'once',
@@ -565,6 +568,7 @@ function renderCart() {
 
   const calc = calculateCart();
   updateMobileStickyBar(totalQty, calc);
+  updatePayButton();
 
   if (!itemsEl || !totalsEl) return;
 
@@ -741,7 +745,61 @@ function validateCustomerFields() {
   };
 }
 
-function payOnline(e) {
+let payFallback = false; // true si falló la firma: el siguiente toque va por WhatsApp
+
+// Solo se cobra en línea lo que tiene precio cerrado; lo que dice "Desde" se confirma por WhatsApp.
+function canPayOnline() {
+  return Boolean(WOMPI_PUBLIC_KEY && WOMPI_SIGN_URL) && !payFallback && cart.length > 0 &&
+    cart.every((it) => CATALOG[it.id] && !/^desde/i.test(CATALOG[it.id].priceLabel || ''));
+}
+
+function updatePayButton() {
+  const payBtn = document.getElementById('cartPayBtn');
+  if (!payBtn) return;
+  payBtn.textContent = canPayOnline()
+    ? `Pagar ${formatCOP(calculateCart().firstDisbursement)} en línea →`
+    : 'Pedir link de pago por WhatsApp →';
+}
+
+async function requestSignedPayment() {
+  const items = cart.map((it) => `${it.id}:${it.qty}`).join(',');
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 12000);
+  try {
+    const res = await fetch(`${WOMPI_SIGN_URL}?items=${encodeURIComponent(items)}`, { signal: ctrl.signal });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error || 'firma');
+    return data;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function goToWompi(signed, customer) {
+  const fields = {
+    'public-key': WOMPI_PUBLIC_KEY,
+    currency: 'COP',
+    'amount-in-cents': signed.amountInCents,
+    reference: signed.reference,
+    'signature:integrity': signed.signature,
+    'redirect-url': window.location.origin + window.location.pathname
+  };
+  if (customer.email) fields['customer-data:email'] = customer.email;
+  const form = document.createElement('form');
+  form.method = 'GET';
+  form.action = 'https://checkout.wompi.co/p/';
+  Object.entries(fields).forEach(([name, value]) => {
+    const input = document.createElement('input');
+    input.type = 'hidden';
+    input.name = name;
+    input.value = String(value);
+    form.appendChild(input);
+  });
+  document.body.appendChild(form);
+  form.submit();
+}
+
+async function payOnline(e) {
   e.preventDefault();
   if (cart.length === 0) return;
 
@@ -749,38 +807,30 @@ function payOnline(e) {
   if (!customer) return;
 
   const calc = calculateCart();
-  const ref = `SST-${Date.now()}`;
-
-  if (WOMPI_PUBLIC_KEY && typeof window.WidgetCheckout === 'function') {
-    const checkout = new window.WidgetCheckout({
-      currency: 'COP',
-      amountInCents: Math.round(calc.firstDisbursement * 100),
-      reference: ref,
-      publicKey: WOMPI_PUBLIC_KEY,
-      customerData: {
-        email: customer.email || 'cliente@empresa.co',
-        fullName: customer.company,
-        phoneNumber: customer.phone.replace(/\D/g, ''),
-        phoneNumberPrefix: '+57',
-        legalId: customer.nit.replace(/\D/g, '') || customer.nit || '0',
-        legalIdType: 'NIT'
-      }
-    });
-    checkout.open(function (result) {
-      const tx = result?.transaction;
-      if (tx && tx.status === 'APPROVED') {
-        const okMsg = [
-          `Hola Carlos, realicé el pago aprobado en línea (${ref}):`,
-          `• Empresa: ${customer.company} ${customer.nit ? `(NIT: ${customer.nit})` : ''}`,
-          `• Total pagado: ${formatCOP(calc.firstDisbursement)} COP`,
-          ...calc.lines.map((l) => `• ${l.prod.name} (x${l.qty})`)
-        ].join('\n');
-        navigateToWhatsApp(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(okMsg)}`);
-      }
-    });
+  if (!canPayOnline()) {
+    sendOrderByWhatsApp(customer, calc);
     return;
   }
 
+  const payBtn = document.getElementById('cartPayBtn');
+  payBtn.disabled = true;
+  payBtn.textContent = 'Preparando el pago…';
+  try {
+    const signed = await requestSignedPayment();
+    // Si el precio firmado no es el que vio el cliente, no se cobra.
+    if (signed.amountInCents !== Math.round(calc.firstDisbursement * 100)) throw new Error('monto');
+    goToWompi(signed, customer);
+  } catch (_) {
+    payFallback = true;
+    showToast('No pudimos abrir el pago en línea. Toca de nuevo y te enviamos el link por WhatsApp.');
+  } finally {
+    payBtn.disabled = false;
+    updatePayButton();
+  }
+}
+
+function sendOrderByWhatsApp(customer, calc) {
+  const ref = `SST-${Date.now()}`;
   const orderMsg = [
     `Hola Carlos, solicito link de pago Wompi (PSE / Nequi / Tarjeta) o datos de transferencia empresarial (${ref}):`,
     `• Empresa: ${customer.company}`,
@@ -926,8 +976,8 @@ function openQuoteModal() {
         <li><strong>Régimen tributario y facturación:</strong> Persona Natural No Responsable de IVA (NIT 1018455016-7, domicilio Bogotá D.C.). Los valores cotizados son finales sin IVA adicional. Se emite Cuenta de Cobro para generación de Documento Soporte (DSNO — Res. DIAN 000167 de 2021).</li>
         <li><strong>Kit de Alta de Proveedor incluido:</strong> Para creación en su sistema de compras se entrega RUT actualizado, Certificación Bancaria, copia de Cédula, Licencia SST vigente y planilla PILA de Seguridad Social como independiente cuando aplique.</li>
         <li><strong>Medios de pago aceptados:</strong> Transferencia bancaria empresarial ACH contra Orden de Compra o pago en línea vía Wompi (PSE, Tarjeta corporativa o Nequi).</li>
-        <li><strong>Alcance, datos y términos legales:</strong> $0 por usuario adicional en Portal SSTA y Pausas Activas. Sin cláusulas de permanencia. Información alojada en la cuenta Google del cliente (Ley 1581 de 2012). Control de Jornada entrega preliquidación laboral e insumo Excel (no reemplaza Nómina Electrónica DIAN). Política de datos y términos completos en <em>carcrios.github.io/legal.html</em>.</li>
-        <li><strong>Garantía de devolución de 30 días:</strong> Si durante los primeros 30 días calendario el sistema no se adapta a su operación real en campo, se reembolsa el 100% del valor pagado por implementación inicial.</li>
+        <li><strong>Alcance, datos y términos legales:</strong> $0 por usuario adicional en Portal SSTA y Pausas Activas. Sin cláusulas de permanencia. Información alojada en la cuenta Google del cliente (Ley 1581 de 2012). Control de Jornada entrega preliquidación laboral e insumo Excel (no reemplaza Nómina Electrónica DIAN). Política de datos y términos completos en <em>carcrios.github.io/SUITESST/legal.html</em>.</li>
+        <li><strong>Garantía de devolución de 30 días:</strong> Si durante los primeros 30 días calendario el sistema no se adapta a su operación real en campo, se reembolsa el 100% del valor pagado por implementación inicial, según las condiciones de la cláusula sexta del contrato.</li>
       </ul>
     </div>
 
@@ -987,9 +1037,10 @@ document.addEventListener('DOMContentLoaded', () => {
   renderCart();
   updateLiveCardPrices();
 
-  const payBtn = document.getElementById('cartPayBtn');
-  if (payBtn && WOMPI_PUBLIC_KEY) {
-    payBtn.textContent = 'Pagar ahora en línea (Tarjeta · PSE · Nequi) →';
+  // Al volver de Wompi llega ?id=...: el resultado definitivo lo confirma Wompi.
+  if (WOMPI_SIGN_URL && new URLSearchParams(window.location.search).get('id')) {
+    showToast('Volviste de Wompi. Revisa en tu correo el resultado del pago.');
+    window.history.replaceState({}, document.title, window.location.pathname);
   }
 
   ['plan-ssta', 'plan-jornada', 'plan-formacion', 'plan-pausas'].forEach((id) => {

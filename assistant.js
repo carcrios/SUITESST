@@ -204,15 +204,15 @@
     {
       id: 'formacion',
       keywords: ['curso', 'cursos', 'top 3', 'top', '49000', '49 000', 'formacion', 'capacitacion', 'loto', 'brigada', 'copasst', 'convivencia', 'andamios', 'amoniaco', 'sga', 'bpm', 'simulador', 'constancia', 'certificado'],
-      title: 'Top 3 modalidades en Formación SST (19 cursos con QR)',
+      title: 'Top 3 modalidades en Formación SST (17 cursos con QR)',
       body:
-        '• **Top 1 · Curso Operativo Individual (desde $49.000):** LOTO Operarios 1h o Manipulación BPM 2h en **$49.000**; cursos técnicos 2h (SGA, RETIE, Izaje, Brigada, Comités) entre **$69.000 y $89.000**; y especializados 4h (LOTO, Caliente, Vigía) en **$119.000**.\n' +
+        '• **Top 1 · Curso Operativo Individual (desde $49.000):** Manipulación de Alimentos BPM 2h en **$49.000**; cursos técnicos 2h (SGA, RETIE, Izaje, Brigada, Comités) entre **$69.000 y $89.000**; y especializados 4h (LOTO, Caliente, Vigía) en **$119.000**.\n' +
         '• **Top 2 · Ruta Operario de Planta ($396.000):** 4 certificaciones clave (LOTO 4h + Trabajo en Caliente 4h + RETIE 2h + Herramientas 2h = 12 horas con simuladores y QR).\n' +
         '• **Top 3 · Paquete Empresa 10 cupos ($790.000):** 10 códigos asignables + panel corporativo con carga masiva desde Excel.',
       actions: [
         { label: 'Cotizar Top 1 (desde $49.000) →', planIds: ['form-1h'] },
         { label: 'Cotizar Ruta Operario 4 cursos →', planIds: ['form-operario'] },
-        { label: 'Explorar los 19 cursos ↗', href: 'https://carcrios.github.io/Plataformasst/', external: true }
+        { label: 'Explorar los 17 cursos ↗', href: 'https://carcrios.github.io/Plataformasst/', external: true }
       ]
     },
     {

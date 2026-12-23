@@ -17,4 +17,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://carcrios.github.io/sitemap.xml
+Sitemap: https://carcrios.github.io/SUITESST/sitemap.xml
