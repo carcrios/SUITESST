@@ -238,7 +238,7 @@
         "min": 49000,
         "max": 119000
       },
-      "courses_count": 19,
+      "courses_count": 17,
       "corporate_options": [
         {
           "sku": "form-operario",
@@ -271,11 +271,6 @@
           "name": "Observador de Fuego (Vigía de Incendios)",
           "hours": 4,
           "price_cop": 119000
-        },
-        {
-          "name": "Aislamiento Seguro de Energías Peligrosas (Avanzado)",
-          "hours": 2,
-          "price_cop": 89000
         },
         {
           "name": "Aparejamiento de Cargas (Izaje Seguro)",
@@ -346,13 +341,7 @@
           "name": "Manipulación Higiénica de Alimentos (BPM)",
           "hours": 2,
           "price_cop": 49000
-        },
-        {
-          "name": "LOTO para Operarios (lenguaje sencillo)",
-          "hours": 1,
-          "price_cop": 49000
-        }
-      ]
+        }      ]
     },
     {
       "id": "pausas-activas",

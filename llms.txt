@@ -46,16 +46,16 @@
   - Profesional (hasta 60 trab.): $290.000/mes.
   - Empresarial (hasta 150 trab.): $590.000/mes (>150: $5.000 por trabajador adicional).
 
-## 3. Formación SST (19 Cursos Virtuales Interactivos con QR)
+## 3. Formación SST (17 Cursos Virtuales Interactivos con QR)
 - Plataforma: https://carcrios.github.io/Plataformasst/
 - Brochure y catálogo PDF/HTML: https://carcrios.github.io/SUITESST/brochures/brochure-formacion-sst.html
 - Qué incluye: Simuladores táctiles de planta, audio, panel corporativo con carga Excel y constancia en PDF firmada por Especialista SST con código QR verificable (acceso durante 12 meses).
-- Los 19 cursos y tarifas por persona (COP, pago único sin IVA adicional):
+- Los 17 cursos y tarifas por persona (COP, pago único sin IVA adicional):
   - **4 horas ($119.000 c/u):** (1) Etiquetado y Bloqueo de Energías Peligrosas - LOTO, (2) Seguridad en Trabajo en Caliente, (3) Observador de Fuego - Vigía de Incendios.
-  - **2 horas alto riesgo y emergencias ($89.000 c/u):** (4) Aislamiento Seguro de Energías Peligrosas Avanzado, (5) Aparejamiento de Cargas - Izaje Seguro, (6) Armado y Desarmado Seguro de Andamios, (7) Manejo Seguro de Amoniaco NH3 en Refrigeración, (8) Primeros Auxilios y Soporte Vital Básico SVB, (9) Brigada de Emergencias y Evacuación.
-  - **2 horas técnicos ($79.000 c/u):** (10) Manejo Seguro de Sustancias Químicas SGA, (11) Riesgo Eléctrico para No Electricistas RETIE, (12) Herramientas Eléctricas Portátiles, (13) Mecánica Básica Industrial y Seguridad en Mantenimiento, (14) Seguridad en Soldadura y Corte, (15) Almacenamiento y Apilamiento de Cargas.
-  - **2 horas comités ($69.000 c/u):** (16) COPASST: Comité Paritario de SST, (17) Comité de Convivencia Laboral.
-  - **Entrada / planta ($49.000 c/u):** (18) Manipulación Higiénica de Alimentos BPM (2h), (19) LOTO para Operarios en lenguaje sencillo (1h).
+  - **2 horas alto riesgo y emergencias ($89.000 c/u):** (4) Aparejamiento de Cargas - Izaje Seguro, (5) Armado y Desarmado Seguro de Andamios, (6) Manejo Seguro de Amoniaco NH3 en Refrigeración, (7) Primeros Auxilios y Soporte Vital Básico SVB, (8) Brigada de Emergencias y Evacuación.
+  - **2 horas técnicos ($79.000 c/u):** (9) Manejo Seguro de Sustancias Químicas SGA, (10) Riesgo Eléctrico para No Electricistas RETIE, (11) Herramientas Eléctricas Portátiles, (12) Mecánica Básica Industrial y Seguridad en Mantenimiento, (13) Seguridad en Soldadura y Corte, (14) Almacenamiento y Apilamiento de Cargas.
+  - **2 horas comités ($69.000 c/u):** (15) COPASST: Comité Paritario de SST, (16) Comité de Convivencia Laboral.
+  - **Entrada / planta ($49.000 c/u):** (17) Manipulación Higiénica de Alimentos BPM (2h).
   - **Opciones corporativas (tarifas plenas):** Ruta Operario de Planta 4 cursos (LOTO 4h + Caliente 4h + RETIE 2h + Herramientas 2h): $396.000 | 10 cupos técnicos 2h: $790.000 | 30 cupos técnicos 2h: $2.370.000.
 
 ## 4. Pausas Activas SST (SVE DME — Pago Único)
